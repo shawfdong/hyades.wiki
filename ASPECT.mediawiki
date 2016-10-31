@@ -1,0 +1,24 @@
+[http://aspect.dealii.org/ ASPECT] ('''A'''dvanced '''S'''olver for '''P'''roblems in '''E'''arth's '''C'''onvec'''T'''ion) is an extensible code written in C++ to support research in simulating convection in the Earth mantle and elsewhere. Here I document how I build a pure MPI version of '''ASPECT''' on Hyades.
+
+ASPECT depends on the [[deal.II]] library. I've build a pure MPI version of [[deal.II]] on Hyades. To use it, load the module for [[deal.II]]:
+<pre>
+module load deal.II
+</pre>
+and append the above line to your {{Span|~/.bashrc}}.
+
+{{Item}} Download the latest release of ASPECT:
+<pre>
+$ cd /scratch/
+$ wget http://www.ces.clemson.edu/dealii/aspect-1.2.tar.gz
+$ tar xvfz aspect-1.2.tar.gz
+$ cd aspect-1.2
+</pre>
+
+{{Item}} Build ASPECT 1.2:
+<pre>
+$ mkdir build
+$ cd build
+$ cmake -DCMAKE_C_COMPILER=mpiicc ..
+$ make -j8 VERBOSE=1
+</pre>
+The compilation succeeded with no error!
