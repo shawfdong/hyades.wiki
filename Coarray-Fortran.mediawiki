@@ -1,0 +1,269 @@
+<pre>
+program caf_hello
+
+  character*80 hostname
+  call hostnm(hostname)
+  write(*,*) "Hello from image ", this_image(), &
+             "running on ", trim(hostname), &
+             " out of ", num_images()
+
+end program caf_hello
+</pre>
+
+== Compiling ==
+
+shared memory coarrays:
+<pre>
+$ ifort -coarray caf_hello.f90 -o caf_hello.x
+</pre>
+
+By default, when a Coarray Fortran application is compiled with the Intel compiler, the invocation creates as many images as there are processor cores on the host platform. On the master node:
+<pre>
+$ ./caf_hello.x
+ Hello from image            6 running on hyades.ucsc.edu out of           32
+ Hello from image            7 running on hyades.ucsc.edu out of           32
+ Hello from image           14 running on hyades.ucsc.edu out of           32
+ Hello from image           15 running on hyades.ucsc.edu out of           32
+ Hello from image           31 running on hyades.ucsc.edu out of           32
+ Hello from image           13 running on hyades.ucsc.edu out of           32
+ Hello from image           16 running on hyades.ucsc.edu out of           32
+ Hello from image            8 running on hyades.ucsc.edu out of           32
+ Hello from image           28 running on hyades.ucsc.edu out of           32
+ Hello from image            1 running on hyades.ucsc.edu out of           32
+ Hello from image           29 running on hyades.ucsc.edu out of           32
+ Hello from image           24 running on hyades.ucsc.edu out of           32
+ Hello from image           26 running on hyades.ucsc.edu out of           32
+ Hello from image           27 running on hyades.ucsc.edu out of           32
+ Hello from image           12 running on hyades.ucsc.edu out of           32
+ Hello from image            3 running on hyades.ucsc.edu out of           32
+ Hello from image            9 running on hyades.ucsc.edu out of           32
+ Hello from image           10 running on hyades.ucsc.edu out of           32
+ Hello from image           20 running on hyades.ucsc.edu out of           32
+ Hello from image           11 running on hyades.ucsc.edu out of           32
+ Hello from image           23 running on hyades.ucsc.edu out of           32
+ Hello from image            5 running on hyades.ucsc.edu out of           32
+ Hello from image           21 running on hyades.ucsc.edu out of           32
+ Hello from image            4 running on hyades.ucsc.edu out of           32
+ Hello from image           25 running on hyades.ucsc.edu out of           32
+ Hello from image           30 running on hyades.ucsc.edu out of           32
+ Hello from image           32 running on hyades.ucsc.edu out of           32
+ Hello from image           19 running on hyades.ucsc.edu out of           32
+ Hello from image           22 running on hyades.ucsc.edu out of           32
+ Hello from image           17 running on hyades.ucsc.edu out of           32
+ Hello from image           18 running on hyades.ucsc.edu out of           32
+ Hello from image            2 running on hyades.ucsc.edu out of           32
+</pre>
+
+== Controlling the Number of Images ==
+There are two methods to control the number of images.
+
+https://software.intel.com/en-us/node/532830
+
+<pre>
+$ export FOR_COARRAY_NUM_IMAGES=4
+$ ./caf_hello.x
+ Hello from image            1 running on hyades.ucsc.edu out of            4
+ Hello from image            2 running on hyades.ucsc.edu out of            4
+ Hello from image            3 running on hyades.ucsc.edu out of            4
+ Hello from image            4 running on hyades.ucsc.edu out of            4
+</pre>
+
+Or use the coarray-num-images=N compiler option to compile the application, where N is the number of images:
+<pre>
+$ unset FOR_COARRAY_NUM_IMAGES
+$ ifort -coarray -coarray-num-images=2 caf_hello.f90 -o caf_hello.x
+$ ./caf_hello.x
+ Hello from image            1 running on hyades.ucsc.edu out of            2
+ Hello from image            2 running on hyades.ucsc.edu out of            2
+</pre>
+
+You can still use the env var to set the number of images:
+<pre>
+$ export FOR_COARRAY_NUM_IMAGES=4
+$ ./caf_hello.x
+ Hello from image            1 running on hyades.ucsc.edu out of            4
+ Hello from image            2 running on hyades.ucsc.edu out of            4
+ Hello from image            3 running on hyades.ucsc.edu out of            4
+ Hello from image            4 running on hyades.ucsc.edu out of            4
+</pre>
+
+== Distributed memory ==
+<pre>
+$ ifort -coarray=distributed caf_hello.f90 -o caf_hello.dist
+$ ./caf_hello.dist 
+mpiexec_hyades.ucsc.edu: cannot connect to local mpd (/tmp/mpd2.console_dong); possible causes:
+  1. no mpd is running on this host
+  2. an mpd is running but was started without a "console" (-n option)
+$ mpdboot
+$ ./caf_hello.dist 
+ Hello from image           14 running on hyades.ucsc.edu out of           32
+ Hello from image            5 running on hyades.ucsc.edu out of           32
+ Hello from image            8 running on hyades.ucsc.edu out of           32
+ Hello from image           20 running on hyades.ucsc.edu out of           32
+ Hello from image            7 running on hyades.ucsc.edu out of           32
+ Hello from image           12 running on hyades.ucsc.edu out of           32
+ Hello from image           29 running on hyades.ucsc.edu out of           32
+ Hello from image            2 running on hyades.ucsc.edu out of           32
+ Hello from image           30 running on hyades.ucsc.edu out of           32
+ Hello from image           19 running on hyades.ucsc.edu out of           32
+ Hello from image           25 running on hyades.ucsc.edu out of           32
+ Hello from image            4 running on hyades.ucsc.edu out of           32
+ Hello from image           21 running on hyades.ucsc.edu out of           32
+ Hello from image            1 running on hyades.ucsc.edu out of           32
+ Hello from image           24 running on hyades.ucsc.edu out of           32
+ Hello from image            6 running on hyades.ucsc.edu out of           32
+ Hello from image           11 running on hyades.ucsc.edu out of           32
+ Hello from image            3 running on hyades.ucsc.edu out of           32
+ Hello from image           27 running on hyades.ucsc.edu out of           32
+ Hello from image            9 running on hyades.ucsc.edu out of           32
+ Hello from image           18 running on hyades.ucsc.edu out of           32
+ Hello from image           28 running on hyades.ucsc.edu out of           32
+ Hello from image           13 running on hyades.ucsc.edu out of           32
+ Hello from image           22 running on hyades.ucsc.edu out of           32
+ Hello from image           31 running on hyades.ucsc.edu out of           32
+ Hello from image           15 running on hyades.ucsc.edu out of           32
+ Hello from image           32 running on hyades.ucsc.edu out of           32
+ Hello from image           16 running on hyades.ucsc.edu out of           32
+ Hello from image           23 running on hyades.ucsc.edu out of           32
+ Hello from image           26 running on hyades.ucsc.edu out of           32
+ Hello from image           10 running on hyades.ucsc.edu out of           32
+ Hello from image           17 running on hyades.ucsc.edu out of           32
+</pre>
+
+<pre>
+$ export FOR_COARRAY_NUM_IMAGES=4
+$ ./caf_hello.dist 
+ Hello from image            1 running on hyades.ucsc.edu out of            4
+ Hello from image            2 running on hyades.ucsc.edu out of            4
+ Hello from image            4 running on hyades.ucsc.edu out of            4
+ Hello from image            3 running on hyades.ucsc.edu out of            4
+</pre>
+
+<pre>
+$ mpdtrace -l
+hyades.ucsc.edu_41816 (128.114.126.225)
+$ mpdexit hyades.ucsc.edu_41816
+</pre>
+
+or
+<pre>
+$ mpdallexit
+</pre>
+
+https://www.cac.cornell.edu/wiki/index.php?title=Intel_MPI
+
+hosts:
+<pre>
+gpu-1:2
+gpu-2:2
+</pre>
+
+<pre>
+$ mpdallexit
+
+$ mpdboot -n 3 --verbose -f hosts
+running mpdallexit on hyades.ucsc.edu
+LAUNCHED mpd on hyades.ucsc.edu  via  
+RUNNING: mpd on hyades.ucsc.edu
+LAUNCHED mpd on gpu-1  via  hyades.ucsc.edu
+LAUNCHED mpd on gpu-2  via  hyades.ucsc.edu
+RUNNING: mpd on gpu-1
+RUNNING: mpd on gpu-2
+</pre>
+
+cafconfig.txt:
+<pre>
+-machinefile hosts -genvall -genv I_MPI_FABRICS shm:ofa -n 4 ./caf_hello.dist
+</pre>
+
+<pre>
+$ ifort -coarray=distributed -coarray-config-file=cafconfig.txt caf_hello.f90 -o caf_hello.dist
+<pre>
+
+<pre>
+$ ./caf_hello.dist
+ Hello from image            1 running on gpu-1.local out of            4
+ Hello from image            2 running on gpu-1.local out of            4
+ Hello from image            3 running on gpu-2.local out of            4
+ Hello from image            4 running on gpu-2.local out of            4
+</pre>
+
+<pre>
+$ ldd caf_hello.dist 
+	linux-vdso.so.1 =>  (0x00007fff2efff000)
+	libicaf.so => /opt/intel/composer_xe_2013_sp1.1.106/compiler/lib/intel64/libicaf.so (0x00002b66b4643000)
+	libm.so.6 => /lib64/libm.so.6 (0x00000030ac000000)
+	libpthread.so.0 => /lib64/libpthread.so.0 (0x00000030ac800000)
+	libc.so.6 => /lib64/libc.so.6 (0x00000030abc00000)
+	libgcc_s.so.1 => /lib64/libgcc_s.so.1 (0x0000003f1be00000)
+	libdl.so.2 => /lib64/libdl.so.2 (0x00000030ac400000)
+	libmpi_mt.so.4 => /opt/intel/impi/4.1.3.045/intel64/lib/libmpi_mt.so.4 (0x00002b66b489a000)
+	libintlc.so.5 => /opt/intel/composer_xe_2013_sp1.1.106/compiler/lib/intel64/libintlc.so.5 (0x00002b66b4f19000)
+	/lib64/ld-linux-x86-64.so.2 (0x00000030ab800000)
+	librt.so.1 => /lib64/librt.so.1 (0x00000030acc00000)
+</pre>
+
+== Monte Carlo PI ==
+caf_pi.f90
+<pre>
+program caf_pi
+  implicit none
+
+  integer          :: j
+  integer*8        :: N_steps, i_step, hits
+  integer          :: seed(2)
+  double precision :: x, y
+  double precision :: pi_sum, pi
+  double precision :: pi_global[*]
+  double precision, allocatable :: pi_local(:)
+
+  seed(1) = 17*this_image()
+  call random_seed(PUT=seed)
+
+  hits = 0_8
+  N_steps = 10000000_8
+  do i_step=1,N_steps
+    call random_number(x)
+    call random_number(y)
+    if ( (x*x + y*y) <= 1.d0) then
+      hits = hits + 1_8
+    endif
+  enddo
+  pi_global = 4.d0*dble(hits)/dble(N_steps)
+
+  SYNC ALL
+
+  if (this_image() == 1) then
+    pi_sum = 0.d0
+    do j=1,num_images()
+      pi_sum = pi_sum + pi_global[j]
+    enddo
+
+    pi = pi_sum / num_images() 
+    print *, 'pi = ', pi
+ endif
+
+end program caf_pi
+</pre>
+
+shared memory:
+<pre>
+$ ifort -coarray caf_pi.f90 -o caf_pi.x
+$ ./caf_pi.x 
+ pi =    3.14143000000000   
+</pre>
+
+distributed memory:
+<pre>
+$ ifort -coarray=distributed -coarray-config-file=cafconfig.txt  caf_pi.f90 -o caf_pi.dist
+
+$ more hosts
+gpu-1:2
+gpu-2:2
+
+$ more cafconfig.txt
+-machinefile hosts -genvall -genv I_MPI_FABRICS shm:ofa -n 4 ./caf_pi.dist
+
+$ ./caf_pi.dist 
+ pi =    3.14143000000000     
+</pre>
