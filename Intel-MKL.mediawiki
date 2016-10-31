@@ -1,0 +1,126 @@
+[https://software.intel.com/en-us/intel-mkl Intel MKL] (Math Kernel Library) includes highly vectorized and threaded Linear Algebra, Fast Fourier Transforms (FFT), Vector Math and Statistics functions. Cluster-based versions of LAPACK, FFT and sparse solver are also included to support MPI-based distributed memory computing<ref>[https://software.intel.com/en-us/intel-mkl/details Intel Math Kernel Library - Details]</ref>.
+
+Intel MKL has the following functional categories:
+* '''Linear algebra:''' including optimized [[BLAS]], BLACS, [[LAPACK]], ScaLAPACK, PBLAS, sparse BLAS, sparse solvers such as [http://www.pardiso-project.org/ PARDISO], iterative sparse solvers, and Parallel Direct Sparse Solver for Clusters.
+* '''Fast Fourier Transforms''': Multidimensional (up to 7D) FFTs, FFTW interfaces, Cluster FFT
+* '''Vector Mathematical Functions (VML)'''
+* '''Statistical Functions (VSL)'''
+* '''Data fitting'''
+* others: including Vector Random Number Generators, Poisson Solvers, Optimization Solvers
+
+The [http://pleiades.ucsc.edu/doc/intel/mkl/mklman_11.2.pdf Reference Manual] contains detailed descriptions of the functions and interfaces for all library domains.
+
+== Documentation ==
+
+* [https://software.intel.com/en-us/articles/intel-math-kernel-library-documentation Intel Math Kernel Library -  Documentation]
+* [http://software.intel.com/en-us/mkl_11.2_ug_lin Intel MKL 11.2 Reference Manual] |  [http://pleiades.ucsc.edu/doc/intel/mkl/mklman_11.2.pdf PDF version]
+* [http://software.intel.com/en-us/mkl_11.2_ug_lin Intel MKL 11.2 for Linux User's Guides] | [http://pleiades.ucsc.edu/doc/intel/mkl/mkl_11.2.1_lnx_userguide.pdf PDF version]
+* Tutorials
+*: [http://software.intel.com/en-us/mkl_11.2_tut_c Using Intel Math Kernel Library for Matrix Multiplication (C Language)] | [http://pleiades.ucsc.edu/doc/intel/mkl/mkl_mmx_c.pdf PDF version]
+*: [http://software.intel.com/en-us/mkl_11.2_tut_f Using Intel® Math Kernel Library for Matrix Multiplication (Fortran Language)] | [http://pleiades.ucsc.edu/doc/intel/mkl/mkl_mmx_f.pdf PDF version]
+
+In addition, source codes and  data files for Intel MKL examples are located at {{Span|$MKLROOT/examples}} on Hyades. Note {{Span|MKLROOT}} is an environment variable defined by the [[module]] {{Span|intel_compilers}}, pointing to the root of the MKL installation. 
+
+== Linking your application with Intel MKL ==
+
+=== Linking examples ===
+Intel MKL is a vast and complex library, with a bewildering array of components, interfaces and options; so linking with it can be tricky. There is a whole chapter in the [http://pleiades.ucsc.edu/doc/intel/mkl/mkl_11.2.1_lnx_userguide.pdf User's Guide], [https://software.intel.com/en-us/node/528510 Chapter 3: Linking Your Application with the Intel Math Kernel Library], that is devoted to this topic. That chapter should be consulted to learn the gory details of linking with Intel MKL. Here we list some basic linking examples.
+
+{{Item}} The most common usage scenario is to link with sequential (serial) version of Intel MKL. For starters, you can use the following linking options:
+<pre>
+-lmkl_intel_lp64 -lmkl_core -lmkl_sequential
+</pre>
+which will use the LP64 interface (32-bit integer) and link with the dynamic libraries.
+
+For example, to compile an [http://www.nag.com/lapack-ex/lapack-ex.html example program for LAPACK by NAG] and link with sequential version of Intel MKL:
+<pre>
+$ ifort -o lapackpgm.x lapackpgm.f \
+  -lmkl_intel_lp64 -lmkl_core -lmkl_sequential
+</pre>
+
+A shortcut is to use the {{Span|<nowiki>-mkl=sequential</nowiki>}} option for Intel compilers:
+<pre>
+$ ifort -o lapackpgm.x lapackpgm.f -mkl=sequential
+</pre>
+
+If you want to link with the static libraries, use:
+<pre>
+-Wl,--start-group \
+${MKLROOT}/lib/intel64/libmkl_intel_lp64.a \
+${MKLROOT}/lib/intel64/libmkl_core.a \
+${MKLROOT}/lib/intel64/libmkl_sequential.a \
+-Wl,--end-group
+</pre>
+or
+<pre>
+-static \
+-Wl,--start-group -lmkl_intel_lp64 -lmkl_core -lmkl_sequential -Wl,--end-group
+</pre>
+or
+<pre>
+-static -mkl=sequential
+</pre>
+'''Note''' the linker option '''--start-group''' ''archives'' '''--end-group''' causes the specified archives to be searched repeatedly until no new undefined references are created<ref>[http://linux.die.net/man/1/ld man ld]</ref>. The option is necessary because there are circular references among the libraries.
+
+{{Item}} To link dynamically with multi-threaded version of Intel MKL, use the following linking options:
+<pre>
+-lmkl_intel_lp64 -lmkl_core -lmkl_intel_thread -openmp
+</pre>
+or use Intel compilers option {{Span|<nowiki>-mkl=parallel</nowiki>}} or {{Span|-mkl}}.
+
+To link statically, use:
+<pre>
+-Wl,--start-group \
+${MKLROOT}/lib/intel64/libmkl_intel_lp64.a \
+${MKLROOT}/lib/intel64/libmkl_core.a \
+${MKLROOT}/lib/intel64/libmkl_intel_thread.a \
+-Wl,--end-group
+-openmp
+</pre>
+or use Intel compilers option {{Span|<nowiki>-static -mkl=parallel</nowiki>}} or {{Span|-static -mkl}}.
+
+{{Item}} A quick way to link with the Intel MKL cluster components, like BLACS, CDFT (cluster FFT), ScaLAPACK, is to use Intel compilers option {{Span|<nowiki>-mkl=cluster</nowiki>}} for Intel MPI. For example:
+<pre>
+$ mpiifort -o mpipgm.x mpipgm.f -mkl=cluster
+</pre>
+
+{{Item}} Intel MKL also provides another option for quick linking of your application: Single Dynamic Library (SDL). To use SDL, link with {{Span|libmkl_rt.so}} ({{Span|-lmkl_rt}}. For example:
+<pre>
+$ ifort -o lapackpgm.x lapackpgm.f -lmkl_rt
+</pre>
+SDL enables you to select the interface and threading library for Intel MKL at run time. By default, linking with SDL provides:
+* Intel LP64 interface on systems based on the Intel 64 architecture, like Hyades
+* Intel threading
+
+To use other interfaces or change threading preferences, including use of the sequential version of Intel MKL,
+you need to specify your choices using functions or environment variables as explained in section [https://software.intel.com/en-us/node/528522 Dynamically Selecting the Interface and Threading Layer] of the User's Guide.
+
+Here we only cover the basic scenario of linking with Intel MKL. For more complex scenarios, please use the online tool {{Span|Intel MKL Link Line Advisor}} or the command-line tool {{Span|mkl_link_tool}}  to determine the libraries and options to specify on your link or compilation line.
+
+=== Intel MKL Link Line Advisor ===
+Intel MKL Link Line Advisor is an online tool. The tool requests information about your system and on how you intend to use Intel MKL (link dynamically or statically, use threaded or sequential mode, etc.). It then automatically generates the
+appropriate link line for your application.
+
+* latest version of [https://software.intel.com/en-us/articles/intel-mkl-link-line-advisor Intel Math Kernel Library Link Line Advisor]
+* local copy of [http://pleiades.ucsc.edu/doc/intel/composer_xe/14.0/mkl/mkl_link_line_advisor.htm Intel Math Kernel Library Link Line Advisor]
+
+'''Note'''
+The Link Line Advisor will suggest a link line like the following:
+<pre>
+-L$(MKLROOT)/lib/intel64 -lmkl_intel_lp64 -lmkl_core -lmkl_intel_thread -lpthread -lm
+</pre>
+which is appropriate to be included in a Makefile<ref>[https://www.gnu.org/software/make/manual/html_node/Reference.html#Reference GNU make - Basics of Variable References]</ref>. However, when you use those options in a command line, you should replace all {{Span|$(MKLROOT)}} with {{Span|<nowiki>${MKLROOT}</nowiki>}}, because $(MKLROOT) means command substitution in Bash<ref>[http://www.tldp.org/LDP/Bash-Beginners-Guide/html/sect_03_04.html Bash - Shell expansion]</ref> and Bash will try to execute {{Span|MKLROOT}} as a command! And it is not necessary to specify the paths for MKL libraries and headers, because they are already in the default search paths on Hyades; so you can simply remove them from the command-line.
+
+=== Command-line Link Tool ===
+Using the command-line Link tool provided by Intel MKL can simplify building your application with Intel MKL. The tool not only provides the options, libraries, and environment variables to use, but also performs compilation and building of your application.
+
+The tool {{Span|mkl_link_tool}} is installed in the {{Span|$MKLROOT/tools}} directory. To learn more about the tool, run:
+<pre>
+$ $MKLROOT/tools/mkl_link_tool --help
+</pre>
+or consult the [http://software.intel.com/en-us/articles/mkl-command-line-link-tool knowledge base article on Intel MKL Command-line Link Tool].
+
+== References ==
+<references />
+
+[[Category:Library]]
