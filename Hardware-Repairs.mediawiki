@@ -1,0 +1,70 @@
+800-945-3355 
+
+=== astro-1-23 ===
+
+/var/log/messages:
+<pre>
+Aug 22 00:00:22 astro-1-23 kernel: TSC 0 ADDR 2f09ea000 MISC 908402c002c148c PRO
+CESSOR 0:206d7 TIME 1440226822 SOCKET 0 APIC 0
+Aug 22 00:00:22 astro-1-23 kernel: sbridge: HANDLING MCE MEMORY ERROR
+Aug 22 00:00:22 astro-1-23 kernel: CPU 0: Machine Check Exception: 0 Bank 8: 8c0
+0004a000800c0
+</pre>
+
+=== astro-1-24 ===
+ST: JSM7PW1
+
+BIOS error:
+
+Case #: 915461920
+
+=== astro-2-7 ===
+ST: JS68PW1
+LED: VLT0204 system board fail-safe voltage is outside of range. Contact support.
+
+Case #: 915395029
+
+=== astro-4-14 ===
+
+ST: C987PW1
+
+GRUB disk read error
+
+Case #: 915394831
+
+=== astro-4-30 ===
+ST: FB48PW1
+
+can't be powered on
+
+=== astro-5-11 ===
+ST: C998PW1
+<pre>
+Aug 23 03:22:01 astro-5-11 kernel: sbridge: HANDLING MCE MEMORY ERROR
+Aug 23 03:22:01 astro-5-11 kernel: CPU 1: Machine Check Exception: 0 Bank 5: 8c00004000010093
+Aug 23 03:22:01 astro-5-11 kernel: TSC 0 ADDR eb71b4ec0 MISC 2142288886 PROCESSOR 0:206d7 TIME 1440325321 SOCKET 1 APIC 20
+Aug 23 03:22:02 astro-5-11 kernel: EDAC MC1: CE row 3, channel 0, label "CPU_SrcID#1_Channel#3_DIMM#0": 1 Unknown error(s): memory read on FATAL area : cpu=1 Err=0001:0092 (ch=2), addr = 0xf90842380 => socket=1, Channel=3(mask=8), rank=0
+Aug 23 03:22:02 astro-5-11 kernel: 
+Aug 23 03:22:02 astro-5-11 kernel: EDAC MC1: CE row 1, channel 0, label "CPU_SrcID#1_Channel#1_DIMM#0": 1 Unknown error(s): memory read on FATAL area : cpu=1 Err=0001:0093 (ch=3), addr = 0xeb71b4ec0 => socket=1, Channel=1(mask=2), rank=1
+</pre>
+
+
+
+=== astro-6-15 ===
+unknown host astro-6-15
+
+ST: JX8DZV1
+
+PS blinking amber
+
+Case #: 915394618
+
+=== astro-6-24 ===
+Error: Unable to establish LAN session
+
+ST: JX6LYV1
+
+stuck at BIOS "Scanning for devices"!!!
+
+=== MISC ===
+em1 left LED amber: astro-2-17, astro-3-13, astro-4-12, astro-4-[18, 19, 20], astro-4-30, astro-5-12, astro-6-24
