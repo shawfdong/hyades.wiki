@@ -1,0 +1,112 @@
+[http://www.es.net/ ESnet (Energy Sciences Network)] maintains excellent [http://fasterdata.es.net/host-tuning/ guides] on how to tune Linux, Mac OSX, and FreeBSD hosts for maximum network performance, at speeds of 1Gbps or higher. We've applied their guidelines to our Linux hosts.
+
+== Default Settings ==
+
+To read kernel parameters on Linux, one run, e.g.:
+<pre>
+# sysctl net.core.wmem_max
+net.core.wmem_max = 229376
+</pre>
+
+The following are the default setting on RHEL 6.4:
+<pre>
+net.core.wmem_max = 229376
+net.core.rmem_max = 229376
+net.ipv4.tcp_wmem = 4096	16384	4194304
+net.ipv4.tcp_rmem = 4096	87380	4194304
+net.core.netdev_max_backlog = 100
+net.ipv4.tcp_congestion_control = cubic
+net.ipv4.tcp_mtu_probing = 0
+</pre>
+
+The default Transmit Queue Length (txqueuelen) is 1000:
+<pre>
+# ifconfig em2 | grep txqueuelen
+          collisions:0 txqueuelen:1000 
+</pre>
+
+== TCP Tuning ==
+
+We adopt the following parameters, which are recommended for a Linux host with 10G NIC, optimized for network paths up to 200ms RTT:<ref>[http://fasterdata.es.net/host-tuning/linux/ Linux Tuning]</ref>
+<pre>
+# http://fasterdata.es.net/host-tuning/linux/
+# allow testing with buffers up to 128MB
+net.core.rmem_max = 134217728 
+net.core.wmem_max = 134217728 
+# increase Linux autotuning TCP buffer limit to 64MB
+net.ipv4.tcp_rmem = 4096 87380 67108864
+net.ipv4.tcp_wmem = 4096 65536 67108864
+# increase the length of the processor input queue
+net.core.netdev_max_backlog = 250000
+# recommended default congestion control is htcp 
+net.ipv4.tcp_congestion_control=htcp
+# recommended for hosts with jumbo frames enabled
+net.ipv4.tcp_mtu_probing=1
+</pre>
+
+The above lines are appended to '''/etc/sysctl.conf''' to be persistent.
+
+{{Note|sysctl|
+To modify a kernel parameter at runtime, we run, e.g.:
+<pre>
+sysctl -w net.ipv4.tcp_rmem="4096 87380 67108864"
+</pre>
+{{Warn|Note that white spaces are significant!}}
+
+Or we can collect those parameters in a file and modify them in a batch. For example:
+<pre>
+# cat /tmp/tunetcp.conf
+
+# http://fasterdata.es.net/host-tuning/linux/
+# allow testing with buffers up to 128MB
+net.core.rmem_max = 134217728 
+net.core.wmem_max = 134217728 
+# increase Linux autotuning TCP buffer limit to 64MB
+net.ipv4.tcp_rmem = 4096 87380 67108864
+net.ipv4.tcp_wmem = 4096 65536 67108864
+# increase the length of the processor input queue
+net.core.netdev_max_backlog = 250000
+# recommended default congestion control is htcp 
+net.ipv4.tcp_congestion_control=htcp
+# recommended for hosts with jumbo frames enabled
+net.ipv4.tcp_mtu_probing=1
+
+# sysctl -p /tmp/tunetcp.conf
+</pre>
+}}
+
+== txqueuelen ==
+
+Increase Transmit Queue Length for 10G NICs with:
+<pre>
+/sbin/ifconfig em1 txqueuelen 10000
+/sbin/ifconfig em2 txqueuelen 10000
+</pre>
+
+To make the change permanent, also append the above 2 lines to '''/etc/rc.d/rc.local'''.
+
+{{Note|Alternatives|
+ifconfig is obsolete. The replacement is '''ip''':<ref>[http://blog.christian-stankowic.de/?m=201308&lang=en Persistent txqueuelen network parameter using udev]</ref>
+<pre>
+/sbin/ip link set em1 txqueuelen 10000
+/sbin/ip link set em1 txqueuelen 10000
+</pre>
+
+To make the change permanent, instead of modifying /etc/rc.d/rc.local, we can create a udev rules file '''/etc/udev/rules.d/75-custom-txqueuelen.rules''':
+<pre>
+#
+# custom txqueuelen parameter value
+#
+KERNEL=="em[1,2]", RUN+="/sbin/ip link set %k txqueuelen 10000"
+</pre>
+
+To apply the change on the fly, run:
+<pre>
+/sbin/udevadm trigger
+</pre>
+}}
+
+== References ==
+<references />
+
+[[Category:Network]]
