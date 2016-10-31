@@ -1,0 +1,222 @@
+[[wikipedia:Basic_Linear_Algebra_Subprograms|BLAS]] (Basic Linear Algebra Subprograms) are a set of low-level subroutines that perform common linear algebra operations such as copying, vector scaling, vector dot products, linear combinations, and matrix multiplication. BLAS are used as a building block in higher-level math programming languages and libraries, including [[LAPACK]], [[NumPy]] and [[R]].
+
+BLAS functionality is divided into three levels: 1, 2 and 3<ref>[http://www.netlib.org/blas/ BLAS (Basic Linear Algebra Subprograms)]</ref><ref>[http://www.netlib.org/lapack/lug/node145.html Quick Reference Guide to the BLAS]</ref>.
+; Level 1 : vector-vector operations that are linear ''(O(n))'' in data and linear ''(O(n))'' in work.
+; Level 2 : matrix-vector operations that are quadratic ''(O(n<sup>2</sup>))'' in data and quadratic ''(O(n<sup>2</sup>))'' in work.
+; Level 3 : operations that are quadratic ''(O(n<sup>2</sup>))'' in data and cubic ''(O(n<sup>3</sup>))'' in work.
+
+Each BLAS and LAPACK routine comes in several versions, one for each precision (data type). The first letter of the subprogram name indicates the precision used:
+{|
+| &nbsp; &nbsp; &nbsp; '''S''' &nbsp; &nbsp; &nbsp; || Real single precision
+|-
+| &nbsp; &nbsp; &nbsp; '''D''' &nbsp; &nbsp; &nbsp; || Real double precision
+|-
+| &nbsp; &nbsp; &nbsp; '''C''' &nbsp; &nbsp; &nbsp; || Complex single precision
+|-
+| &nbsp; &nbsp; &nbsp; '''Z''' &nbsp; &nbsp; &nbsp; || Complex double precision
+|}
+
+There are many implementations of BLAS available. We've installed a few on Hyades.
+
+== Netlib BLAS ==
+
+The official reference implementation on [[wikipedia:Netlib|Netlib]] provides a platform independent implementation of BLAS but without any attempt at optimizing performance. It is written in Fortran 77.
+
+[http://www.netlib.org/blas/ Netlib BLAS] can be downloaded separately, or as part of [http://www.netlib.org/lapack/ LAPACK].
+
+{{Item}} Download LAPACK 3.5.0:
+<pre>
+$ cd /scratch
+$ wget http://www.netlib.org/lapack/lapack-3.5.0.tgz
+$ tar xvfz lapack-3.5.0.tgz
+$ cd lapack-3.5.0
+</pre>
+
+{{Item}} Create the file {{Span|make.in}} (based on the provided {{Span|make.in.example}}):
+<syntaxhighlight lang="make">
+SHELL = /bin/sh
+FORTRAN  = gfortran 
+OPTS     = -O3 -frecursive -march=native -fPIC
+DRVOPTS  = $(OPTS)
+NOOPT    = -O0 -frecursive -fPIC
+LOADER   = gfortran
+LOADOPTS =
+TIMER    = INT_ETIME
+CC = gcc
+CFLAGS = -O3 -march=native -fPIC
+ARCH     = ar
+ARCHFLAGS= cr
+RANLIB   = ranlib
+XBLASLIB     =
+BLASLIB      = ../../libblas.a
+LAPACKLIB    = liblapack.a
+TMGLIB       = libtmg.a
+LAPACKELIB   = liblapacke.a
+</syntaxhighlight>
+
+{{Item}} Compile BLAS:
+<pre>
+$ make blaslib
+</pre>
+
+{{Item}} Compile LAPACK:
+<pre>
+$ make
+</pre>
+
+Netlib BLAS and LAPACK are installed at {{Span|/pfs/sw/serial/gcc/lapack-3.5.0}}. 
+
+{{Item}} To link with the Netlib BLAS library, using {{Span|gfortran}}:
+<pre>
+$ gfortran -o blaspgm.x blaspgm.f -L/pfs/sw/serial/gcc/lapack-3.5.0/lib -lblas
+</pre>
+
+{{Item}} To link with the Netlib BLAS library, using the {{Span|Intel Fortran Compiler}}:
+<pre>
+$ ifort -o blaspgm.x blaspgm.f -L/pfs/sw/serial/gcc/lapack-3.5.0/lib -lblas -lgfortran
+</pre>
+
+There are C and C++ interfaces to BLAS. It is also possible and popular to call the Fortran BLAS from C and C++.
+
+=== Calling Fortran BLAS from C ===
+
+Fortran subroutines are the equivalent of C functions returning {{Span|void}}. When compiling, most Fortran compilers append an underscore ('''_''') to the subroutine name<ref>[http://www.yolinux.com/TUTORIALS/LinuxTutorialMixingFortranAndC.html Using C/C++ and Fortran together]</ref>. For example<ref>[http://www.yolinux.com/TUTORIALS/LibraryArchives-StaticAndDynamic.html Static, Shared Dynamic and Loadable Linux Libraries]</ref>:
+<pre>
+$ nm /pfs/sw/serial/gcc/lapack-3.5.0/lib/libblas.a | grep sgemm
+sgemm.o:
+0000000000000000 T sgemm_
+</pre>
+
+To call, e.g., the Fortran subroutine {{Span|sgemm}} (matrix matrix multiply) from C, first declare its prototype in the C code:
+<syntaxhighlight lang="c">
+extern void sgemm_( char *, char *, int *, int *, int *, 
+    float *, float *, int *, float *, int *, float *, float *, int * );
+</syntaxhighlight>
+
+To compile a C program and link with the Netlib Fortran BLAS library, use the following flags:
+<pre>
+-L/pfs/sw/serial/gcc/lapack-3.5.0/lib -lblas -lgfortran
+</pre>
+
+=== Calling Fortran BLAS from C++ ===
+
+To call, e.g., the Fortran subroutine {{Span|sgemm}} (matrix matrix multiply) from C, first declare its prototype in the C code:
+<syntaxhighlight lang="cpp">
+extern "C" void sgemm_( char *, char *, int *, int *, int *, 
+    float *, float *, int *, float *, int *, float *, float *, int * );
+</syntaxhighlight>
+
+To compile a C++ program and link with the Netlib Fortran BLAS library, use the following flags:
+<pre>
+-L/pfs/sw/serial/gcc/lapack-3.5.0/lib -lblas -lgfortran
+</pre>
+
+== Netlib CBLAS ==
+
+Netlib also provides a reference implementation of C interface to the BLAS.
+
+{{Item}} Download Netlib CBLAS tar ball:
+<pre>
+$ cd /scratch
+$ wget http://www.netlib.org/blas/blast-forum/cblas.tgz
+$ tar xvfz cblas.tgz
+$ cd CBLAS
+</pre>
+
+{{Item}} Modify {{Span|Makefile.in}} so that it reads as follows;
+<syntaxhighlight lang="make">
+SHELL = /bin/sh
+BLLIB = /pfs/sw/serial/gcc/lapack-3.5.0/lib/libblas.a
+CBLIB = ../lib/libcblas.a
+
+CC = gcc
+FC = gfortran
+LOADER = $(FC)
+CFLAGS = -O3 -DADD_ -march=native -fPIC
+FFLAGS = -O3 -march=native -fPIC
+
+ARCH = ar
+ARCHFLAGS = cr
+RANLIB = ranlib
+</syntaxhighlight>
+
+{{Item}} Compile CBLAS:
+<pre>
+$ make
+</pre>
+
+{{Item}} Install CBLAS:
+<pre>
+$ cp -r include lib /pfs/sw/serial/gcc/lapack-3.5.0/
+</pre>
+Netlib CBLAS is installed at {{Span|/pfs/sw/serial/gcc/lapack-3.5.0}} too. 
+
+To facilitate the usage of the Netlib libraries, I've created a module {{Span|lapack/s_gcc_netlib_3.5.0}} to set up their environment. If you load the module, you can use more concise commands to link with the Netlib libraries. For example:
+<pre>
+$ module load lapack/s_gcc_netlib_3.5.0
+$ gcc -o cblaspgm.x cblaspgm.c -lcblas -lblas -lgfortran
+</pre>
+
+== ATLAS ==
+{{Main|ATLAS}}
+
+[[wikipedia:Automatically_Tuned_Linear_Algebra_Software|ATLAS]] (Automatically Tuned Linear Algebra Software) is an open source efficient and full implementation of BLAS APIs for C and Fortran 77. It also implements a a few routines from [[LAPACK]]. While its performance often trails that of specialized libraries written for one specific hardware platform, e.g., [[Intel MKL]], it is a large improvement over the reference Netlib BLAS.
+
+The ATLAS installation include libraries for BLAS, CBLAS, LAPACK and ATLAS's clapack<ref>[http://math-atlas.sourceforge.net/atlas_install/node10.html ATLAS's clapack API]</ref> (not to be confused with Netlib [[LAPACK#CLAPACK|CLAPACK]]).
+
+== OpenBLAS ==
+{{Main|OpenBLAS}}
+
+[http://www.openblas.net/ OpenBLAS] is an optimized [[BLAS]] library based on [https://www.tacc.utexas.edu/research-development/tacc-software/gotoblas2 GotoBLAS2]. [[wikipedia:GotoBLAS|GotoBLAS]], GotoBLAS2 and OpenBLAS are related implementations of the BLAS API with many hand-crafted optimizations for specific processor types. OpenBLAS adds optimized implementations of linear algebra kernels for several processor architectures, including Intel Sandy Bridge, which is the processor of choice for the Hyades cluster. It claims to achieve performance comparable to the [[Intel MKL]].
+
+The OpenBLAS library {{Span|libopenblas.a}} contain object codes for all routines in BLAS, CBLAS, LAPACK, and LAPACKE.
+
+== Intel MKL ==
+{{Main|Intel MKL}}
+
+Intel MKL (Math Kernel Library) is a library of optimized math routines for science, engineering, and financial applications. Core math functions include BLAS, LAPACK, ScaLAPACK, sparse solvers, fast Fourier transforms, and vector math. The routines in MKL are hand-optimized specifically for Intel processors.
+
+== GSL ==
+{{Main|GSL}}
+
+[http://www.gnu.org/software/gsl/ GSL] (GNU Scientific Library) is a numerical library for C and C++ programmers. It provides a wide range of mathematical routines such as random number generators, special functions and least-squares fitting. GSL 1.16, compiled with GCC, is installed at {{Span|/pfs/sw/serial/gcc/gsl-1.16}}.
+
+GSL includes BLAS supports. To use the CBLAS library provided by GSL, include the appropriate GSL header in your C/C++ code:
+<syntaxhighlight lang="c">
+#include <gsl/gsl_cblas.h>
+</syntaxhighlight>
+
+To compile and link with GSL:
+<pre>
+$ gcc -o cblaspgm.x cblaspgm.c -I/pfs/sw/serial/gcc/gsl-1.16/include \
+    -L/pfs/sw/serial/gcc/gsl-1.16/lib -lgsl -lgslcblas
+</pre>
+
+or
+<pre>
+$ module load gsl
+$ gcc -o cblaspgm.x cblaspgm.c -lgsl -lgslcblas
+</pre>
+
+== uBLAS ==
+
+[[Boost]] includes uBLAS, a C++ template class library that provides BLAS level 1, 2, 3 functionality for dense, packed and sparse matrices. The design and implementation unify mathematical notation via operator overloading and efficient code generation via expression templates<ref>[http://www.boost.org/doc/libs/1_57_0/libs/numeric/ublas/doc/index.html uBLAS]</ref>.
+
+There are a few uBLAS examples at http://www.guwi17.de/ublas/examples/. To compile, e.g., the C++ program for Example 6 (Solve a System of Linear Equations using GMRES):
+<pre>
+$ g++ -o gmres.x main_gmres.cpp -I/pfs/sw/serial/gcc/boost-1.57.0/include
+</pre>
+'''Note''' uBLAS is a header-only library.
+
+== GPU accelerated BLAS ==
+
+=== cuBLAS === 
+The [https://developer.nvidia.com/cuBLAS cuBLAS] library is an implementation of BLAS (Basic Linear Algebra Subprograms) on top of the NVIDIA CUDA runtime. It, however, is not a drop-in replacement of standard BLAS. One must use the cuBLAS API or the newer cuBLAS-XT API to access the cuBLAS Library. Consult [http://pleiades.ucsc.edu/doc/cuda/6.5/cublas/index.html cuBLAS User Guide] for details.
+
+=== NVBLAS ===
+The NVBLAS library ''is'' a drop-in replacement of standard BLAS. It can accelerate most BLAS Level-3 routines by dynamically routing BLAS calls to one or more NVIDIA GPUs present in the system, when the characteristics of the call make it to speedup on a GPU. NVBLAS is built on top of the cuBLAS Library using only the CUBLASXT API. NVBLAS also requires the presence of a CPU BLAS library on the system. Consult [http://pleiades.ucsc.edu/doc/cuda/6.5/nvblas/index.html NVBLAS User Guide] for details.
+
+== References ==
+<references />
+
+[[Category:Library]]
