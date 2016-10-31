@@ -1,0 +1,69 @@
+[https://www.dealii.org/ deal.II] is a C++ software library supporting the creation of finite element code<ref>[https://www.dealii.org/8.2.1/index.html deal.II 8.2.1 Documentation]</ref>.
+
+== Building deal.II 8.2.1 ==
+
+deal.II uses the [http://www.cmake.org/ CMake] configuration and build system<ref>[https://www.dealii.org/8.2.1/readme.html Installation instructions and further information on deal.II]</ref>. Our goal here is to build a pure MPI version of deal.II. '''deal.II''' enables multithreading by default, with the help of the [http://www.threadingbuildingblocks.org Threading Building Blocks (TBB)] library. We can disable multithreading via the '''DEAL_II_WITH_THREADS''' configuration toggle passed to cmake<ref>[https://github.com/dealii/dealii/wiki/Frequently-Asked-Questions deal.II - Frequently Asked Questions]</ref>.
+
+However, disabling multithreading alone is not enough, as the CMake configuration system for deal.II is poorly written! Regardless whether multithreading is turned on or off, CMake will always configure the flag {{Span|-openmp}} for Intel C++ compiler (see {{Span|dealii-8.2.1/cmake/checks/check_01_cpu_features.cmake}}). That flag will in turn cause the thread safe version of the [[Intel MPI]] library ({{Span|-mt_mpi}}) to be linked! Unless all of deall.II's dependencies ([[p4est]], [[Trilinos]], etc.) are linked with the thread safe version of the [[Intel MPI]] library, the building of the deall.II libraries and applications will fail!
+
+Here we document how we build a pure MPI version of deal.II 8.2.1 on Hyades.
+
+{{Item}} [https://www.dealii.org/download.html Download deal.II 8.2.1] and save the tar ball at ''/scratch'' on [[Hyades]].
+
+{{Item}} Unpack the tar ball:
+<pre>
+$ cd /scratch
+$ tar xvfz dealii-8.2.1.tar.gz
+$ cd dealii-8.2.1
+</pre>
+
+{{Item}} Delete the last 26 lines from {{Span|dealii-8.2.1/cmake/checks/check_01_cpu_features.cmake}} (all the junks related to '''OpenMP''').
+
+{{Item}} Configure, compile, and install the deal.II library<ref>[https://www.dealii.org/8.2.1/users/cmake.html Details on the deal.II configuration and build system]</ref>:
+<pre>
+$ mkdir build
+$ cd build
+
+$ cmake \
+-DCMAKE_BUILD_TYPE:STRING=Release \
+-DCMAKE_VERBOSE_MAKEFILE:BOOL=ON \
+-DCMAKE_INSTALL_PREFIX=/pfs/sw/parallel/impi_intel/dealii-8.2.1 \
+-DDEAL_II_WITH_MPI=ON \
+-DDEAL_II_WITH_THREADS=OFF \
+-DCMAKE_C_COMPILER=mpiicc \
+-DCMAKE_CXX_COMPILER=mpiicpc \
+-DCMAKE_Fortran_COMPILER=mpiifort \
+-DLAPACK_LIBRARIES:STRING="-lmkl_intel_lp64;-lmkl_core;-lmkl_sequential" \
+-DTRILINOS_DIR=/pfs/sw/parallel/impi_intel/trilinos-11.12.1 \
+-DP4EST_DIR=/pfs/sw/parallel/impi_intel/p4est-1.1 \
+.. &> cmake.log
+
+$ VERBOSE=1 make -j8 install &> make.log
+</pre>
+
+'''Note''':
+# deal.II 8.2.1 is installed at {{Span|/pfs/sw/parallel/impi_intel/dealii-8.2.1|color=blue}} ({{Span|-DCMAKE_INSTALL_PREFIX}})
+# deal.II has a large number of optional interfaces to other libraries. Here we enable the interfaces to [[Trilinos]] & [[p4est]]
+# Since we are building a pure MPI version of deal.II, we link it with the sequential version of [[Intel MKL]]
+# You can use CMake variables {{Span|CMAKE_C_FLAGS|color=blue}} and {{Span|CMAKE_CXX_FLAGS|color=blue}} to set C/C++ compiler flags
+
+== Using deal.II ==
+
+Consult the [https://www.dealii.org/8.2.1/ deal.II Documentation] to learn how to use CMake to configure your projects with deal.II<ref>[https://www.dealii.org/8.2.1/users/cmakelists.html How to use CMake to configure your projects with deal.II]</ref>.
+
+deal.II 8.2.1 is installed at {{Span|/pfs/sw/parallel/impi_intel/dealii-8.2.1|color=blue}}. To facilitate the usage of deal.II, I've created a [[module]] {{Span|deal.II}} to set up environment for the synonymous library<ref>[https://gcc.gnu.org/onlinedocs/gcc-4.8.4/gcc/Environment-Variables.html Environment Variables Affecting GCC]</ref>.
+
+{{Item}} To display information about the module:
+<pre>
+$ module show deal.II
+</pre>
+
+{{Item}} To load the module:
+<pre>
+$ module load deal.II
+</pre>
+
+== References ==
+<references />
+
+[[Category:Library]]
