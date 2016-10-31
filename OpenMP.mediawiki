@@ -1,0 +1,1 @@
+https://www.dartmouth.edu/~rc/classes/intro_openmp/compile_run.html
