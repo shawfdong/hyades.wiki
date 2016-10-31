@@ -1,0 +1,267 @@
+e'll use VirtualBox VMs to test GlusterFS.
+
+1. NAT Network
+
+10.0.2.0/24
+
+Oddly, all VMs have the same IP address: 10.0.2.15 !!!
+
+
+2. VirtualBox Host-Only Network:
+
+192.168.56.0/24
+
+DHCP Server:
+
+Server Address: 192.168.56.100
+Server Mask: 255.255.255.0
+Lower Address Bound: 192.168.56.101
+Upper Address Bound: 192.168.56.254
+
+
+GlusterFS:
+
+1. Storage SIG Yum Repos
+
+* https://wiki.centos.org/SpecialInterestGroup/Storage/gluster-Quickstart
+
+2. EPEL:
+
+* http://www.tecmint.com/introduction-to-glusterfs-file-system-and-installation-on-rhelcentos-and-fedora/
+* https://www.howtoforge.com/high-availability-storage-with-glusterfs-3.2.x-on-centos-6.3-automatic-file-replication-mirror-across-two-storage-servers
+
+Let's use EPEL.
+
+<pre>
+# yum install epel-release
+</pre>
+
+But EPEL no longer provides glusterfs-server. Use:
+<pre>
+# wget -P /etc/yum.repos.d http://download.gluster.org/pub/gluster/glusterfs/LATEST/EPEL.repo/glusterfs-epel.repo
+# yum install glusterfs-server
+# chkconfig glusterfsd on
+
+# halt -p
+</pre>
+
+Clone VM: Clone type: Full Clone. Check "Reinitialize the MAC address of all network cards".
+
+Modify:
+# /etc/udev/rules.d/70-persistent-net.rules
+# /etc/sysconfig/network HOSTNAME=c6-1.local
+# /etc/sysconfig/network-scripts/ifcfg-eth0
+# /etc/sysconfig/network-scripts/ifcfg-eth1
+</pre>
+
+
+/etc/hosts:
+<pre>
+192.168.56.11 c6-1.local c6-1
+192.168.56.12 c6-2.local c6-2
+192.168.56.13 c6-3.local c6-3
+192.168.56.14 c6-4.local c6-4
+</pre>
+
+<pre>
+# fdisk /dev/sdb
+
+Command (m for help): n
+Command action
+   e   extended
+   p   primary partition (1-4)
+p
+Partition number (1-4): 1
+First cylinder (1-1044, default 1):
+Using default value 1
+Last cylinder, +cylinders or +size{K,M,G} (1-1044, default 1044):
+Using default value 1044
+
+Command (m for help): p
+
+Disk /dev/sdb: 8589 MB, 8589934592 bytes
+255 heads, 63 sectors/track, 1044 cylinders
+Units = cylinders of 16065 * 512 = 8225280 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disk identifier: 0x91f128b2
+
+   Device Boot      Start         End      Blocks   Id  System
+/dev/sdb1               1        1044     8385898+  83  Linux
+
+
+Command (m for help): w
+The partition table has been altered!
+
+Calling ioctl() to re-read partition table.
+Syncing disks.
+</pre>
+
+<pre>
+# mkfs.xfs -i size=512 /dev/sdb1
+meta-data=/dev/sdb1              isize=512    agcount=4, agsize=524119 blks
+         =                       sectsz=512   attr=2, projid32bit=0
+data     =                       bsize=4096   blocks=2096474, imaxpct=25
+         =                       sunit=0      swidth=0 blks
+naming   =version 2              bsize=4096   ascii-ci=0
+log      =internal log           bsize=4096   blocks=2560, version=2
+         =                       sectsz=512   sunit=0 blks, lazy-count=1
+realtime =none                   extsz=4096   blocks=0, rtextents=0
+</pre>
+
+<pre>
+# xfs_admin -L brick /dev/sdb1
+writing all SBs
+new label = "brick"
+</pre>
+
+<pre>
+# mkdir /brick
+</pre>
+
+/etc/fstab:
+<pre>
+/dev/sdb1               /brick                  xfs     defaults        1 2
+</pre>
+
+Let's disable iptables:
+<pre>
+# chkconfig iptables off
+# reboot
+</pre>
+
+
+<pre>
+[root@c6-1 ~]# gluster peer probe c6-2
+peer probe: success.
+[root@c6-1 ~]# gluster peer probe c6-3
+peer probe: success.
+[root@c6-1 ~]# gluster peer probe c6-4
+peer probe: success.
+
+[root@c6-1 ~]# gluster peer status
+Number of Peers: 3
+
+Hostname: c6-2
+Uuid: e02a3b8f-5d6d-4cfe-a162-9c44c0967b5e
+State: Peer in Cluster (Connected)
+
+Hostname: c6-3
+Uuid: 7ce91fee-ccb5-4f4e-a5b6-928aad1c49e7
+State: Peer in Cluster (Connected)
+
+Hostname: c6-4
+Uuid: 4fe2f9df-36d3-4bcb-870c-372c3dc8aaf7
+State: Peer in Cluster (Connected)
+</pre>
+
+<pre>
+[root@c6-3 ~]# gluster peer status
+Number of Peers: 3
+
+Hostname: c6-1.local
+Uuid: e4253080-7d4c-47e1-ba55-715fb311aa3c
+State: Peer in Cluster (Connected)
+
+Hostname: c6-2
+Uuid: e02a3b8f-5d6d-4cfe-a162-9c44c0967b5e
+State: Peer in Cluster (Connected)
+
+Hostname: c6-4
+Uuid: 4fe2f9df-36d3-4bcb-870c-372c3dc8aaf7
+State: Peer in Cluster (Connected)
+</pre>
+
+<pre>
+# gluster volume create gfs replica 2 c6-1:/brick c6-2:/brick c6-3:/brick c6-4:/brick
+volume create: gfs: failed: The brick c6-1:/brick is a mount point. Please create a sub-directory under the mount point and use that as the brick directory. Or use 'force' at the end of the command if you want to override this behavior.
+</pre>
+
+<pre>
+[root@c6-1 ~]# mkdir /brick/gfs
+[root@c6-4 ~]# mkdir /brick/gfs
+</pre>
+
+<pre>
+[root@c6-1 ~]# gluster volume create gfs replica 2 c6-1:/brick/gfs c6-2:/brick/gfs c6-3:/brick/gfs c6-4:/brick/gfs
+volume create: gfs: success: please start the volume to access data
+
+[root@c6-1 ~]# gluster volume start gfs
+volume start: gfs: success
+
+[root@c6-1 ~]# gluster volume info
+
+Volume Name: gfs
+Type: Distributed-Replicate
+Volume ID: d3e62a2a-dc8f-4649-84a9-9d7407a3243a
+Status: Started
+Number of Bricks: 2 x 2 = 4
+Transport-type: tcp
+Bricks:
+Brick1: c6-1:/brick/gfs
+Brick2: c6-2:/brick/gfs
+Brick3: c6-3:/brick/gfs
+Brick4: c6-4:/brick/gfs
+Options Reconfigured:
+performance.readdir-ahead: on
+</pre>
+
+
+GlusterFS client:
+<pre>
+# yum install epel-release
+
+# wget -P /etc/yum.repos.d http://download.gluster.org/pub/gluster/glusterfs/LATEST/EPEL.repo/glusterfs-epel.repo
+
+# yum install glusterfs-client
+
+# mkdir /gfs
+
+# mount -t glusterfs c6-1:/gfs /gfs
+
+# df -h
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/vg_c60-lv_root
+                       14G  826M   13G   7% /
+tmpfs                 1.9G     0  1.9G   0% /dev/shm
+/dev/sda1             477M   57M  395M  13% /boot
+c6-1:/gfs              16G   65M   16G   1% /gfs
+
+</pre>
+
+NFS client:
+<pre>
+# yum install nfs-utils
+
+[root@c6-0 ~]# mount -t nfs c6-4:/gfs /nfs
+mount.nfs: rpc.statd is not running but is required for remote locking.
+mount.nfs: Either use '-o nolock' to keep locks local, or start statd.
+mount.nfs: an incorrect mount option was specified
+
+[root@c6-0 ~]# mount -t nfs -o nolock c6-4:/gfs /nfs
+</pre>
+
+However,
+<pre>
+[root@c6-4 ~]# chkconfig --list | grep nfs
+nfs             0:off   1:off   2:off   3:off   4:off   5:off   6:off
+nfslock         0:off   1:off   2:off   3:on    4:on    5:on    6:off
+
+[root@c6-4 ~]# ps aux | grep stat
+rpcuser   1520  0.0  0.1  26488  4444 ?        Ss   14:55   0:00 /sbin/rpc.statd
+</pre>
+
+
+Reboot to make sure nfslock is started on the client:
+<pre>
+# chkconfig --list | grep nfs
+nfs             0:off   1:off   2:off   3:off   4:off   5:off   6:off
+nfslock         0:off   1:off   2:off   3:on    4:on    5:on    6:off
+
+[root@c6-0 ~]# /etc/init.d/nfslock status
+rpc.statd (pid  1220) is running...
+[root@c6-0 ~]# mount -t nfs -o tcp c6-2:/gfs /nfs
+[root@c6-0 ~]# mount -t glusterfs c6-4:/gfs /gfs
+</pre>
+
+It works now!
