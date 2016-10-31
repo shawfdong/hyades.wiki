@@ -1,0 +1,10 @@
+My web server of choice is [http://nginx.org/ nginx], written by Igor Sysoev, a Russian software engineer. Nginx focuses on high performance, high concurrency and low memory usage. Unlike the Apache web server that defaults to a threaded or process-oriented approach, nginx uses an asynchronous event-driven approach to handling requests.
+
+Pre-built packages of nginx are available at http://nginx.org/. Instructions are given there on [http://nginx.org/en/linux_packages.html how to set up a yum repository for the RHEL/CentOS distributions].
+
+== References ==
+
+# [http://www.aosabook.org/en/nginx.html  Architecture of nginx]
+# [https://www.linode.com/docs/websites/nginx/basic-nginx-configuration/ Basic Nginx Configuration]
+# [http://nginx.org/en/docs/ nginx documentation]
+# [http://wiki.nginx.org/Main nginx wiki]
