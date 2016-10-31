@@ -1,0 +1,131 @@
+* [http://docstore.mik.ua/orelly/networking_2ndEd/nfs/ch18_01.htm Managing NFS and NIS - Client-Side Performance Tuning]
+* [http://tldp.org/HOWTO/TCP-Keepalive-HOWTO/index.html TCP Keepalive HOWTO]
+* [http://h41361.www4.hp.com/tipnfs.html Keeping NFS running and what to do if it isn't]
+* [https://www.freebsd.org/doc/handbook/network-nfs.html FreeBSD - NFS]
+* [http://www.time-travellers.org/shane/papers/NFS_considered_harmful.html Use of NFS Considered Harmful]
+<pre>
+# echo 600 > /proc/sys/net/ipv4/tcp_keepalive_time
+</pre>
+
+ipmon on freebsd
+
+fuser, linux lockmgr
+
+== tcsh hangs for a few minutes with error ==
+* [http://0pointer.de/blog/projects/locking.html On the Brokenness of File Locking]
+* [http://serverfault.com/questions/66919/file-locks-on-an-nfs File locks on an NFS?]
+* [http://docstore.mik.ua/orelly/networking_2ndEd/nfs/ch11_01.htm NFS - File Locking]
+* [https://www.centos.org/docs/5/html/Deployment_Guide-en-US/ch-nfs.html CentOS 5 - Network File System (NFS)]
+* [http://forum.open-e.com/showthread.php?825-NFS-Locking-issues-with-FreeBSD NFS Locking issues with FreeBSD]
+
+POSIX File locking as available with fcntl(F_SET_LK): 
+<pre>
+fcntl(6, F_SETLKW, {type=F_RDLCK, whence=SEEK_SET, start=0, len=0}) = -1 ENOLCK
+nolock option
+</pre>
+
+NFS automount:
+http://linuxgazette.net/155/prestia.html
+
+<pre>
+debugging autofs:
+# /etc/init.d/autofs stop
+Stopping automount:                                        [  OK  ]
+
+# automount -f -d
+Starting automounter version 5.0.5-55.el6_3, master map auto.master
+…
+handle_packet: type = 3
+handle_packet_missing_indirect: token 32, name dong, request pid 5593
+attempting to mount entry /home/dong
+lookup_mount: lookup(file): looking up dong
+lookup_mount: lookup(file): dong -> -nfsvers=3	10.6.7.1:/export/home/&
+parse_mount: parse(sun): expanded entry: -nfsvers=3	10.6.7.1:/export/home/dong
+parse_mount: parse(sun): gathered options: nfsvers=3
+parse_mount: parse(sun): dequote("10.6.7.1:/export/home/dong") -> 10.6.7.1:/export/home/dong
+parse_mount: parse(sun): core of entry: options=nfsvers=3, loc=10.6.7.1:/export/home/dong
+sun_mount: parse(sun): mounting root /home, mountpoint dong, what 10.6.7.1:/export/home/dong, fstype nfs, options nfsvers=3
+mount_mount: mount(nfs): root=/home name=dong what=10.6.7.1:/export/home/dong, fstype=nfs, options=nfsvers=3
+mount_mount: mount(nfs): nfs options="nfsvers=3", nosymlink=0, ro=0
+get_nfs_info: called with host 10.6.7.1(10.6.7.1) proto tcp version 0x70
+get_nfs_info: nfs v3 rpc ping time: 0.000261
+get_nfs_info: host 10.6.7.1 cost 260 weight 0
+get_nfs_info: called with host 10.6.7.1(10.6.7.1) proto udp version 0x70
+get_nfs_info: nfs v3 rpc ping time: 0.000190
+get_nfs_info: nfs v2 rpc ping time: 0.000182
+get_nfs_info: host 10.6.7.1 cost 185 weight 0
+prune_host_list: selected subset of hosts that support NFS3 over TCP
+mount_mount: mount(nfs): calling mkdir_path /home/dong
+mount_mount: mount(nfs): calling mount -t nfs -s -o nfsvers=3 10.6.7.1:/export/home/dong /home/dong
+>> mount.nfs: access denied by server while mounting 10.6.7.1:/export/home/dong
+mount(nfs): nfs: mount failure 10.6.7.1:/export/home/dong on /home/dong
+dev_ioctl_send_fail: token = 32
+failed to mount /home/dong
+
+apparently, ZFS on FreeBSD, by default, don’t allow mount subdirectories (???)
+
+2 fixes:
+1). Change ZFS setting allow export of subdirs
+2). use static NFS mount
+
+== Intel Compilers ==
+
+32-bit requires 32-bit libraries
+32-bit libraries not found on this system.
+This product release requires the presence of 32-bit compatibility libraries
+when running on Intel(R) 64 architecture systems. One or more of these libraries
+could not be found:
+    libstdc++ (including libstdc++6)
+    glibc
+    libgcc
+Without these libraries, the compiler and the debugger will not function
+properly.  Please refer to Release Notes for more information.
+
+# pwd
+/export/rocks/install/rocks-dist/x86_64/RedHat/RPMS
+# rpm -ivh libgcc-4.4.6-4.el6.i686.rpm 
+Preparing...                ########################################### [100%]
+   1:libgcc                 ########################################### [100%]
+# rpm -ivh libstdc++-4.4.6-4.el6.i686.rpm 
+Preparing...                ########################################### [100%]
+   1:libstdc++              ########################################### [100%]
+
+Vtune
+
+Power analysis feature is not supported on your platform and will not be
+activated automatically.
+After the installation completes, see 'Building and Managing Power Analysis
+Driver' online help topic for information on how to enable power analysis on
+your platform.
+
+Driver parameters:
+    Sampling driver install type: Driver will be built
+    Power driver install type: Driver kit files will be installed only
+    Drivers will be accessible to everyone on this system. To restrict access,
+        select Customize Installation > Change advanced options > Driver is acce
+ssible to
+        and set group access.
+    Load drivers: yes
+    Reload automatically at reboot: yes
+    Per-user collection mode: no
+
+Sampling driver built successfully
+Sampling driver loaded with warning: NMI watchdog timer is enabled. Turn off the nmi_watchdog timer before running sampling.
+Sampling driver boot script installed successfully
+
+/opt/intel/vtune_amplifier_xe_2013/powerdk/src
+
+http://software.intel.com/en-us/articles/disable-nmi-watchdog-when-using-pmu-event-based-sampling
+
+sampling driver:
+# lsmod
+Module                  Size  Used by
+vtsspp                345991  0 
+sep3_10               303691  0 
+
+/etc/init.d/sep3_10
+# /etc/init.d/sep3_10 status
+pax driver is loaded and owned by group "vtune" with file permissions "666".
+sep3_10 driver is loaded and owned by group "vtune" with file permissions "666".
+vtsspp driver is loaded and owned by group "vtune" with file permissions "666".
+</pre>
