@@ -1,0 +1,9 @@
+<pre>
+# cd /scratch
+# wget http://downloads.typesafe.com/scala/2.11.7/scala-2.11.7.tgz
+</pre>
+
+<pre>
+$ cd /pfs/sw/java
+$ tar xvfz /scratch/scala-2.11.7.tgz
+</pre>
