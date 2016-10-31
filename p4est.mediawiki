@@ -1,0 +1,71 @@
+The [http://www.p4est.org/ p4est] software library enables the dynamic management of a collection of adaptive octrees, conveniently called a forest of octrees. p4est is designed to work in parallel and scales to hundreds of thousands of processor cores.
+
+== Building p4est 1.1 with Intel MKL ==
+
+'''p4est''' requires [[BLAS]] and [[LAPACK]]. Here we build '''p4est''' with [[Intel MKL]].
+
+{{Item}} Download the latest release tarball of p4est:
+<pre>
+$ cd /scratch
+$ wget http://p4est.github.io/release/p4est-1.1.tar.gz
+$ tar xvfz p4est-1.1.tar.gz
+$ cd p4est-1.1
+</pre>
+
+{{Item}} Configure and compile p4est 1.1 with [[Intel MKL]], using Intel MPI using Intel compilers:
+<pre>
+$ export CC=mpiicc
+$ export CXX=mpiicpc
+$ export FC=mpiifort
+$ export F77=mpiifort
+$ export LIBS="-lmkl_intel_lp64 -lmkl_core -lmkl_sequential"
+$ ./configure \
+--prefix=/pfs/sw/parallel/impi_intel/p4est-1.1 \
+--enable-mpi
+
+$ make -j8
+$ make install
+</pre>
+
+'''p4est''' 1.1 is installed at {{Span|/pfs/sw/parallel/impi_intel/p4est-1.1|color=blue}}.
+
+== Building p4est 1.1 with Netlib LAPACK ==
+
+Initially we built p4est 1.1 with the Netlib reference [[BLAS]] & [[LAPACK]], which are not optimized for performance. Here is what I did:
+<pre>
+$ export CC=mpiicc
+$ export CXX=mpiicpc
+$ export FC=mpiifort
+$ export F77=mpiifort
+$ export LIBS=-lgfortran
+$ ./configure \
+--prefix=/pfs/sw/parallel/impi_intel/p4est-1.1 \
+--enable-mpi --enable-shared=no \
+--with-blas=/pfs/sw/serial/gcc/lapack-3.5.0/lib/libblas.a \
+--with-lapack=/pfs/sw/serial/gcc/lapack-3.5.0/lib/liblapack.a
+
+$ make
+$ make install
+</pre>
+'''Note''' Netlib [[BLAS]] & [[LAPACK]] were compiled using {{Span|gfortran|color=blue}}. To link a C/C++ program with those libraries, we must link it with {{Span|libgfortran|color=blue}} too ({{Span|<nowiki>export LIBS=-lgfortran</nowiki>}}).
+
+== Using p4est ==
+
+There is a howto document that documents the basic interface design of p4est<ref>[http://p4est.github.io/p4est-howto.pdf The p4est software for parallel AMR Howto document and step-by-step examples]</ref> and there are [http://github.com/cburstedde/p4est/tree/master/example/steps/ step-by-step examples] for p4est.
+
+p4est 1.1 is installed at {{Span|/pfs/sw/parallel/impi_intel/p4est-1.1|color=blue}}. To facilitate the usage of p4est, I've created a [[module]] {{Span|p4est}} to set up environment for the synonymous library<ref>[https://gcc.gnu.org/onlinedocs/gcc-4.8.4/gcc/Environment-Variables.html Environment Variables Affecting GCC]</ref>.
+
+{{Item}} To display information about the module:
+<pre>
+$ module show p4est
+</pre>
+
+{{Item}} To load the module:
+<pre>
+$ module load p4est
+</pre>
+
+== References ==
+<references />
+
+[[Category:Library]]
