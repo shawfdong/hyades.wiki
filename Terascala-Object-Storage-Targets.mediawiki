@@ -1,0 +1,93 @@
+In the [[Terascala Lustre Storage]], each pair of [[Terascala_Object_Storage_Servers|Object Storage Servers]] redundantly attaches to a pair of  Dell MD3220 Storage Arrays<ref>[http://pleiades.ucsc.edu/doc/dell/powervault/md3200-technical-guidebook.pdf DELL PowerVault MD3200/MD3220 Series of Storage Arrays]</ref>:
+
+[[File:TS_OSS.png|800px|link=https://pleiades.ucsc.edu/hyades/images/7/7e/TS_OSS.png|OSS SAS Interconnects]]
+
+and each MD3220 Storage Array redundantly attaches to a Dell MD1200 Storage Array, for storage expansion:
+
+[[File:TS_MD3200_to_MD1200.png|800px|link=https://pleiades.ucsc.edu/hyades/images/8/8b/TS_MD3200_to_MD1200.png|MD3200 to MD1200 SAS Interconnects]]
+
+There are 2 active/active RAID controllers on each MD3220 Storage Array. Each controller is equipped with four 6Gb SAS ports, and one Ethernet port for LAN out-of-band management:
+
+{| class="wikitable"
+|-
+! hostname !! Description !! IP Address
+|- 
+| hss3-osts-01-a.A || top Ethernet port of Object Storage Target MD3220 #1 || 192.168.3.202
+|-
+| hss3-osts-01-a.B || bottom Ethernet port of Object Storage Target MD3220 #1 || 192.168.4.202
+|-
+| hss3-osts-01-b.A || top Ethernet port of Object Storage Target MD3220 #2 || 192.168.3.203
+|-
+| hss3-osts-01-b.B || bottom Ethernet port of Object Storage Target MD3220 #2 || 192.168.4.203
+|- 
+| hss3-osts-02-a.A || top Ethernet port of Object Storage Target MD3220 #3 || 192.168.3.204
+|-
+| hss3-osts-02-a.B || bottom Ethernet port of Object Storage Target MD3220 #3 || 192.168.4.204
+|-
+| hss3-osts-02-b.A || top Ethernet port of Object Storage Target MD3220 #4 || 192.168.3.205
+|-
+| hss3-osts-02-b.B || bottom Ethernet port of Object Storage Target MD3220 #4 || 192.168.4.205
+|}
+
+We can get a summary report of, e.g., the first Object Storage Target MD3220 Storage Array, using the Dell PowerVault Modular Disk Storage Arrays CLI tool '''SMcli'''<ref>[http://pleiades.ucsc.edu/doc/dell/powervault/md3200_CLI_Guide.pdf Dell PowerVault Modular Disk Storage Arrays CLI Guide]</ref>:
+<pre>
+# /opt/dell/mdstoragemanager/client/SMcli hss3-osts-01-a.A hss3-osts-01-a.B \
+    -S -quick -c "show storageArray summary;"
+</pre>
+Note that here we specify both hostnames of two management ports for redundancy. It is not necessary to specify both; using just one hostname or IP will work too.
+
+There are 12x 3.5" 2TB 7200rpm SAS drives in the MD3220 enclosure and 12x more 3.5" 2TB 7200rpm SAS drives in the attached MD1200 enclosure, as reported by:
+<pre>
+# SMcli hss3-osts-01-a.A hss3-osts-01-a.B -S -quick -c "show allPhysicalDisks;"
+</pre>
+
+The 24 drives are divided into 4 '''disk groups''' (A disk group is a set of physical disks that the controller logically groups together to provide one or more virtual disks to a host); a RAID-5 virtual disk (volume) is created on each disk group:
+<pre>
+# SMcli hss3-osts-01-a.A hss3-osts-01-a.B -S -quick -c "show allVirtualDisks;"
+   Number of standard virtual disks: 4
+
+   Name     Thin Provisioned     Status     Capacity      Accessible by     Source               
+   OST_0    No                   Optimal    9,312.578 GB  Host Group HG1    Disk Group DG_OST_0  
+   OST_1    No                   Optimal    9,312.578 GB  Host Group HG1    Disk Group DG_OST_1  
+   OST_2    No                   Optimal    9,312.578 GB  Host Group HG1    Disk Group DG_OST_2  
+   OST_3    No                   Optimal    9,312.578 GB  Host Group HG1    Disk Group DG_OST_3  
+
+# SMcli hss3-osts-01-a.A hss3-osts-01-a.B -S -quick -c "show diskGroup [DG_OST_3];"
+   Name:              DG_OST_3                          
+                                                        
+      Status:         Optimal                           
+      Capacity:       9,312.578 GB                      
+      Current owner:  RAID Controller Module in slot 1  
+
+      Data Service (DS) Attributes
+
+         RAID level:                    5                           
+         Physical Disk media type:      Physical Disk               
+         Physical Disk interface type:  Serial Attached SCSI (SAS)  
+         Enclosure loss protection:     No                          
+         Secure Capable:                No                          
+         Secure:                        No                          
+
+      Total Virtual Disks:          1         
+         Standard virtual disks:    1         
+         Repository virtual disks:  0         
+         Free Capacity:             0.000 MB  
+
+      Associated physical disks - present (in piece order)
+      Total physical disks present: 6
+
+         Enclosure     Slot  
+         1             6     
+         1             7     
+         1             8     
+         1             9     
+         1             10    
+         1             11    
+</pre>
+Note here Enclosure 0 is MD3220 and Enclosure 1 is the attached MD1200.
+
+== See Also ==
+* [[Terascala Metadata Target]]
+
+== References ==
+<references />
