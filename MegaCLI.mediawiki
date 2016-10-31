@@ -1,0 +1,80 @@
+MegaCLI is command line utility by [http://www.lsi.com/pages/default.aspx LSI]. One can use this utility to configure, monitor, and maintain the MegaRAID SAS RAID controllers and the devices connected to them<ref>[http://pleiades.ucsc.edu/doc/lsi/MegaRAID_SAS_Software_User_Guide.pdf MegaRAID SAS Software User Guide]</ref>.
+
+== Installation on FreeBSD ==
+MegaCLI is in the Ports Collection<ref>[https://www.freebsd.org/doc/handbook/ports-using.html FreeBSD Handbook - Using the Ports Collection]</ref>.
+
+{{Item}} Update {{Span|/usr/ports}}:
+<pre>
+# portsnap fetch update
+</pre>
+
+{{Item}} Install {{Span|Portmaster}}:
+<pre>
+# cd /usr/ports/ports-mgmt/portmaster
+# make install clean
+</pre>
+
+{{Item}} If running FreeBSD 9.x, ensure that the Ports Collection registers new software with pkg:
+<pre>
+# echo 'WITH_PKGNG=yes' >> /etc/make.conf
+</pre>
+
+{{Item}} Search for MegaCLI:
+<pre>
+# cd /usr/ports
+# make search name=megacli
+</pre>
+
+{{Item}} Install MegaCLI:
+<pre>
+# cd /usr/ports/sysutils/megacli
+# make install clean
+</pre>
+
+== Some useful commands ==
+
+MegaCli was probably conceived by a very twisted mind. There are tons of very opaque command line options but very little documentation! Here are some useful commands.
+
+{{Item}} Show help:
+<pre>
+# MegaCli -help
+</pre>
+
+{{Item}} List information about the RAID adapter(s):
+<pre>
+# MegaCli -AdpAllInfo -aAll
+</pre>
+
+{{Item}} List information about enclosures:
+<pre>
+# MegaCli -EncInfo -aALL
+</pre>
+
+{{Item}} List information about physical drives:
+<pre>
+# MegaCli -PDList -aAll
+# MegaCli -PDlist -a0 | grep -e '^Enclosure Device ID:' -e '^Slot Number:'
+</pre>
+
+{{Item}} List information about the physical drive in slot 1 of enclosure 9:
+<pre>
+# MegaCli -pdInfo -PhysDrv '[9:1]' -a0
+</pre>
+
+{{Item}} List information about virtual disks:
+<pre>
+# MegaCli -LDInfo -Lall -aAll
+</pre>
+
+{{Item}} List information about the BBU (battery backup-up unit):
+<pre>
+# MegaCli -AdpBbuCmd -aAll
+</pre>
+
+=== Further Readings ===
+* [http://artipc10.vub.ac.be/wordpress/2011/09/12/megacli-useful-commands/ MegaCLI: Useful Commands]
+* [http://hwraid.le-vert.net/wiki/LSIMegaRAIDSAS LSI MegaRAID SAS]
+* [https://twiki.cern.ch/twiki/bin/view/FIOgroup/DiskRefPerc PERC RAID Controllers]
+
+== References ==
+<references />
