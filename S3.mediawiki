@@ -1,0 +1,223 @@
+The [[Huawei Universal Distributed Storage]] (UDS) is a clone of [[wikipedia:Amazon_S3|Amazon S3 (Simple Storage Service)]]<ref>[http://aws.amazon.com/s3/ Amazon S3]</ref>. Amazon S3 is a web service that enables you to store data in the cloud. S3 manages data with an object storage architecture. S3 stores arbitrary objects (computer files) up to 5 TB in size, each accompanied by up to 2 KB of metadata. [[#Objects|Objects]] are organized into [[#Buckets|buckets]] (each owned by an account on Huawei UDS), and identified within each bucket by a unique, user-assigned ''key''.
+
+Buckets and objects can be created, listed, and retrieved using a [[wikipedia:Representational_state_transfer|REST]]-style HTTP interface. Additionally, objects can be downloaded using the HTTP GET interface. Requests are authorized using an access control list associated with each bucket and object.
+
+Bucket names and keys are chosen so that objects are addressable using either of the following HTTP URLs (note that our Huawei cloud storage's domain name is '''yun.ucsc.edu''', which is different from Amazons S3's ''s3.amazonaws.com'') :
+* <nowiki>http://</nowiki>{{Span|yun.ucsc.edu|color=blue}}/{{Span|''bucket''}}/{{Span|''key''}}
+* <nowiki>http://</nowiki>{{Span|''bucket''}}.{{Span|yun.ucsc.edu|color=blue}}/{{Span|''key''}}
+
+Each account on Huawei UDS is assigned a pair of access keys: an '''access key ID''' (serving as the ''user ID'') and a '''secret access key''' (serving as the ''password''). If you have an account on Huawei UDS (to request one, please contact [[Shawfeng Dong]]), there is a file named {{Span|UDS.txt}} in your home directory on Hyades, containing your access keys.
+
+== S3 Basics ==
+Amazon S3 is a simple key, value store designed to store as many objects as you want. Files uploaded to S3 are called '''objects'''; and objects are stored in one or more '''buckets'''.
+
+=== Buckets ===
+Every file you upload to S3 is stored in a container called '''bucket''', which is sort of like a directory or folder of a conventional file system. There are some restrictions for buckets<ref>[https://github.com/s3tools/s3cmd s3cmd]</ref><ref>[http://docs.aws.amazon.com/AmazonS3/latest/dev/UsingBucket.html Working with Amazon S3 Buckets]</ref>:
+* Buckets names are globally unique amongst all users of S3;
+* Each user can create up to 100 buckets;
+* Buckets can not be nested into a deeper hierarchy;
+* The name of a bucket can only consist of basic alphanumeric characters plus dot (.) and dash (-).
+
+=== Objects ===
+Files stored in S3 are called '''objects''' and the names assigned to objects are called '''keys'''.<ref>[http://docs.aws.amazon.com/AmazonS3/latest/dev/UsingObjects.html Working with Amazon S3 Objects]</ref>. You use the object key to retrieve the object. There are much less restrictions on object key names. These can be any UTF-8 strings of up to 1024 bytes long. Interestingly enough the object key name can contain forward slash character (/) thus {{Span|my/funny/picture.jpg}} is a valid object key name. Note that the Amazon S3 data model is a flat structure. There is no hierarchy of subbuckets or subfolders. So {{Span|my}} and {{Span|funny}} are neither directories nor buckets. It is really a ''single'' object whose key is {{Span|my/funny/picture.jpg}}. Nonetheless, it is a convenient way to mimic the directory hierarchy in a convention file system.
+
+The full URI of such an image could be, for example: http://yun.ucsc.edu/my-bucket/my/funny/picture.jpg;
+
+or equivalently: http://my-bucket.yun.ucsc.edu/my/funny/picture.jpg
+
+=== Access Control List  ===
+The S3 Access Control Lists (ACLs) enable you to manage access to buckets and objects. Each bucket and object has an ACL attached to it as a subresource. When a request is received against a resource, Amazon S3 checks the corresponding ACL to verify the requester has the necessary access permissions<ref>[http://docs.aws.amazon.com/AmazonS3/latest/dev/acl-overview.html S3 Access Control List (ACL) Overview]</ref>.
+
+The default ACL for buckets and objects is {{Span|private}}, which grants the owner ''full control'' over the resource but give no access right to anyone else. The S3 APIs allows you to set the ACL when you create  bucket or an object, or to modify the ACL of an existing bucket or an object; so others may be able to access your recourses. One useful case is to set the ACL of a resource to be {{Span|public-read}}, which permits ''unsigned request'' to the resource. Anyone can use a generic web browser to access the resource with the {{Span|public-read}} ACL, no bespoke S3 client required! This is a good way to share your data with the public. 
+
+== S3 REST API ==
+
+There are 2 Application Programming Interfaces (API) for Amazon S3: '''REST''' and '''SOAP''' APIs<ref>[http://docs.aws.amazon.com/AmazonS3/latest/API/Welcome.html Amazon Simple Storage Service API Reference]</ref>. '''REST''' is the recommended API for Amazon S3 operations; while '''SOAP''' support over HTTP is deprecated<ref>[http://docs.aws.amazon.com/AmazonS3/latest/API/APISoap.html Amazon S3 SOAP API]</ref>.
+
+The Huawei UDS support most of the [http://docs.aws.amazon.com/AmazonS3/latest/API/APIRest.html Amazon S3 REST API]; but doesn't appear to support the SOAP API.
+
+There are many tools for uploading, retrieving and managing data in Amazon S3 and other cloud storages that use the S3 protocol, including Huawei UDS. We'll introduce a few S3 clients in sections below. Before we delve into those tools, it's perhaps instructional to show you how to upload a file to an existing ''bucket'' in Huawei UDS, using only a few lines of bash code<ref>[https://github.com/cosmin/s3-bash  s3-bash]</ref><ref>[http://tmont.com/blargh/2014/1/uploading-to-s3-in-bash Uploading to S3 in Bash]</ref><ref>[https://gist.github.com/chrismdp/6c6b6c825b07f680e710 Uploading to S3 in 18 lines of Shell]</ref>, which can:
+# help you understand how the S3 REST API works;
+# be handy when you don't have access to other more fully fledged tools.
+
+Here is the BASH script ({{Span|putS3.sh}}):
+<syntaxhighlight lang="bash">
+#!/bin/bash
+
+S3KEY="your access key ID"
+S3SECRET="your secret access key"
+ 
+function putS3
+{
+  file=$1
+  bucket=$2
+  date=$(date +"%a, %d %b %Y %T %Z")
+  acl="x-amz-acl:public-read"
+  content_type=${3-"application/octet-stream"}
+  string="PUT\n\n$content_type\n$date\n$acl\n/$bucket/$file"
+  signature=$(echo -en "${string}" | openssl sha1 -hmac "${S3SECRET}" -binary | base64)
+  curl -X PUT -T "$file" \
+    -H "Host: $bucket.yun.ucsc.edu" \
+    -H "Date: $date" \
+    -H "Content-Type: $content_type" \
+    -H "$acl" \
+    -H "Authorization: AWS ${S3KEY}:$signature" \
+    "http://$bucket.yun.ucsc.edu/$file"
+}
+</syntaxhighlight>
+
+{{AnnotationBegin|putS3.sh}}
+* To add an object to a bucket, we use the [http://docs.aws.amazon.com/AmazonS3/latest/API/RESTObjectPUT.html PUT Object] operation of the REST API;
+* We use the {{Span|-X PUT}} option to ''curl'' to specify '''PUT''' as the request method to use when communicating with the HTTP server (the default is ''GET'');
+* We make the uploaded object readable to the public, using the Access Control List (ACL) Specific Request Header {{Span|x-amz-acl:public-read}} (the default is ''private'')<ref>[http://docs.aws.amazon.com/AmazonS3/latest/API/RESTObjectPUT.html S3 PUT Object]</ref>;
+* We can optionally specify a ''Content-Type'' for the uploaded file ({{Span|<nowiki>content_type=${3-"application/octet-stream"}</nowiki>}})<ref>[http://www.w3.org/Protocols/rfc1341/4_Content-Type.html The Content-Type Header Field]</ref><ref>[http://www.tldp.org/LDP/abs/html/parameter-substitution.html Bash Parameter Substitution]</ref>;
+* The {{Span|Date}} header is required when specifying the {{Span|Authorization}} header<ref>[http://docs.aws.amazon.com/AmazonS3/latest/API/RESTCommonRequestHeaders.html S3 Common Request Headers]</ref>;
+* Here we use the virtual hosted-styled request to Huawei UDS ({{Span|$bucket.yun.ucsc.edu}})<ref>[http://docs.aws.amazon.com/AmazonS3/latest/dev/VirtualHosting.html Virtual Hosting of Buckets]</ref>;
+* The Amazon S3 REST API uses a custom HTTP scheme based on a keyed-HMAC (Hash Message Authentication Code) for authentication<ref>[http://docs.aws.amazon.com/AmazonS3/latest/dev/RESTAuthentication.html S3 - Signing and Authenticating REST Requests]</ref>.
+{{AnnotationEnd}}
+
+As an example, we'll show you how to use the above BASH script to upload a PNG file {{Span|CENIC-HPR-Topology.png}} to the ''bucket'' {{Span|network}} on Huawei UDS. Here we assume the ''bucket'' {{Span|network}} already exists on UDS. If it doesn't, it is straightforward to use the [http://docs.aws.amazon.com/AmazonS3/latest/API/RESTBucketPUT.html PUT Bucket] operation of the REST API to create a new bucket (or use one of the tools listed below.
+
+First source the BASH script:
+<pre>
+$ . putS3.sh
+</pre>
+
+Then call the function {{Span|putS3}} to upload the file {{Span|CENIC-HPR-Topology.png}} to the ''bucket'' {{Span|network}}:
+<pre>
+$ putS3 CENIC-HPR-Topology.png network "image/png"
+</pre>
+Note since the file is a PNG image, we specify the {{Span|Content-Type}} to be {{Span|image/png}} (rather than the default ''application/octet-stream''). Because we've set the ACL of the object to be {{Span|public-read}}, anyone can access the file via the HTTP GET interface without authentication (e.g., using a web browser), using either of the following URLs:  
+* http://yun.ucsc.edu/network/CENIC-HPR-Topology.png
+* http://network.yun.ucsc.edu/CENIC-HPR-Topology.png
+
+== S3 Clients ==
+=== s3cmd ===
+On Hyades, the ''recommended'' S3 client for accessing Huawei UDS is [http://s3tools.org/s3cmd s3cmd]. The author of s3cmd maintains excellent [http://s3tools.org/s3cmd-howto How-To] [https://github.com/s3tools/s3cmd guides], which you should read first. Here are some tailored example for Hyades.
+
+'''NOTE''' on Hyades, if you have an account on Huawei UDS, s3cmd is already properly configured for you (see {{Span|.s3cfg}} in your home directory). You '''DON'T''' need to run:
+<pre>
+$ s3cmd --configure
+</pre>
+
+{{Item}} '''s3cmd''' is written in Python. To use it on Hyades, you must first load the ''python'' module:
+<pre>
+$ module load python
+</pre>
+
+{{Item}} To learn the usage of s3cmd:
+<pre>
+$ s3cmd -h
+</pre>
+
+{{Item}} To create a [[#Buckets|bucket]] named ''cconroy'':
+<pre>
+$ s3cmd mb s3://cconroy
+</pre>
+
+{{Item}} The [[#Access_Control_List|ACL]] of the bucket is {{Span|private}} by default. To change it to {{Span|public-read}} (so that anyone on the internet can access it, ''without authentication''), run:
+<pre>
+$ s3cmd setacl --acl-public s3://cconroy
+</pre>
+
+{{Item}} Alternatively, you can create a bucket with the {{Span|public-read}} ACL in one step:
+<pre>
+$ s3cmd mb --acl-public s3://cconroy
+</pre>
+
+{{Item}} To upload a local file ''some.tar'' on Hyades to the bucket:
+<pre>
+$ s3cmd put some.tar s3://cconroy/some.tar
+</pre>
+
+{{Item}} The [[#Access_Control_List|ACL]] of the object is {{Span|private}} by default. To make the object publicly available:
+<pre>
+$ s3cmd setacl --acl-public s3://cconroy/some.tar
+</pre>
+
+{{Item}} Alternatively, you can upload a file and make it publicly available in one step ({{Span|-P}} is equivalent to {{Span|--acl-public}}):
+<pre>
+$ s3cmd put -P some.tar s3://cconroy/some.tar
+</pre>
+
+Now anyone can use a web browser to download the file, using either of the following HTTP URLs:
+* http://cconroy.yun.ucsc.edu/some.tar
+* http://yun.ucsc.edu/cconroy/some.tar
+
+{{Item}} You can upload multiple files with a single s3cmd command. For example, to upload all your Fortran source code file in your current directory to the bucket ''cconroy'':
+<pre>
+$ s3cmd put *.f90 s3://cconroy/
+</pre>
+
+{{Item}} One nifty feature of s3cmd is that it can do recursive upload, download or removal, with the {{Span|--recursive}} ({{Span|-r}}) option. For example, to upload a two-directory (''mesa'' and ''FLASH'') tree onto a [[#Objects|virtual directory]] ''codes'' in bucket ''cconroy'':
+<pre>
+$ s3cmd put --recursive mesa FLASH s3://cconroy/codes/
+</pre>
+
+{{Item}} List all your buckets:
+<pre>
+$ s3cmd ls
+</pre>
+
+{{Item}} List the contents of a bucket:
+<pre>
+$ s3cmd ls s3://cconroy
+</pre>
+
+{{Note|Running s3cmd on your computer|
+The Huawei UDS is a cloud storage. You can access it from any computer, as long as you know your access keys.
+
+We, however, find that the latest version (1.5.2) of s3cmd does ''not'' work with Huawei UDS; but version '''1.0.1''' does work. You can install s3cmd from the [http://s3tools.org/download source]; or using [https://pypi.python.org/pypi/pip pip]:
+<pre>
+$ sudo pip install s3cmd==1.0.1
+</pre>
+
+You need a configuration file ({{Span|.s3cfg}} in your home folder) for s3cmd to work. You can run {{Span|s3cmd --configure}} to generate ''.s3cfg''; but you'll have to manually edit the file to make it work with Huawei UDS. Or you can take the easier route, by simply copying the working configuration from Hyades to your own computer: 
+<pre>
+$ scp YourUsername@hyades.ucsc.edu:.s3cfg ~
+</pre>
+
+Now you can use s3cmd to manage data in Huawei UDS, from your own computer!
+}}
+
+=== Cyberduck ===
+On your own computer, you might prefer to use a GUI tool to access the Huawei UDS. One good option is [https://cyberduck.io/ Cyberduck], which is an open source client for FTP and SFTP, WebDAV, OpenStack Swift, and Amazon S3, available for Mac OS X and Windows.
+
+To configure Cyberduck for Huawei UDS, open the '''Open Connection''' dialog box by either:
+* Clicking the {{Button|Open Connection}} icon on the toolbar;
+* Selecting ''File > Open Connection'' from the menu bar
+
+From the dropdown box, select {{Button|S3 (Amazon Simple Storage Service)}}. For the {{Button|Server:}} field, type {{Span|yun.ucsc.edu}}; for {{Button|Username:}}, type ''your access key ID''; for {{Button|Password:}}, type ''your secret access key''.
+
+You might have noticed that Cyberduck use '''https''' (port 443) by default to access S3 services. At this moment, the Huawei UDS uses a self-signed certificate. You can either import that certificate to your computer, or use '''http''' (port 80) to access Huawei UDS. I recommend the latter. To set it up, you have to manually edit the bookmark file:
+
+{{Item}} Quit Cyberduck.
+
+{{Item}} Use your favorite text editor, and change the following line in the bookmark file (a {{Span|.duck}} file in the folder {{Span|$HOME/Library/Application Support/Cyberduck/Bookmarks}} on Mac OS X):
+<pre>
+        <string>443</string>
+</pre>
+to
+<pre>
+        <string>80</string>
+</pre>
+
+To learn more on how to Cyberduck, please consult [https://trac.cyberduck.io/wiki/help/en Cyberduck Help].
+
+=== Other S3 Clients ===
+
+; s3curl
+: [https://github.com/rtdp/s3curl s3curl] is written in Perl. It is a wrapper around [http://curl.haxx.se/docs/manpage.html curl] that calculates the authentication parameters for S3 requests.
+; AWS Command Line Interface
+: The AWS Command Line Interface (CLI) is a unified tool (written in Python) to manage all your AWS services, including Amazon S3. It can be adapted to work with Huawei UDS as well. 
+; S3 Browser
+: [http://s3browser.com/ S3 Browser] is freeware Windows client for Amazon S3 and Amazon CloudFront.
+
+== Performance Tips ==
+
+The Huawei UDS is connected to the 10GE [[Dell 8132F Switch]], which is in turn connected to UCSC's SciDMZ router. However, we find that the data transfer speed is way below the theoretical bandwidth of 10 Gbps. Here are a couple of performance tips:
+# It is much faster to transfer big files than smaller files. So rather than uploading a lot of small files in a directory, it is advantageous to tar the directory and then upload the tar file;
+# A single stream is still pretty slow. To reach the theoretical bandwidth, one can create a few buckets and transfer to those buckets simultaneously in multiple streams.
+
+== References ==
+<references />
