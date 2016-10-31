@@ -1,0 +1,48 @@
+'''syscfg''' is one of the utilities included in [[Dell OpenManage Deployment Toolkit]] (DTK)<ref>[http://en.community.dell.com/techcenter/systems-management/w/wiki/1772.dell-openmanage-deployment-toolkit Dell OpenManage Deployment Toolkit]</ref>. '''syscfg''' performs the following tasks<ref>[http://pleiades.ucsc.edu/doc/dell/openmanage/deployment-toolkit-v4.4-cli.pdf Dell OpenManage Deployment Toolkit Version 4.4 - Command Line Interface Reference Guide]</ref><ref>[http://en.community.dell.com/techcenter/high-performance-computing/w/wiki/method-for-automated-bios-and-bmc-configuration-of-a-linux-hpc-for-performance-and-manageability Method for automated BIOS and BMC configuration of a Linux HPC for performance and manageability]</ref>:
+* Reports and sets BIOS configuration options.
+* Reports and sets BMC/RAC configuration options.
+* Reports and sets user-configurable states.
+* Reports system information, including PCI device detection.
+
+'''syscfg''' can be installed from the [http://www.dell.com/support/home/us/en/19/Drivers/DriversDetails?driverId=T3PJ6 DTK Linux ISO image] (see [[Rocks#RPMs|Rocks - RPMs]]); or it can be installed from the [http://linux.dell.com/repo/hardware/omsa.html Dell Linux Repository] (see [[XFS#Dell_OpenManage|Dell OpenManage]]).
+<pre>
+# yum install syscfg
+</pre>
+
+{{Item}} Set system profile:
+<pre>
+# /opt/dell/toolkit/bin/syscfg --help --sysprofile
+This field sets the System Profile to Performance Per Watt (DAPC), Performance Per Watt (OS), Performance, Dense Configuration, or Custom mode.
+When set to a mode other than Custom, BIOS will set each option accordingly. When set to Custom, you can change setting of each option. When set to Dense Configuration mode, Memory Performance is set one speed lower than the Maximum Frequency to improve reliability. Under Custom mode when C state is enabled, Monitor/Mwait should also be enabled.
+Arguments : PerfPerWattOptimizedDapc|PerfPerWattOptimizedOs|PerfOptimized|DenseCfgOptimized|Custom
+
+# /opt/dell/toolkit/bin/syscfg --sysprofile=perfperwattoptimizeddapc    
+</pre>
+
+{{Item}} Disable Hyper-Threading:
+<pre>
+# /opt/dell/toolkit/bin/syscfg --logicproc=disable
+</pre>
+
+{{Item}} Enable Hyper-Threading:
+<pre>
+# /opt/dell/toolkit/bin/syscfg --logicproc=enable
+</pre>
+
+{{Item}} Disable virtualization:
+<pre>
+# /opt/dell/toolkit/bin/syscfg --virtualization=disable
+</pre>
+
+{{Item}} Set the boot order in BIOS as PXE first: 
+<pre>
+# /opt/dell/toolkit/bin/syscfg --bootseq=NIC.Integrated.1-1-1,HardDisk.List.1-1
+</pre>
+
+{{Item}} Report all BIOS pending values:
+<pre>
+# /opt/dell/toolkit/bin/syscfg --pendingvalues
+</pre>
+
+== References ==
+<references />
