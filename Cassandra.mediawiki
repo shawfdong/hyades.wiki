@@ -1,0 +1,93 @@
+perfSONAR uses cassandra.
+
+<pre>
+# nodetool status
+Failed to connect to '127.0.0.1:7199': Connection refused
+</pre>
+
+JMX remote connection is not enabled.
+
+/etc/cassandra/default.conf/cassandra-env.sh, uncomment:
+<pre>
+JVM_OPTS="$JVM_OPTS -Dcom.sun.management.jmxremote.port=$JMX_PORT"
+JVM_OPTS="$JVM_OPTS -Dcom.sun.management.jmxremote.ssl=false"
+JVM_OPTS="$JVM_OPTS -Dcom.sun.management.jmxremote.authenticate=false"
+</pre>
+
+<pre>
+# service cassandra restart
+</pre>
+
+<pre>
+# nodetool status
+Note: Ownership information does not include topology; for complete information, specify a keyspace
+Datacenter: datacenter1
+=======================
+Status=Up/Down
+|/ State=Normal/Leaving/Joining/Moving
+--  Address    Load       Owns   Host ID                               Token                                    Rack
+UN  127.0.0.1  101.02 MB  100.0%  d88de376-d087-4ac6-a8e2-2166ae0ad5bd  -9047867919027360828                     rack1
+</pre>
+
+<pre>
+# cqlsh 
+Connected to Test Cluster at localhost:9160.
+[cqlsh 4.1.1 | Cassandra 2.0.7 | CQL spec 3.1.1 | Thrift protocol 19.39.0]
+Use HELP for help.
+cqlsh> desc keyspaces;
+
+system  system_traces  esmond
+
+cqlsh> use system;
+cqlsh:system> desc tables;         
+
+IndexInfo                hints        range_xfers            sstable_activity
+NodeIdInfo               local        schema_columnfamilies
+batchlog                 paxos        schema_columns       
+compaction_history       peer_events  schema_keyspaces     
+compactions_in_progress  peers        schema_triggers      
+
+cqlsh:system> describe table local;
+
+CREATE TABLE local (
+  key text,
+  bootstrapped text,
+  cluster_name text,
+  cql_version text,
+  data_center text,
+  gossip_generation int,
+  host_id uuid,
+  native_protocol_version text,
+  partitioner text,
+  rack text,
+  release_version text,
+  schema_version uuid,
+  thrift_version text,
+  tokens set<text>,
+  truncated_at map<uuid, blob>,
+  PRIMARY KEY (key)
+) WITH
+  bloom_filter_fp_chance=0.010000 AND
+  caching='KEYS_ONLY' AND
+  comment='information about the local node' AND
+  dclocal_read_repair_chance=0.000000 AND
+  gc_grace_seconds=0 AND
+  index_interval=128 AND
+  read_repair_chance=0.000000 AND
+  replicate_on_write='true' AND
+  populate_io_cache_on_flush='false' AND
+  default_time_to_live=0 AND
+  speculative_retry='99.0PERCENTILE' AND
+  memtable_flush_period_in_ms=3600000 AND
+  compaction={'class': 'SizeTieredCompactionStrategy'} AND
+  compression={'sstable_compression': 'LZ4Compressor'};
+
+cqlsh:system> select key,host_id from local;
+
+ key   | host_id
+-------+--------------------------------------
+ local | d88de376-d087-4ac6-a8e2-2166ae0ad5bd
+
+(1 rows)
+
+</pre>
