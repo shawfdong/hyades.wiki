@@ -1,0 +1,54 @@
+Back up MySQL database:
+<pre>
+# cd /tmp
+# mysqldump wikidb > wikidb.sql
+</pre>
+
+Visit http://www.mediawiki.org/wiki/Manual:Upgrading and download the latest release of MediaWiki:
+<pre>
+# wget https://releases.wikimedia.org/mediawiki/1.25/mediawiki-1.25.3.tar.gz
+</pre>
+
+Visit http://www.mediawiki.org/wiki/Special:ExtensionDistributor/MobileFrontend and download the tarball for the [https://www.mediawiki.org/wiki/Extension:MobileFrontend MobileFrontend extension]:
+<pre>
+# wget https://extdist.wmflabs.org/dist/extensions/MobileFrontend-REL1_25-c193468.tar.gz \
+    -O MobileFrontend.tar.gz
+</pre>
+
+Unpack the MediaWiki tarball:
+<pre>
+# tar xvzf mediawiki-1.25.3.tar.gz -C /var/www/ssl/
+# cd /var/www/ssl
+# mv hyades ../hyades-1.25.2
+# mv mediawiki-1.25.3 hyades
+</pre>
+
+Unpack the MobileFrontend tarball:
+<pre>
+# tar xvzf /tmp/MobileFrontend.tar.gz -C /var/www/ssl/hyades/extensions/
+</pre>
+
+Copy local settings and images:
+<pre>
+# cp ../hyades-1.25.2/LocalSettings.php hyades/
+# cp -a ../hyades-1.25.2/images hyades/
+</pre>
+
+Fix the permissions (Note that '''php-fpm''' runs as user = apache & group = apache &ndash; see /etc/php-fpm.d/www.conf):
+<pre>
+# chown -R dong:dong hyades/
+# chown -R apache:apache hyades/cache/
+# chown dong:dong hyades/cache/.htaccess
+# chown -R apache:apache hyades/images/
+# chown dong:dong hyades/images/.htaccess
+</pre>
+
+Run the update script:
+<pre>
+# cd /var/www/ssl/hyades
+# php maintenance/update.php
+</pre>
+
+Voila! Done.
+
+[[Category:Wiki]]
