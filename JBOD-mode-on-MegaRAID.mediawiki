@@ -1,0 +1,11 @@
+http://mycusthelp.info/LSI/_cs/AnswerDetail.aspx?inc=8029
+
+https://plone.lucidsolutions.co.nz/hardware/sas-controller/lsi-2208/configuring-jbod-with-a-lsi-2208-controller
+
+http://www.panticz.de/megaraid
+
+http://wiki.hetzner.de/index.php/LSI_RAID_Controller
+
+http://tools.rapidsoft.de/perc/perc-cheat-sheet.html
+
+http://serverfault.com/questions/335144/megaraid-jbod-substitute
