@@ -1,0 +1,46 @@
+Here we describe how to create and manage profiles in Firefox.
+
+== Start the Profile Manager == 
+
+To create a new profile, we first start the Profile Manager of Firefox.
+ 
+{{Note|Before we start the Profile Manager, Firefox must be completely closed.}}
+
+On a Mac, run the following in a '''Terminal''' window:
+<pre>
+/Applications/Firefox.app/Contents/MacOS/firefox -p
+</pre>
+
+On a 64-bit Windows machine, run the following in a '''CMD''' window:
+<pre>
+"\Program Files (x86)\Mozilla Firefox\firefox.exe" -p
+</pre>
+
+== Create a profile ==
+
+1. Click {{Button|Create Profile...}} in the Profile Manager, to start the Create Profile Wizard. 
+
+2. Click {{Button|Next}} and enter the name of the profile (e.g., ''maia'').
+
+3. To create the new profile, click {{Button|Done}}.
+
+4. Start the Profile Manager again, and make sure "Use the selected profile without asking at startup" is '''unchecked'''. In the future, Firefox will always launch the Profile Manager, and prompt us for the profile to use each time we start Firefox.
+
+== Run multiple profiles simultaneously ==
+
+Sometimes we need to open multiple instances of Firefox at the same time, using different profiles. We can accomplish that by using the '''-no-remote''' option to start a new Firefox process (invisible to the already running process), along with the '''-p''' (or '''-P''') option to select a different profile.
+
+For example, if we already have an instance of Firefox running with the profile ''default'' and we want to launch another instance of Firefox using the profile ''maia'', On Mac we can run:
+<pre>
+/Applications/Firefox.app/Contents/MacOS/firefox -p maia -no-remote
+</pre>
+
+On Windows;
+<pre>
+"\Program Files (x86)\Mozilla Firefox\firefox.exe" -p maia -no-remote
+</pre>
+
+== References ==
+
+* [https://support.mozilla.org/en-US/kb/profile-manager-create-and-remove-firefox-profiles Use the Profile Manager to create and remove Firefox profiles]
+* [http://kb.mozillazine.org/Opening_a_new_instance_of_Firefox_with_another_profile Opening a new instance of your Mozilla application with another profile]
