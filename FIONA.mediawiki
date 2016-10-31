@@ -1,0 +1,45 @@
+FIONA (Flash I/O Network Appliance), designed by Phil Papadopoulos and Tom DeFanti at UCSD, is a low-cost, flash memory-based data server appliance that can handle huge data flows<ref> [http://www.calit2.net/newsroom/release.php?id=2342 FIONA: Innovative Network Appliance for Big Data]</ref>. They are in fact rebranded [http://www.supermicro.com/index_home.cfm Supermicro] servers, with commodity components. In February 2015, the UCSD folks sent us (the SciDMZ team at UCSC) a FIONA box for testing. 
+
+== Hardware Specifications ==
+Here are the hardware specifications for the FIONA box at UCSC.
+
+; Motherboard
+: [http://www.supermicro.com/products/motherboard/xeon/c600/x10srl-f.cfm SuperMicro X10SRL-F], with the following features<ref>[http://pleiades.ucsc.edu/doc/supermicro/X10SRL-F.pdf SuperMicro X10SRL-F Motherboard User's Manual]</ref>:
+# Single socket R3 (LGA 2011) supports Intel Xeon processor E5-2600 v3 and E5-1600 v3 family
+# Intel C612 chipset
+# Up to 512GB ECC DDR4 2133MHz LRDIMM; 8x DIMM slots
+# 7x PCI-E slots total:
+#* 2 PCI-E 3.0 x8
+#* 2 PCI-E 3.0 x8 (in x16),
+#* 2 PCI-E 3.0 x4 (in x8) or 1 x8 + 1 x0 (auto-switch)
+#* 1 PCI-E 2.0 x4 (in x8)
+# Intel i210 Dual port GbE LAN
+# 10x SATA3 (6Gbps) via C612
+# 1x VGA, 2x COM, 1x TPM
+# 4x USB 3.0 ports, 8x USB 2.0 ports
+# 2x SuperDOM with built-in power
+; CPU
+: One 8-core [http://ark.intel.com/products/82763/Intel-Xeon-Processor-E5-1620-v3-10M-Cache-3_50-GHz Intel Haswell Xeon Processor E5-1620 v3 at 3.50GHz]
+; Memory
+: 32 GB (4x 8GB Micron ECC DDR4 at 2133MHz)
+; SAS backplane
+: Supermicro BPN-SAS-823T 2U SAS/SATA Backplane<ref>[http://pleiades.ucsc.edu/doc/supermicro/BPN-SAS-823TQ.pdf Supermicro BPN-SAS-823T 2U SAS/SATA Backplane User's Guide]</ref>
+; SAS HBA
+: [http://www.lsi.com/products/host-bus-adapters/pages/lsi-sas-9207-8i.aspx LSI SAS 9207-8i Host Bus Adapter], with 2x SATA breakout cables (1x SFF8087 -> 4x SFF8482)
+; SSD
+: 8x Solid State Drives:
+# 2x [http://ark.intel.com/products/75331/Intel-SSD-530-Series-240GB-2_5in-SATA-6Gbs-20nm-MLC 240GB Intel SSD 530 Series], attached to onboard SATA ports
+# 6x [http://ark.intel.com/products/75611/Intel-SSD-530-Series-120GB-2_5in-SATA-6Gbs-20nm-MLC 120GB Intel SSD 530 Series], attached to the LSI SAS 9207-8i HBA
+; Network Adapters
+: Two (2x) [http://www.mellanox.com/page/products_dyn?product_family=162&mtag=connectx_3_pro_en_card Mellanox ConnectX-3 Pro EN Single-Port Adapters 10/40/56GbE Adapters with PCI Express 3.0]
+<pre>
+# lspci | grep Mellanox
+03:00.0 Ethernet controller: Mellanox Technologies MT27520 Family [ConnectX-3 Pro]
+05:00.0 Ethernet controller: Mellanox Technologies MT27520 Family [ConnectX-3 Pro]
+</pre>
+On Linux, the Mellanox ConnectX-3 Pro EN adapters use the {{Span|mlx4_en}} kernel module (Mellanox ConnectX HCA Ethernet driver), which depends on {{Span|mlx4_core}} (Mellanox ConnectX HCA low-level driver)<ref>[http://www.mellanox.com/related-docs/user_manuals/ConnectX-3_Pro_Ethernet_Single_and_Dual_QSFP+_Port_Adapter_Card_User_Manual.pdf ConnectX-3 Pro Ethernet Single and Dual QSFP+ Port Adapter Card User Manual]</ref>.
+
+The UCSD folks maintain a shared [https://drive.google.com/folderview?id=0B6zARRqlkyjvfnJONUQ3RTY5MlNkTHR3UWlkQ3Q5ZlZmLW5ESjJjV2M2Q3kycy1jZU5zMkk&usp=sharing Google Drive folder] for the FIONA project.
+
+== References ==
+<references />
