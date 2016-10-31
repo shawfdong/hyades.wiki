@@ -1,0 +1,48 @@
+The goal is to raise the maximum [[Special:Upload|File Upload]] size to 100 MB.
+
+== PHP ==
+
+In '''/etc/php.ini''', the values for ''max size of post data''<ref>[http://php.net/manual/en/ini.core.php#ini.post-max-size PHP - post-max-size]</ref> and ''maximum size of an uploaded file'' <ref>[http://php.net/manual/en/ini.core.php#ini.upload-max-filesize PHP - upload_max_filesize]</ref> are initially set as:
+<pre>
+post_max_size = 8M
+upload_max_filesize = 2M
+</pre>
+
+Let's change both to ''100M'':
+<pre>
+post_max_size = 100M
+upload_max_filesize = 100M
+</pre>
+
+Restart '''php-fpm''':
+<pre>
+service php-fpm restart
+</pre>
+
+== nginx ==
+
+By default, the ''maximum accepted body size of a client request'' for [[nginx]] is 1m.<ref>[http://nginx.org/en/docs/http/ngx_http_core_module.html#client_max_body_size Nginx - client_max_body_size]</ref> The value must be raised too; otherwise one will get '''413 Request Entity Too Large''' errors when uploading big files. In '''
+/etc/nginx/conf.d/ssl.conf''':
+<pre>
+server {
+    listen       443 ssl;
+    server_name  pleiades.ucsc.edu;
+
+    client_max_body_size 100m;
+
+</pre>
+
+Restart '''nginx''':
+<pre>
+service nginx restart
+</pre>
+
+== MediaWiki ==
+
+It seems unnecessary to set ''$wgMaxUploadSize'' in ''LocalSettings.php'':<ref>[http://www.mediawiki.org/wiki/Manual:$wgMaxUploadSize MediaWiki - $wgMaxUploadSize]</ref>
+<pre>
+$wgMaxUploadSize = 104857600; // 100 MB
+</pre>
+
+== References ==
+<references />
