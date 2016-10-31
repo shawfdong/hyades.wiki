@@ -1,0 +1,79 @@
+'''mpi4py''' is available in the following 4 modules:
+* python/2.7
+* yt
+* yt-3.0
+* yt-dev
+
+To use it, run, e.g.
+<pre>
+module load python
+</pre>
+
+Here is a sample "Hello world" program written using mpi4py
+<syntaxhighlight lang="python">
+#!/usr/bin/env python
+
+from mpi4py import MPI
+import sys
+
+comm = MPI.COMM_WORLD
+size = comm.Get_size()
+rank = comm.Get_rank()
+name = MPI.Get_processor_name()
+
+# print "Hello, world! I am process %d of %d running on %s" % (rank, size, name)
+sys.stdout.write("Hello, world! I am process %d of %d running on %s\n" % (rank, size, name))
+</syntaxhighlight>
+
+Note that print seems to be nonatomic.
+
+Make the python script executable:
+<pre>
+chmod +x mpi_hello.py
+</pre>
+
+Create a PBS script named mpi4py.pbs, with the following content:
+<syntaxhighlight lang="bash">
+#!/bin/bash
+
+#PBS -N mpi4py
+#PBS -l nodes=4:ppn=16
+#PBS -l walltime=0:10:00
+
+module load yt
+cd $PBS_O_WORKDIR
+mpirun -genv I_MPI_FABRICS shm:ofa -n 64 ./mpi_hello.py
+</syntaxhighlight>
+
+{{AnnotationBegin|mpi4py.pbs}}
+* '''#PBS -N mpi4py''': the job name is ''mpi4py''
+* '''#PBS -l nodes=4:ppn=16''': the job will run on 4 nodes (64 cores) in the default '''normal''' queue
+* if we want to submit the job to the '''hyper''' queue instead, replace '''#PBS -l nodes=4:ppn=16''' with the following 2 lines:
+** #PBS -q hyper
+** PBS -l nodes=2:ppn=32
+* '''module load yt''': load one of the modules that provides mpi4py
+* '''cd $PBS_O_WORKDIR''': required; PBS starts the scripts from the home directory on the executing computing node
+* '''-env I_MPI_FABRICS shm:ofa''': we use shared memory for intra-node communication and OFED verbs for inter-node communication
+{{AnnotationEnd}} 
+
+We are now ready to submit the job:
+<pre>
+qsub mpi4py.pbs
+</pre>
+
+== mpi4py installation ==
+
+<pre>
+$ module load yt-dev
+
+$ pip install mpi4py
+</pre>
+
+<pre>
+$ module load yt-3.0
+
+$ pip install mpi4py
+</pre>
+
+[[Category:MPI]]
+[[Category:Python]]
