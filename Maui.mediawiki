@@ -1,0 +1,3 @@
+== References ==
+* [http://docs.adaptivecomputing.com/maui/index.php Maui Scheduler Administrator's Guide]
+* [http://pleiades.ucsc.edu/doc/rocks/torque/6.0/torque-roll-userguide.html Torque Roll Documentation]
