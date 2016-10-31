@@ -1,0 +1,6 @@
+[[wikipedia:dd|dd]] is a command on Unix whose primary purpose is to convert and copy a file.
+
+{{Item}} Create a 4GB file with random data:
+<pre>
+$ dd if=/dev/urandom of=4GB.dat bs=1M count=4096
+</pre>
