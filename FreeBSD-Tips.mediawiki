@@ -1,0 +1,18 @@
+== Change IP address ==
+
+In Nov 2015, Coronis: /etc/rc.conf:
+<pre>
+ifconfig_ix1="inet 10.7.7.4 netmask 255.255.0.0 mtu 9000"
+ifconfig_igb0="inet 10.6.7.4 netmask 255.255.0.0"
+</pre>
+
+to
+<pre>
+ifconfig_ix1="inet 10.7.7.2 netmask 255.255.0.0 mtu 9000"
+ifconfig_igb0="inet 10.6.7.2 netmask 255.255.0.0"
+</pre>
+
+<pre>
+# service netif restart ix1
+# service netif restart igb0
+</pre>
