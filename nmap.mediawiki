@@ -1,0 +1,12 @@
+<pre>
+# nmap -p0- -v -A -T4 manjusri.ucsc.edu 
+</pre>
+where
+# -p0- asks Nmap to scan every possible TCP port
+# -v asks Nmap to be verbose
+# -A enables aggressive tests such as remote OS detection, service/version detection, and the Nmap Scripting Engine (NSE)
+# -T4 enables a more aggressive timing policy to speed up the scan
+
+# -T5 more aggressive
+# -sS
+# -sU: UDP port
