@@ -1,0 +1,13 @@
+<pre>
+$ echo $TERM
+xterm-256color
+</pre>
+
+== References ==
+
+* [http://en.wikipedia.org/wiki/ANSI_escape_code ANSI escape code]]
+* [http://wiki.bash-hackers.org/scripting/terminalcodes Terminal codes (ANSI/VT100) introduction]
+* [http://misc.flogisoft.com/bash/tip_colors_and_formatting Bash tips: Colors and formatting (ANSI/VT100 Control sequences)]
+* [http://www.tldp.org/HOWTO/text/Xterm-Title How to change the title of an xterm]
+* [https://wiki.archlinux.org/index.php/Color_Bash_Prompt Color Bash Prompt]
+* [http://www.askapache.com/linux/bash-power-prompt.html Crazy POWERFUL Bash Prompt]
