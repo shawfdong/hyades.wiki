@@ -1,0 +1,8 @@
+* [http://www.servernoobs.com/avoiding-cpu-speed-scaling-in-modern-linux-distributions-running-cpu-at-full-speed-tips/ Avoiding CPU Speed Scaling – Running CPU At Full Speed]
+* [http://unix.stackexchange.com/questions/87522/why-do-cpuinfo-cur-freq-and-proc-cpuinfo-report-different-numbers Why do cpuinfo_cur_freq and /proc/cpuinfo report different numbers?]
+
+<pre>
+# grep -E '^model name|^cpu MHz' /proc/cpuinfo
+# cpupower frequency-set -g performance
+# cpupower frequency-set -u 2400000
+</pre>
