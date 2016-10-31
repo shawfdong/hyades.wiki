@@ -1,0 +1,75 @@
+Dell OpenManage Deployment Toolkit (DTK) includes a set of utilities, sample scripts, and sample configuration files that you can use to deploy and configure the Dell systems<ref>[http://en.community.dell.com/techcenter/systems-management/w/wiki/1772.dell-openmanage-deployment-toolkit Dell OpenManage Deployment Toolkit]</ref>. DTK contains utilities that allow you to configure the BIOS, Baseboard Management Controller (BMC), Remote Access Controller (RAC), RAID controllers, and hard-drive partitions on supported Dell systems<ref>[http://pleiades.ucsc.edu/doc/dell/openmanage/deployment-toolkit-v4.4-cli.pdf Dell OpenManage Deployment Toolkit Version 4.4 - Command Line Interface Reference Guide]</ref>:
+* '''syscfg''': [[Syscfg|System Configuration Utility]];
+* '''raidcfg''': RAID Configuration Utility that reports and sets RAID configuration options;
+* '''racadm''': RAC Configuration Utility that reports and sets RAC configuration options for Dell Remote Access Controller DRAC5, iDRAC6, and iDRAC7;
+* '''upinit''': Disk Partitioning Utility that creates, formats, and populates a Dell Utility Partition. We have no use for ''upinit''.
+
+DTK can be installed from the [http://www.dell.com/support/home/us/en/19/Drivers/DriversDetails?driverId=T3PJ6 DTK Linux ISO image] (see [[Rocks#RPMs|Rocks - RPMs]]); or it can be installed from the [http://linux.dell.com/repo/hardware/omsa.html Dell Linux Repository] (see [[XFS#Dell_OpenManage|Dell OpenManage]]). As of November 2015, the Linux ISO image is for DTK v4.4.0 (part of OpenManage v7.4.0); while the Dell Linux Repository provides the newer DTK v5.1.0 (part of OpenManage v8.1.0).
+
+== syscfg ==
+{{Main|Syscfg}}
+
+== raidcfg ==
+The '''raidcfg''' utility is used to configure and report RAID-related information for supported RAID controllers. The utility abstracts any hardware differences in the RAID controllers and allows administrators to use standardized command-line interface (CLI) commands across all supported controllers on supported PowerEdge systems<ref>[http://www.dell.com/downloads/global/power/ps3q06-20060271-Kazim.pdf Enterprise RAID Management - Using the Dell OpenManage Deployment Toolkit]</ref>.
+
+{{Item}} Install '''raidcfg''':
+<pre>
+# yum install raidcfg
+</pre>
+
+{{Item}} Displays help and usage information of '''raidcfg''':
+<pre>
+# /opt/dell/toolkit/bin/raidcfg -h
+</pre>
+
+{{Item}} Lists all controllers on the host:
+<pre>
+# /opt/dell/toolkit/bin/raidcfg controller
+</pre>
+or
+<pre>
+# /opt/dell/toolkit/bin/raidcfg -ctrl
+</pre>
+
+On [[Pleiades]], the output is:
+<pre>
+      Controller_ID/Slot_ID: 0
+          Controller_PCI_ID: 2:14:0
+            Controller_Name: PERC 5/i Integrated
+                   Channels: 2
+        No.of Virtual_Disks: 1
+                Array_Disks: 0:0:1,0:1:1,0:2:1,0:3:1
+           Firmware Version: 5.2.2-0072
+            Preserved Cache: Not Available
+T10 Protection Info Capable: No
+         Encryption Capable: No
+     Encryption Key Present: Not Applicable
+</pre>
+
+{{Item}} Display the physical disks attached to controller specified:
+<pre>
+# /opt/dell/toolkit/bin/raidcfg pdisk controllerid=0
+</pre>
+or
+<pre>
+# /opt/dell/toolkit/bin/raidcfg -pd -c=0
+</pre>
+
+{{Item}} List all the virtual disks under the indicated controllers:
+<pre>
+# /opt/dell/toolkit/bin/raidcfg vdisk controllerid=0
+</pre>
+or
+<pre>
+# /opt/dell/toolkit/bin/raidcfg -vd -c=0
+</pre>
+'''NOTE''' raidcfg doesn't appear to require {{Span|/opt/dell/srvadmin/sbin/srvadmin-services.sh}} to be started to function.
+
+== racadm ==
+{{Main|Dell DRAC}}
+
+== See Also ==
+* [[Dell OpenManage Server Administrator]]
+
+== References ==
+<references />
