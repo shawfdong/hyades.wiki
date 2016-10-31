@@ -1,0 +1,15 @@
+{{Span|SMcli}} is the CLI tool of the Dell MD3200 series Storage Manager. The MD3200 series Storage Manager software is part of the [http://www.dell.com/support/home/uk/en/ukdhs1/Drivers/DriversDetails?driverId=JPKXM&osCode=WS8R2&fileId=3335653817&languageCode=en&categoryId=CD Dell PowerVault MD32/MD36 Series Resource DVD], and contains the following packages:
+; Client : This package contains a GUI tool {{Span|SMclient}} and a CLI tool {{Span|SMcli}} for monitoring and managing the storage arrays. It also contains an optional monitor service ({{Span|/etc/init.d/SMmonitor}}) used to send alerts when there is a critical problem with the storage arrays.
+; Agent : This package contains software ({{Span|/etc/init.d/SMagent}}) that allows a storage management station to communicate with the controllers in the storage array over the I/O path of a host.
+; Failover Driver : This package contains the multi-path driver ({{Span|scsi_dh_rdac}}) used to manage the I/O paths into the controllers in the storage array. If there is a problem on the path or a failure of one of the controllers, the driver automatically re-routes the request from the hosts to the other controller in the storage array.
+
+== See Also ==
+* [[Terascala Metadata Target]]
+* [[Terascala Object Storage Targets]]
+
+== References ==
+* [http://pleiades.ucsc.edu/doc/dell/powervault/md3200-technical-guidebook.pdf DELL PowerVault MD3200/MD3220 Series of Storage Arrays]
+* [http://pleiades.ucsc.edu/doc/dell/powervault/md3200_CLI_Guide.pdf Dell PowerVault Modular Disk Storage Arrays CLI Guide]
+* [http://pleiades.ucsc.edu/doc/dell/powervault/md-linux-device-manager-installation.pdf PowerVault MD3200 Series Storage Arrays - Linux DM Installation Details]
+
+[[Category:Storage]]
