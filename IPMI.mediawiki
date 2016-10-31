@@ -1,0 +1,143 @@
+The [[wikipedia:Intelligent_Platform_Management_Interface|Intelligent Platform Management Interface (IPMI)]] is a set of computer interface specifications for an autonomous computer subsystem that provides management and monitoring capabilities independently of the host system's CPU, firmware (BIOS or UEFI) and operating system. IPMI defines a set of interfaces used by system administrators for out-of-band management of computer systems and monitoring of their operation.
+
+{{Check}} Start the ''ipmi'' service:
+<pre>
+# service ipmi start
+</pre>
+
+{{Check}} ''ipmitool'' is a utility for controlling IPMI-enabled devices:
+<pre>
+# man ipmitool
+# ipmitool help
+# ipmitool delloem help
+</pre>
+
+{{Check}} Configure LAN interface:
+<pre>
+# ipmitool lan set help
+# ipmitool lan set 1 ipaddr 10.x.x.x
+# ipmitool lan set 1 defgw ipaddr 0.0.0.0
+# ipmitool lan set 1 netmask 255.255.0.0
+# ipmitool lan set 1 access on
+# ipmitool lan set 1 snmp xxxxxxxx
+</pre>
+
+{{Check}} Configure user:
+<pre>
+# ipmitool user help
+# ipmitool user set password 2 xxxxxxxx
+</pre>
+
+{{Check}} Set the LCD mode and user-defined string:
+<pre>
+# ipmitool delloem lcd help
+# ipmitool delloem lcd set mode userdefined $(hostname -s)
+</pre>
+
+{{Check}} Set the NIC selection mode for IPMI:
+<pre>
+# ipmitool delloem lan help
+# ipmitool delloem lan get
+dedicated
+</pre>
+
+To change the NIC selection mode to ''shared with lom4'' and ''shared with failover lom3'':
+<pre>
+# ipmitool delloem lan set shared with lom4
+# ipmitool delloem lan set shared with failover lom3
+# ipmitool delloem lan get
+Shared LOM   :  shared with lom4
+Failover LOM :  shared with failover lom3
+</pre>
+
+To disable ''Failover'':
+<pre>
+# ipmitool delloem lan set shared with failover none
+</pre>
+
+To change the NIC selection mode to ''dedicated'':
+<pre>
+# ipmitool delloem lan set dedicated
+</pre>
+
+{{Note|ipmitool raw|
+To check if the current DRAC is shared or dedicated.
+<pre>
+# ipmitool raw 0x30 0x25
+</pre>
+A result of 00 means shared and 02 means dedicated.
+ 
+To change to shared:
+<pre>
+# ipmitool raw 0x30 0x24 0
+</pre>
+ 
+To change to dedicated:
+<pre>
+# ipmitool raw 0x30 0x24 2
+</pre>
+}}
+
+{{Check}} We don't need the ''ipmi'' service running any more. Let's stop it:
+<pre>
+# service ipmi stop
+</pre>
+
+{{Check}} Now we can control the system remotely, via the IPMI-over-LAN interface. For example:
+<pre>
+# ipmitool -I lanplus -U root -E -H 10.x.x.x power status
+# ipmitool -I lanplus -U root -E -H 10.x.x.x sel list
+</pre>
+
+On every [[wikipedia:Dell_DRAC|Dell Remote Access Controller (DRAC)]], the default ADMINISTRATOR username is '''root''', and its default password is '''calvin'''. On every Supermicro Baseboard Management Controller (BMC), the default ADMINISTRATOR username is '''ADMIN''', and its default password is '''ADMIN'''.
+
+{{Check}} To change the ADMINISTRATOR password on a Supermicro remotely via the IPMI-over-LAN interface:
+<pre>
+# ipmitool -I lanplus -U ADMIN -H 10.x.x.x user list 1 
+Password: 
+ID  Name	     Callin  Link Auth	IPMI Msg   Channel Priv Limit
+2   ADMIN            false   false      true       ADMINISTRATOR
+
+# ipmitool -I lanplus -U ADMIN -H 10.x.x.x user set password 2 xxxxxxxx
+
+# ipmitool -I lanplus -U ADMIN -E -H 10.9.7.1 user list 1
+ID  Name	     Callin  Link Auth	IPMI Msg   Channel Priv Limit
+2   ADMIN            false   false      true       ADMINISTRATOR
+</pre>
+
+== IPMI on FreeBSD ==
+{{Check}} Install ''ipmitool'':
+<pre>
+# pkg install ipmitool
+</pre>
+
+{{Check}} Load the ''ipmi'' kernel module:
+<pre>
+# kldload ipmi
+
+# kldstat
+Id Refs Address            Size     Name
+ 1   25 0xffffffff80200000 179ddb0  kernel
+ 2    1 0xffffffff8199e000 2f9b00   zfs.ko
+ 3    2 0xffffffff81c98000 6048     opensolaris.ko
+ 4    1 0xffffffff81c9f000 30f8     cc_htcp.ko
+ 5    1 0xffffffff81e11000 358e     ums.ko
+ 6    1 0xffffffff81e15000 32e6f    pf.ko
+ 7    1 0xffffffff81e48000 819d     ipmi.ko
+ 8    1 0xffffffff81e51000 ba8      smbus.ko
+</pre>
+
+{{Check}} Configure LAN interface:
+<pre>
+# ipmitool lan set 1 ipaddr 10.x.x.x
+</pre>
+
+{{Check}} Unload the ''ipmi'' kernel module:
+<pre>
+# kldunload ipmi
+</pre>
+
+== Further Readings ==
+* [http://pleiades.ucsc.edu/doc/dell/ipmi/ps2q04-019.pdf An Introduction to the Intelligent Platform Management Interface]
+* [http://pleiades.ucsc.edu/doc/dell/ipmi/ps4q04-20040204-murphy.pdf Managing Dell PowerEdge Servers Using IPMItool]
+* [http://pleiades.ucsc.edu/doc/dell/ipmi/ps4q07-20070387-Babu.pdf Using IPMItool raw commands for remote management of dell PowerEdge Servers]
