@@ -1,0 +1,6 @@
+<pre>
+# /opt/intel/ism/uninstall.sh
+</pre>
+
+* https://software.intel.com/en-us/forums/topic/506959
+* https://software.intel.com/en-us/articles/software-improvement-program
