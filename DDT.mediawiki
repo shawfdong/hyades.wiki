@@ -1,0 +1,3 @@
+License type:
+
+Cluster -- for all types of software, up to a defined process count and maximum number of concurrent users. The user interface is locked to one machine (but may still be X-forwarded) but the parallel processes may run on other machines.
