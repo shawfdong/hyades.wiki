@@ -1,0 +1,232 @@
+[http://www.unidata.ucar.edu/software/netcdf/ NetCDF (Network Common Data Form)] is a set of software libraries and self-describing, machine-independent data formats that support the creation, access, and sharing of array-oriented scientific data<ref>[http://www.unidata.ucar.edu/software/netcdf/docs/ NetCDF Documentation]</ref>.
+
+== Building NetCDF ==
+
+The source codes for netCDF-C, netCDF-Fortran & netCDF-C++ can be downloaded from https://www.unidata.ucar.edu/downloads/netcdf/index.jsp. The netCDF-C library and utilities require the following third-party libraries for full functionality<ref>[http://www.unidata.ucar.edu/software/netcdf/docs/getting_and_building_netcdf.html#building Building netCDF-C]</ref>:
+* HDF5 1.8.9 or later (for netCDF-4 support)
+* zlib 1.2.5 or later (for netCDF-4 compression)
+* curl 7.18.0 or later (for DAP remote access client support)
+
+They are all present on Hyades. There are a few [[HDF5]] libraries on Hyades. Among those, we use the one (in standard system location ''/usr'') provided by the {{Span|hdf5-1.8.12-1.with.szip.encoder.el6.x86_64}} RPM package to build NetCDF.
+
+=== With GCC ===
+
+{{Item}} netCDF-C 4.3.0:
+
+<pre>
+$ cd /scratch
+$ tar xvfz netcdf-4.3.0.tar.gz
+$ cd netcdf-4.3.0
+$ ./configure --prefix=/pfs/sw/serial/gcc/netcdf-4.3.0
+$ make
+$ make install
+</pre>
+
+{{Item}} netCDF-Fortran 4.2:
+<pre>
+$ cd /scratch
+$ tar xvfz netcdf-fortran-4.2.tar.gz
+$ cd netcdf-fortran-4.2
+$ export LD_LIBRARY_PATH=/pfs/sw/serial/gcc/netcdf-4.3.0/lib:$LD_LIBRARY_PATH
+$ CPPFLAGS=-I/pfs/sw/serial/gcc/netcdf-4.3.0/include \
+  LDFLAGS=-L/pfs/sw/serial/gcc/netcdf-4.3.0/lib \
+  ./configure --prefix=/pfs/sw/serial/gcc/netcdf-4.3.0
+$ make
+$ make install
+</pre>
+
+=== With Intel Compilers ===
+
+{{Item}} netCDF-C 4.3.1.1:
+
+<pre>
+$ cd /scratch
+$ rm -rf netcdf-4.3.1.1
+$ tar xvfz netcdf-4.3.1.1.tar.gz
+$ cd netcdf-4.3.1.1
+$ CC=icc ./configure --prefix=/pfs/sw/serial/gcc/netcdf-4.3.0
+$ make
+$ make install
+</pre>
+
+{{Item}} netCDF-Fortran 4.2:
+<pre>
+$ cd /scratch
+$ rm -rf netcdf-fortran-4.2
+$ tar xvfz netcdf-fortran-4.2.tar.gz
+$ cd netcdf-fortran-4.2
+$ export LD_LIBRARY_PATH=/pfs/sw/serial/intel/netcdf-4.3.1.1/lib:$LD_LIBRARY_PATH
+$ CC=icc FC=ifort F77=ifort \
+  CPPFLAGS=-I/pfs/sw/serial/intel/netcdf-4.3.1.1/include \
+  LDFLAGS=-L/pfs/sw/serial/intel/netcdf-4.3.1.1/lib \
+  ./configure --prefix=/pfs/sw/serial/intel/netcdf-4.3.1.1
+$ make
+$ make install
+</pre>
+
+=== With PGI Compilers ===
+
+{{Item}} We must first load the {{Span|pgi}} module:
+
+<pre>
+$ module load pgi
+</pre>
+
+{{Item}} netCDF-C 4.3.1.1:
+
+<pre>
+$ cd /scratch
+$ rm -rf netcdf-4.3.1.1
+$ tar xvfz netcdf-4.3.1.1.tar.gz
+$ cd netcdf-4.3.1.1
+</pre>
+
+The command
+<pre>
+$ CC=pgcc ./configure --prefix=/pfs/sw/serial/pgi/netcdf-4.3.1.1
+</pre>
+will fail with the following error:
+<pre>
+checking how to run the C preprocessor... /opt/pgi/linux86-64/14.10/bin/pgprepro
+configure: error: in `/scratch/netcdf-4.3.1.1':
+configure: error: C preprocessor "/opt/pgi/linux86-64/14.10/bin/pgprepro" fails sanity check
+</pre>
+
+We must specify {{Span|CPP}}:
+<pre>
+$ CC=pgcc CPP="pgcc -E" \
+  ./configure --prefix=/pfs/sw/serial/pgi/netcdf-4.3.1.1
+
+$ make
+$ make install
+</pre>
+
+{{Item}} netCDF-Fortran 4.2:
+
+<pre>
+$ cd /scratch
+$ rm -rf netcdf-fortran-4.2
+$ tar xvfz netcdf-fortran-4.2.tar.gz
+$ cd netcdf-fortran-4.2
+</pre>
+
+Instead of specifying {{Span|CPPFLAGS}} and {{Span|LDFLAGS}} as when using GCC or Intel compilers<ref>[http://www.unidata.ucar.edu/software/netcdf/docs/netcdf-fortran-install.html Building the netCDF-4.2 and later Fortran libraries]</ref>, here we just load the {{Span|netcdf/s_pgi_4.3.1.1}}:
+<pre>
+$ module load netcdf/s_pgi_4.3.1.1
+
+$ CC=pgcc CPP="pgcc -E" \
+  FC=pgf90 F77=pgf77 \
+  ./configure --prefix=/pfs/sw/serial/pgi/netcdf-4.3.1.1
+$ make
+$ make install
+</pre>
+
+{{Item}} netCDF C++ 4.2.1:
+
+<pre>
+$ cd /scratch
+$ wget https://github.com/Unidata/netcdf-cxx4/archive/v4.2.1.tar.gz
+$ mv v4.2.1 netcdf-cxx4-4.2.1.tar.gz
+$ tar xvfz netcdf-cxx4-4.2.1.tar.gz
+$ cd netcdf-cxx4-4.2.1
+
+$ module load netcdf/s_pgi_4.3.1.1
+</pre>
+
+The command
+<pre>
+$ CC=pgcc CPP="pgcc -E" CXX=pgCC \
+  ./configure --prefix=/pfs/sw/serial/pgi/netcdf-4.3.1.1
+</pre>
+will fail with the following error:
+<pre>
+configure: error: NetCDF must be built with netCDF-4 enabled.
+</pre>
+
+The error, however, is misleading; because NetCDF ''is'' built with netCDF-4 enabled:
+<pre>
+$ nc-config --has-nc4
+yes
+</pre>
+
+A quick Google search will turn up many similar errors, dating at least back to 2012<ref>[https://www.unidata.ucar.edu/support/help/MailArchives/netcdf/msg11226.html Failure to configure NetCDF-4.2 CXX libraries]</ref>. The solution offered by the netCDF support team doesn't work! A quick inspection of the configuration log suggests that there is a bug in the Autoconf<ref>[http://www.gnu.org/software/autoconf/manual/autoconf.html Autoconf manual]</ref> test, which fails to correctly determine whether netCDF-4 is enabled or not. My workaround is to replace the following line in {{Span|configure}}:
+<pre>
+nc_build_v4=$ac_cv_func_nc_def_opaque
+</pre>
+with
+<pre>
+nc_build_v4=yes
+</pre>
+then I can successfully build netcdf-cxx4-4.2.1:
+<pre>
+$ CC=pgcc CPP="pgcc -E" CXX=pgCC \
+  ./configure --prefix=/pfs/sw/serial/pgi/netcdf-4.3.1.1
+$ make
+$ make install
+</pre>
+
+== Python netCDF4 module ==
+We've also installed netcdf4-python<ref>[https://github.com/Unidata/netcdf4-python netcdf4-python]</ref><ref>[http://unidata.github.io/netcdf4-python/ netcdf4-python documentation]</ref>, the Python interface to the netCDF C library, on Hyades.
+<pre>
+$ module load python
+$ export NETCDF4_DIR=/pfs/sw/serial/intel/netcdf-4.3.1.1
+$ pip install netCDF4
+</pre>
+
+== Using NetCDF ==
+
+To facilitate the usage of netCDF libraries, we've create a few [[Module|module]] files for them.
+
+{{Item}} To list all available netCDF modules, run:
+<pre>
+$ module avail netcdf
+
+netcdf/s_gcc_4.3.0              netcdf/s_intel_4.3.1.1(default) netcdf/s_pgi_4.3.1.1
+</pre>
+
+{{Item}} To display information about, e.g., the {{Span|netcdf/s_pgi_4.3.1.1}} module and list the environment changes it makes, run:
+<pre>
+$ module display netcdf/s_pgi_4.3.1.1
+-------------------------------------------------------------------
+/pfs/sw/modulefiles/netcdf/s_pgi_4.3.1.1:
+
+module-whatis	 Set up environment for netcdf compiled with PGI compilers 
+prepend-path	 PATH /pfs/sw/serial/pgi/netcdf-4.3.1.1/bin 
+prepend-path	 CPATH /pfs/sw/serial/pgi/netcdf-4.3.1.1/include 
+prepend-path	 LIBRARY_PATH /pfs/sw/serial/pgi/netcdf-4.3.1.1/lib 
+prepend-path	 LD_LIBRARY_PATH /pfs/sw/serial/pgi/netcdf-4.3.1.1/lib 
+prepend-path	 MANPATH /pfs/sw/serial/pgi/netcdf-4.3.1.1/share/man 
+-------------------------------------------------------------------
+</pre>
+
+{{Item}} To load the {{Span|netcdf/s_pgi_4.3.1.1}} module, run:
+<pre>
+$ module load netcdf/s_pgi_4.3.1.1
+</pre>
+Then you can simply use the option {{Span|-lnetcdf}} to link with the netCDF-C library built with the PGI compilers. You ''don't'' need specify the include path with {{Span|-I/pfs/sw/serial/pgi/netcdf-4.3.1.1/include}}, nor the library path with {{Span|-L/pfs/sw/serial/pgi/netcdf-4.3.1.1/lib}}.
+
+== Ncview ==
+
+[http://meteora.ucsd.edu/~pierce/ncview_home_page.html Ncview] is a visual browser for netCDF format files.
+
+To install Ncview, first build [http://www.unidata.ucar.edu/software/udunits/ udunits] (a C-based package for the programatic handling of units of physical quantities) 2.1.24; then build Ncview 2.1.4:
+<pre>
+$ cd /scratch
+$ tar xvfz ncview-2.1.4.tar.gz 
+$ ./configure \
+  --prefix=/pfs/sw/serial/gcc/ncview-2.1.4 \
+  --with-nc-config=/pfs/sw/serial/gcc/netcdf-4.3.0/bin/nc-config \
+  --with-udunits2_incdir=/pfs/sw/serial/gcc/udunits-2.1.24/include \
+  --with-udunits2_libdir=/pfs/sw/serial/gcc/udunits-2.1.24/lib
+
+$ make
+$ make install
+</pre>
+
+To use Ncview, first load its module:
+<pre>
+$ module load ncview
+</pre>
+
+== References ==
+<references />
