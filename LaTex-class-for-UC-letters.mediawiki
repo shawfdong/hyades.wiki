@@ -1,0 +1,46 @@
+Prof. [http://users.soe.ucsc.edu/~elm/ Ethan Miller] at UCSC has made [http://users.soe.ucsc.edu/~elm/Software/ a LaTex class file] for writing letters with University of California letterhead. I've lightly modified his work, to add the options for [http://ucolick.org/ UCO/Lick Observatory] and [http://www.astro.ucsc.edu/ Department of Astronomy and Astrophysics] at UCSC. I've uploaded my version to http://pleiades.ucsc.edu/latex/, where you'll find:
+
+* [http://pleiades.ucsc.edu/latex/ucletter.cls ucletter.cls]: the LaTex class file
+* [http://pleiades.ucsc.edu/latex/ucsealnew.pdf ucsealnew.pdf]: the UC seal PDF file
+* [http://pleiades.ucsc.edu/latex/sample.tex sample.tex]: a sample letter
+* [http://pleiades.ucsc.edu/latex/DougLin.pdf DougLin.pdf]: Prof. Doug Lin's signature image
+
+Use '''pdflatex''' to create PDF output from the LaTex letter, e.g.,
+<pre>
+pdflatex sample.tex
+</pre>
+You can check out the resulted PDF file [http://pleiades.ucsc.edu/latex/sample.pdf sample.pdf] at http://pleiades.ucsc.edu/latex/ too.
+
+Here are the first few lines of [http://pleiades.ucsc.edu/latex/sample.tex sample.tex]:
+<syntaxhighlight lang="latex">
+\documentclass[ucsc,lick,shortfrom,12pt]{ucletter}
+% uncomment either of the following 2 lines to indent the signature
+\def\fromaddress{\null}
+% \address{\phantom{i}}
+
+\signature{\parbox[b][1in][b]{4in}{
+\includegraphics[width=2in]{DougLin.pdf}\\
+Doug Lin\\
+Professor of Astronomy and Astrophysics
+}}
+</syntaxhighlight>
+
+A few quick notes:
+
+1. The sample letter uses the ''lick'' option for \documentclass, which is for people affiliated with UCO/Lick. If you are affiliated with the  Department of Astronomy and Astrophysics at UCSC, use the ''aa'' option:
+<syntaxhighlight lang="latex">
+\documentclass[ucsc,aa,shortfrom,12pt]{ucletter}
+</syntaxhighlight>
+
+2. The sample letter uses Prof. Lin's signature image. When you use your own, it might be necessary to fiddle with the ''height'' argument of \parbox (''1in'' in sample.txt)<ref>[http://www.tug.org/tutorials/latex2e/$5cparbox.html parbox]</ref>.
+
+3. If you don't have a signature image or you rather sign the letter yourself, you can use a signature like the following:
+<syntaxhighlight lang="latex">
+\signature{\parbox{4in}{
+Doug Lin\\
+Professor of Astronomy and Astrophysics
+}}
+</syntaxhighlight>
+
+== References ==
+<references />
