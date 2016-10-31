@@ -1,0 +1,126 @@
+[[Hyades:About|Hyades]] is inside UCSC's [[wikipedia:Science_DMZ_Network_Architecture|Science DMZ Network]]. The Science DMZ is designed to handle high volume data transfers, typical with scientific and high-performance computing, by creating a special DMZ (demilitarized zone) to accommodate those transfers<ref>[https://fasterdata.es.net/science-dmz/ Science DMZ]</ref>. The border router for UCSC's Science DMZ is a [http://www.brocade.com/en/products-services/routers/mlx-series.html Brocade MLXe] ({{Span|border-comm-2-g.ucsc.edu}}, which was bought in June 2014, with a grant awarded by the [http://www.nsf.gov/pubs/2012/nsf12541/nsf12541.htm Campus Cyberinfrastructure - Network Infrastructure and Engineering Program (CC-NIE)] of [http://www.nsf.gov/ National Science Foundation (NSF)].
+
+The Brocade MLXe chassis<ref>[http://pleiades.ucsc.edu/doc/brocade/brocade-mlx-series-ds.pdf Brocade MLX Series Routers Data Sheet]</ref> has 8 slots:
+<pre>
+<pre>
+SSH@border-comm-2-g>show version
+System Mode: XMR
+Chassis: MLXe 8-slot (Serial #: BGB2507K00B,  Part #: 40-1000362-04)
+NI-X-HSF Switch Fabric Module 1 (Serial #: BEU0446J013,  Part #: 60-1001588-14)
+FE 1: Type fe600,  Version 1
+FE 3: Type fe600,  Version 1
+Switch Fabric Module 1 Up Time is 8 days 1 hours 38 minutes 32 seconds 
+NI-X-HSF Switch Fabric Module 2 (Serial #: BEU0401K03A,  Part #: 60-1001588-14)
+FE 1: Type fe600,  Version 1
+FE 3: Type fe600,  Version 1
+Switch Fabric Module 2 Up Time is 8 days 1 hours 38 minutes 32 seconds 
+NI-X-HSF Switch Fabric Module 3 (Serial #: BEU0452J03A,  Part #: 60-1001588-14)
+FE 1: Type fe600,  Version 1
+FE 3: Type fe600,  Version 1
+Switch Fabric Module 3 Up Time is 8 days 1 hours 38 minutes 32 seconds 
+</pre>
+
+At present the Brocade MLXe chassis is populated with 2 redundant Management Modules:
+<pre>
+==========================================================================
+SL M2: BR-MLX-MR2-X Management Module Active (Serial #: BVR2510K00D, Part #: 60-1002375-06):
+Boot     : Version 5.7.0T165 Copyright (c) 1996-2014 Brocade Communications Systems, Inc.
+Compiled on May  5 2014 at 10:42:14 labeled as xmprm05700
+ (519543 bytes) from boot flash
+Monitor  : Version 5.8.0T165 Copyright (c) 1996-2014 Brocade Communications Systems, Inc.
+Compiled on May 18 2015 at 13:01:40 labeled as xmb05800
+ (539721 bytes) from code flash
+IronWare : Version 5.8.0cT163 Copyright (c) 1996-2014 Brocade Communications Systems, Inc.
+Compiled on Sep 26 2015 at 04:08:38 labeled as xmr05800c          
+ (9954448 bytes) from Primary
+Board ID : 00 MBRIDGE Revision : 37
+1666 MHz Power PC processor 7448 (version 8004/0202) 166 MHz bus
+512 KB Boot Flash (MX29LV040C), 128 MB Code Flash (MT28F256J3)
+4096 MB DRAM INSTALLED
+4096 MB DRAM ADDRESSABLE
+Active Management uptime is 8 days 1 hours 38 minutes 32 seconds 
+==========================================================================
+SL M1: BR-MLX-MR2-X Management Module Standby (Serial #: BVR2507K00H, Part #: 60-1002375-06):
+Boot     : Version 5.7.0T165 Copyright (c) 1996-2014 Brocade Communications Systems, Inc.
+Compiled on May  5 2014 at 10:42:14 labeled as xmprm05700
+ (519543 bytes) from boot flash
+Monitor  : Version 5.8.0T165 Copyright (c) 1996-2014 Brocade Communications Systems, Inc.
+Compiled on May 18 2015 at 13:01:40 labeled as xmb05800
+ (539721 bytes) from code flash
+IronWare : Version 5.8.0cT163 Copyright (c) 1996-2014 Brocade Communications Systems, Inc.
+Compiled on Sep 26 2015 at 04:08:38 labeled as xmr05800c
+ (9954448 bytes) from Primary
+Board ID : 00 MBRIDGE Revision : 37
+1666 MHz Power PC processor 7448 (version 8004/0202) 166 MHz bus
+512 KB Boot Flash (MX29LV040C), 128 MB Code Flash (MT28F256J3)
+4096 MB DRAM INSTALLED
+4096 MB DRAM ADDRESSABLE                                          
+Standby Management uptime is 8 days 1 hours 37 minutes 37 seconds 
+</pre>
+
+and a 8-port 10GbE Module:
+<pre>
+==========================================================================
+SL 1: BR-MLX-10Gx8-X 8-port 10GbE (X) Module (Serial #: BQQ0407K01C, Part #: 60-1002031-10)
+(LID: dssFJFMmFGe)
+Boot     : Version 5.7.0T175 Copyright (c) 1996-2014 Brocade Communications Systems, Inc.
+Compiled on May  5 2014 at 10:42:40 labeled as xmlprm05700
+ (447073 bytes) from boot flash
+Monitor  : Version 5.8.0T175 Copyright (c) 1996-2014 Brocade Communications Systems, Inc.
+Compiled on May 18 2015 at 13:02:40 labeled as xmlb05800
+ (568745 bytes) from code flash
+IronWare : Version 5.8.0cT177 Copyright (c) 1996-2014 Brocade Communications Systems, Inc.
+Compiled on Sep 26 2015 at 04:17:00 labeled as xmlp05800c
+ (9280307 bytes) from Primary
+FPGA versions: 
+Valid PBIF Version = 2.20, Build Time = 9/24/2014 13:54:00
+
+Valid XPP Version = 0.02, Build Time = 6/5/2014 14:24:00
+
+MACXPP40G 0
+MACXPP40G 1
+1333 MHz MPC MPC8548 (version 8021/0022) 533 MHz bus
+512 KB Boot Flash (MX29LV040C), 64 MB Code Flash (MT28F256J3)
+2048 MB DRAM, 8 KB SRAM, 286331153 Bytes (~274 MB) BRAM           
+LP Slot 1 uptime is 8 days 1 hours 36 minutes 14 seconds 
+</pre>
+
+and a 2-port 100 GbE CFP2 Module<ref>[http://pleiades.ucsc.edu/doc/brocade/brocade-mlx-2x100gbe-cfp2-ds.pdf Brocade MLX 2-Port 100 GbE CFP2 Module Data Sheet]</ref>:
+<pre>
+==========================================================================
+SL 3: BR-MLX-100Gx2-X 2-port 100GbE Module (Serial #: BQS0351J00C, Part #: 60-1001928-14)
+License: MLXe_1PORT_100G (LID: dsuFIKGlFFe)
+Boot     : Version 5.7.0T175 Copyright (c) 1996-2014 Brocade Communications Systems, Inc.
+Compiled on May  5 2014 at 10:42:40 labeled as xmlprm05700
+ (447073 bytes) from boot flash
+Monitor  : Version 5.8.0T175 Copyright (c) 1996-2014 Brocade Communications Systems, Inc.
+Compiled on May 18 2015 at 13:02:40 labeled as xmlb05800
+ (568745 bytes) from code flash
+IronWare : Version 5.8.0cT177 Copyright (c) 1996-2014 Brocade Communications Systems, Inc.
+Compiled on Sep 26 2015 at 04:17:00 labeled as xmlp05800c
+ (9280307 bytes) from Primary
+FPGA versions: 
+Valid XPP Version = 7.13, Build Time = 9/22/2015 10:18:00
+
+MACXPP100G 0
+MACXPP100G 1
+1333 MHz MPC MPC8548 (version 8021/0022) 533 MHz bus
+512 KB Boot Flash (MX29LV040C), 64 MB Code Flash (MT28F256J3)
+2048 MB DRAM, 8 KB SRAM, 286331153 Bytes (~274 MB) BRAM
+LP Slot 3 uptime is 8 days 1 hours 37 minutes 37 seconds 
+</pre>
+'''Note''' that the ports on the [[wikipedia:100_Gigabit_Ethernet|100 GbE]] module are of type {{Span|CFP2}} (10x 10Gbit/s lanes). By comparison, the 100 GbE ports on [[Dell Z9100-ON Switch]] are {{Span|QSFP28}} (4x 25Gbit/s lanes). The first 100 GbE port is connected to a [[wikipedia:Corporation_for_Education_Network_Initiatives_in_California|CENIC]] HPR (High-Performance Research) router in Sunnyvale, CA, by way of a [http://www.pnwgp.net/services/pacific-wave-peering-exchange/ PacWave] switch.
+
+== Further Readings ==
+* [http://pleiades.ucsc.edu/doc/brocade/netiron-05900-adminguide.pdf Brocade NetIron Administration Guide]
+* [http://pleiades.ucsc.edu/doc/brocade/netiron-05800b-routingguide.pdf Brocade NetIron Routing Configuration Guide]
+* [http://pleiades.ucsc.edu/doc/brocade/netiron-05900-switchingguide.pdf Brocade NetIron Switching Configuration Guide]
+* [http://pleiades.ucsc.edu/doc/brocade/netiron-05900-securityguide.pdf Brocade NetIron Security Configuration Guide]
+* [http://pleiades.ucsc.edu/doc/brocade/netiron-05900-multicastguide.pdf Brocade NetIron Multicast Configuration Guide]
+* [http://pleiades.ucsc.edu/doc/brocade/netiron-05900-mplsguide.pdf Brocade NetIron Multiprotocol Label Switch (MPLS) Configuration Guide]
+* [http://pleiades.ucsc.edu/doc/brocade/netiron-05900-sdnguide.pdf Brocade NetIron Software Defined Networking (SDN) Configuration Guide]
+
+== References ==
+<references />
+
+[[Category:Network]]
