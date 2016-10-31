@@ -1,0 +1,7 @@
+<pre>
+# rpm -Uvh --nodeps elfutils-libs-0.158-3.2.el6.x86_64.rpm
+# rpm -ivh systemtap-2.5-5.el6.x86_64.rpm systemtap-client-2.5-5.el6.x86_64.rpm systemtap-devel-2.5-5.el6.x86_64.rpm systemtap-runtime-2.5-5.el6.x86_64.rpm
+
+# rpm -Uvh --oldpackage --nodeps elfutils-libs-0.152-1.el6.x86_64.rpm
+# rpm -e systemtap-client systemtap-runtime systemtap systemtap-devel
+</pre>
