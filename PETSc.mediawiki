@@ -1,0 +1,47 @@
+[http://www.mcs.anl.gov/petsc/ PETSc] (Portable, Extensible Toolkit for Scientific Computation) is a suite of data structures and routines for the scalable (parallel) solution of scientific applications modeled by partial differential equations. It supports MPI, shared memory pthreads, and GPUs through CUDA or OpenCL, as well as hybrid MPI-shared memory pthreads or MPI-GPU parallelism.
+
+== Building PETSc 3.5.2 ==
+
+{{Item}} [http://www.mcs.anl.gov/petsc/download/index.html Download] the latest PETSc release:
+<pre>
+$ cd /scratch
+$ wget http://ftp.mcs.anl.gov/pub/petsc/release-snapshots/petsc-3.5.2.tar.gz
+$ tar xvfz petsc-3.5.2.tar.gz
+$ cd petsc-3.5.2
+</pre>
+
+{{Item}} Configure and build PETSc 3.5.2 with Intel MPI using Intel compilers<ref>[http://www.mcs.anl.gov/petsc/documentation/installation.html PETS - Installation]</ref><ref>[https://software.intel.com/en-us/articles/mkl-blas-lapack-with-petsc Using Intel MKL BLAS and LAPACK with PETSc]</ref>:
+<pre>
+$ ./configure PETSC_ARCH=linux-impi-intel \
+--prefix=/pfs/sw/parallel/impi_intel/petsc-3.5.2 \
+--with-cc=mpiicc \
+--with-cxx=mpiicpc \
+--with-fc=mpiifort \
+--with-blas-lapack-dir=/opt/intel/composer_xe_2013_sp1.1.106/mkl/lib/intel64
+
+$ make PETSC_DIR=/scratch/petsc-3.5.2 PETSC_ARCH=linux-impi-intel all
+
+$ make PETSC_DIR=/scratch/petsc-3.5.2 PETSC_ARCH=linux-impi-intel install
+</pre>
+
+== Using PETSc ==
+
+PETSc is a sophisticated package and fully understanding its usage requires time. However, application programmers can easily begin to use PETSc from a high level and then gradually learn more details according to their needs. 
+There are extensive online [http://www.mcs.anl.gov/petsc/documentation/index.html documentation] and [http://www.mcs.anl.gov/research/projects/petsc/documentation/tutorials/index.html tutorials] for PETSc at its official site.
+
+PETSc 3.5.2 is installed at {{Span|/pfs/sw/parallel/impi_intel/petsc-3.5.2|color=blue}} on Hyades. To facilitate the usage of PETSc, I've created a [[module]] {{Span|PETSc}} to set up environment for the synonymous library<ref>[https://gcc.gnu.org/onlinedocs/gcc-4.8.4/gcc/Environment-Variables.html Environment Variables Affecting GCC]</ref>.
+
+{{Item}} To display information about the module:
+<pre>
+$ module show PETSc
+</pre>
+
+{{Item}} To load the module:
+<pre>
+$ module load PETSc
+</pre>
+
+== References ==
+<references />
+
+[[Category:Library]]
