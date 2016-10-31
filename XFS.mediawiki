@@ -1,0 +1,191 @@
+[[wikipedia:XFS|XFS]] is high-performance 64-bit journaling file system. XFS excels in the execution of parallel input/output (I/O) operations, and is the default file system of Red Hat Enterprise Linux 7, replacing ext4<ref>[https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Storage_Administration_Guide/ch06s09.html Migrating from ext4 to XFS]</ref>. We'll create an XFS file system on the RAID-6 volume on the UCSC's [[Dtn|Data Transfer Node]].
+
+== Dell OpenManage ==
+The RAID controller of '''dtn''' is a ''PERC H700 Integrated'', which is actually a rebranded LSI MegaRAID SAS 2108:
+<pre>
+# lspci | grep RAID
+02:00.0 RAID bus controller: LSI Logic / Symbios Logic MegaRAID SAS 2108 [Liberator] (rev 05)
+</pre>
+We'll install Dell [[wikipedia:OpenManage|OpenManage]] Server Administrator (OMSA) to manage the RAID controller.
+
+{{Item}} Install and start [[IPMI]]:
+<pre>
+# yum -y install OpenIPMI ipmitool
+# chkconfig ipmi on
+# service ipmi start
+</pre>
+
+{{Item}} Set up the Dell Linux Repository<ref>[http://linux.dell.com/repo/hardware/omsa.html Dell Linux Repository]</ref>:
+<pre>
+# wget -q -O - http://linux.dell.com/repo/hardware/latest/bootstrap.cgi | bash
+</pre>
+
+{{Item}} Install OpenManage Server Administrator:
+<pre>
+# yum install srvadmin-base srvadmin-omcommon srvadmin-storageservices
+</pre>
+
+{{Item}} We can use the script {{Span|/opt/dell/srvadmin/sbin/srvadmin-services.sh}} to start/stop/restart/status all the services installed by OMSA, e.g.:
+<pre>
+# /opt/dell/srvadmin/sbin/srvadmin-services.sh status
+</pre>
+
+{{Item}} We can display the properties of the virtual disks (volumes) on the RAID controller:
+<pre>
+# omreport storage vdisk controller=0
+List of Virtual Disks on Controller PERC H700 Integrated (Slot 4)
+
+Controller PERC H700 Integrated (Slot 4)
+ID                                : 0
+Status                            : Ok
+Name                              : Virtual Disk 0
+State                             : Ready
+Hot Spare Policy violated         : Not Assigned
+Encrypted                         : No
+Layout                            : RAID-1
+Size                              : 136.13 GB (146163105792 bytes)
+T10 Protection Information Status : No
+Associated Fluid Cache State      : Not Applicable
+Device Name                       : /dev/sda
+Bus Protocol                      : SAS
+Media                             : HDD
+Read Policy                       : Adaptive Read Ahead
+Write Policy                      : Write Back
+Cache Policy                      : Not Applicable
+Stripe Element Size               : 64 KB
+Disk Cache Policy                 : Disabled
+
+ID                                : 1
+Status                            : Ok
+Name                              : DATA
+State                             : Ready
+Hot Spare Policy violated         : Not Assigned
+Encrypted                         : No
+Layout                            : RAID-6
+Size                              : 9,310.00 GB (9996536381440 bytes)
+T10 Protection Information Status : No
+Associated Fluid Cache State      : Not Applicable
+Device Name                       : /dev/sdb
+Bus Protocol                      : SAS
+Media                             : HDD
+Read Policy                       : Adaptive Read Ahead
+Write Policy                      : Write Back
+Cache Policy                      : Not Applicable
+Stripe Element Size               : 64 KB
+Disk Cache Policy                 : Disabled
+
+</pre>
+We note that the {{Span|Stripe Element Size}} of RAID-6 virtual disk (volume) is {{Span|64 KB}}, which we'll use when we specify the stripe geometry for the XFS file system.
+
+== parted ==
+The RAID-6 volume is {{Span|/dev/sdb}} on [[dtn]]:
+<pre>
+# cat /proc/partitions 
+major minor  #blocks  name
+
+   8       16 9762242560 sdb
+</pre>
+which we'll use {{Span|GNU Parted}} to partition.
+
+{{Item}} Install GNU Parted:
+<pre>
+# yum install parted
+</pre>
+
+{{Item}} Partition the RAID-6 volume:
+<pre>
+# parted /dev/sdb
+(parted) mklabel gpt
+(parted) unit s                                                           
+(parted) print free                                                       
+Model: DELL PERC H700 (scsi)
+Disk /dev/sdb: 19524485120s
+Sector size (logical/physical): 512B/512B
+Partition Table: gpt
+
+Number  Start  End           Size          File system  Name  Flags
+        34s    19524485086s  19524485053s  Free Space
+
+(parted) mkpart primary 0 100%                                            
+Warning: You requested a partition from 0s to 19524485119s.               
+The closest location we can manage is 34s to 19524485086s.
+Is this still acceptable to you?
+Yes/No? Yes                                                               
+Warning: The resulting partition is not properly aligned for best performance.
+Ignore/Cancel? Cancel
+
+(parted) mkpart primary 0% 100%                                        
+(parted) print free                                                       
+Model: DELL PERC H700 (scsi)
+Disk /dev/sdb: 19524485120s
+Sector size (logical/physical): 512B/512B
+Partition Table: gpt
+
+Number  Start         End           Size          File system  Name     Flags
+        34s           2047s         2014s         Free Space
+ 1      2048s         19524483071s  19524481024s               primary
+        19524483072s  19524485086s  2015s         Free Space
+
+(parted) quit
+</pre>
+'''Note''' when we ran {{Span|'''mkpart primary 0 100%'''}} we got a warning that "The resulting partition is not properly aligned"; but {{Span|mkpart primary 0% 100%}} created a partition that ''is'' properly aligned. This method is much easier than manually selecting the start and end sectors of the partition<ref>[http://rainbow.chard.org/2013/01/30/how-to-align-partitions-for-best-performance-using-parted/ How to align partitions for best performance using parted]</ref>.
+
+== XFS ==
+{{Item}} Install XFS tools:
+<pre>
+# yum install xfsdump xfsprogs
+</pre>
+
+{{Item}} Create an XFS file system:
+<pre>
+# mkfs.xfs -d su=64k,sw=10 /dev/sdb1
+meta-data=/dev/sdb1              isize=256    agcount=32, agsize=76267504 blks
+         =                       sectsz=512   attr=2, projid32bit=0
+data     =                       bsize=4096   blocks=2440560128, imaxpct=5
+         =                       sunit=16     swidth=160 blks
+naming   =version 2              bsize=4096   ascii-ci=0
+log      =internal log           bsize=4096   blocks=521728, version=2
+         =                       sectsz=512   sunit=16 blks, lazy-count=1
+realtime =none                   extsz=4096   blocks=0, rtextents=0
+</pre>
+'''Note''' to specify stripe geometry for XFS, use the following ''mkfs.xfs'' sub-options<ref>[https://access.redhat.com/site/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Storage_Administration_Guide/ch-xfs.html RHEL 6 - The XFS File System]</ref>:
+; su=value
+: Specifies a stripe unit or RAID chunk size. The value must be specified in bytes, with an optional k, m, or g suffix.
+; sw=value
+: Specifies the number of data disks in a RAID device, or the number of stripe units in the stripe.
+
+In this case, the {{Span|Stripe Element Size}} of the RAID-6 volume is ''64 KB'', so {{Span|<nowiki>su=64k</nowiki>}}; and there are ''12x'' 1TB SAS disks in the RAID-6 volume, with 2 being parity disks, so {{Span|<nowiki>sw=10</nowiki>}} (number of data disks)<ref>[http://xfs.org/index.php/XFS_FAQ#Q:_How_to_calculate_the_correct_sunit.2Cswidth_values_for_optimal_performance How to calculate the correct sunit,swidth values for optimal performance]</ref>.
+
+{{Item}} Assign a label to the XFS file system:
+<pre>
+# xfs_admin -L data /dev/sdb1
+writing all SBs
+new label = "data"
+</pre>
+
+{{Item}} Test mounting the XFS file system:
+<pre>
+# mkdir /data
+# mount /dev/sdb1 /data
+# chmod 1777 /data
+
+# cat /proc/mounts
+/dev/sdb1 /data xfs rw,relatime,attr2,delaylog,logbsize=64k,sunit=128,swidth=1280,noquota 0 0
+</pre>
+
+{{Item}} Update {{Span|/etc/fstab}}:
+<pre>
+/dev/sdb1		/data			xfs	inode64,nobarrier	1 2
+</pre>
+Red Hat recommends the mount options {{Span|inode64}} & {{Span|nobarrier}}<ref>[https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Storage_Administration_Guide/xfsmounting.html RHEL 6 - Mounting an XFS File System]</ref>.
+
+{{Item}} Remount the XFS file system:
+<pre>
+# umount /data
+# mount /data
+# cat /proc/mounts
+/dev/sdb1 /data xfs rw,relatime,attr2,delaylog,nobarrier,inode64,logbsize=64k,sunit=128,swidth=1280,noquota 0 0
+</pre>
+
+== References ==
+<references />
