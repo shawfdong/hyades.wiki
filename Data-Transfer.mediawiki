@@ -1,0 +1,400 @@
+I've installed a variety of tools on Hyades, to facilitate large data transfer between Hyades and other Supercomputing centers<ref>[http://moo.nac.uci.edu/~hjm/HOWTO_move_data.html How to transfer large amounts of data via network]</ref>. Please note that due to limited resources, I've only installed the client parts of those tools on Hyades. For example, I only installed GridFTP client tools (globus-data-management-client), but not the servers. As a result, we can't use [https://www.globus.org/ Globus Online] to move data to/from Hyades. But this setup is more than sufficient for our main goal, which is to move large data between Hyades and other Supercomputing centers, as detailed in this guide.
+
+== NERSC ==
+
+There are a few [https://www.nersc.gov/systems/data-transfer-nodes/ Data Transfer Nodes at NERSC], dedicated to performing transfers between NERSC data storage resources and storage resources at other sites. For smaller files, you can [https://www.nersc.gov/users/data-and-file-systems/transferring-data/scp-sftp/ use Secure Copy (SCP) or Secure FTP (SFTP)] to transfer them to/from NERSC nodes. For larger files, [https://www.nersc.gov/users/software/grid/data-transfer/ GridFTP] and [https://www.nersc.gov/users/data-and-file-systems/transferring-data/bbcp/ BBCP] provide better transfer rates. Here are a few illustrative examples of transferring data between Hyades and NERSC nodes. '''NOTE''' my NERSC username is ''shawdong'', but my Hyades username is ''dong''; and those are used in the examples. Please adjust them accordingly.
+
+=== GridFTP ===
+
+{{Item}} On Hyades, you ''must'' first load the ''globus'' module:
+<pre>
+$ module load globus
+</pre> 
+
+{{Item}} Get a short-lived NERSC certificate<ref>[https://www.nersc.gov/users/software/grid/certificates/ NERSC certificates]</ref>
+
+For the ''very first time'' you request a NERSC certificate, issue the following command: 
+<pre>
+$ myproxy-logon -T -l shawdong -s nerscca.nersc.gov
+</pre>
+
+'''NOTE''' shawdong is my NERSC username. Change it to yours; but if your usernames are the same on Hyades and NERSC, it is unnecessary to use the ''-l username'' option. The ''-T'' flag will pick up the necessary trust anchors, to be stored in $HOME/.globus/certificates/, so that the GridFTP client on Hyades can trust NERSC certificates. 
+
+When prompted '''Enter MyProxy pass phrase:''', enter your NERSC NIM/LDAP password. A short-lived NERSC certificate, along with its private key, will be generated and save at /tmp/x509up_u${UID}. By default, the certificate is valid for 12 hours. When it expires, you can request a new one with:
+<pre>
+$ myproxy-logon -l shawdong -s nerscca.nersc.gov
+</pre>
+
+Now we can use the certificate to transfer files to/from NERSC during its lifetime, ''without'' the hassle of password! 
+
+{{Item}} List the files in my Global scratch directory at NERSC<ref>[https://www.nersc.gov/users/data-and-file-systems/file-systems/ NERSC file systems]</ref>:
+<pre>
+$ globus-url-copy -list \
+  gsiftp://shawdong@dtn01.nersc.gov/global/scratch2/sd/shawdong/
+</pre>
+
+{{Item}} Copy a 10GB file from Hyades to dtn01 at NERSC:
+<pre>
+$ globus-url-copy -vb -fast -p 8 \
+  file:/scratch/tmp/10G.dat \
+  gsiftp://shawdong@dtn01.nersc.gov/global/scratch2/sd/shawdong/10G.dat
+</pre>
+'''NOTE''' here we employ the option ''-p 8'' to use 8 parallel data connections.
+
+{{Item}} Copy a 100GB file from dtn01 at NERSC to Hyades:
+<pre>
+$ globus-url-copy -vb -fast -p 8 \
+  gsiftp://shawdong@dtn01.nersc.gov/global/scratch2/sd/shawdong/100G.dat \
+  file:/scratch/tmp/100G.dat
+</pre>
+
+{{Item}} Copy all files in a directory, using the '''-r''' flag:
+<pre>
+$ globus-url-copy -vb -fast -p 8 -r \
+  file:/scratch/ \
+  gsiftp://shawdong@dtn01.nersc.gov/global/scratch2/sd/shawdong/scratch/
+</pre>
+
+The systems at NERSC on which GridFTP is available are listed at http://www.nersc.gov/users/software/grid/data-transfer/. Among them, a particularly noteworthy one is ''garchive.nersc.gov'', for access to [https://www.nersc.gov/users/data-and-file-systems/hpss/about/ High Performance Storage System (HPSS)] archive at NERSC.
+
+{{Item}} List my files on HPSS:
+<pre>
+$ globus-url-copy -list \
+  gsiftp://shawdong@garchive.nersc.gov/home/s/shawdong/
+</pre>
+
+{{Item}} Copy a 10GB file from Hyades directly to HPSS:
+<pre>
+$ globus-url-copy -vb -fast -p 8 \
+  10G.dat \
+  gsiftp://shawdong@garchive.nersc.gov/home/s/shawdong/10G.dat
+</pre>
+
+=== BBCP ===
+
+[https://www.slac.stanford.edu/~abh/bbcp/ BBCP] is a point-to-point network file copy application written by [https://www.slac.stanford.edu/~abh/ Andy Hanushevsky at SLAC]. It is capable of transferring files at approaching line speeds in the WAN.
+
+{{Item}} On Hyades, send a file to dtn01 at NERSC, using BBCP<ref>[https://www.nersc.gov/users/data-and-file-systems/transferring-data/bbcp/ Using bbcp at NERSC]</ref>:
+<pre>
+$ bbcp -T "ssh -x -a -oFallBackToRsh=no %I -l %U %H /usr/common/usg/bin/bbcp" \
+  /scratch/tmp/10G.dat \
+  shawdong@dtn01.nersc.gov:/global/scratch2/sd/shawdong/
+</pre>
+'''NOTE''' because bbcp is at a nonstandard location (/usr/common/usg/bin/) on dtn01, the '''-T''' flag is required to specify its location on the ''target'' of the file transfer.
+
+{{Item}} Get a file from dtn01 at NERSC, using BBCP:
+<pre>
+$ bbcp -z -S "ssh -x -a -oFallBackToRsh=no %I -l %U %H /usr/common/usg/bin/bbcp" \
+  shawdong@dtn01.nersc.gov:/global/scratch2/sd/shawdong/10G.dat \
+  /scratch/tmp/
+</pre>
+'''NOTE''' the '''-S''' option is required to specify the location of bbcp on the ''source'' of the file transfer; the '''-z''' option is used to reverse connection initiation, in order to get around firewall on Hyades. We can also add an option '''-P''' ''sec'' (.e.g., -P 2) to show progress messages every ''sec'' seconds<ref>[https://www.slac.stanford.edu/~abh/bbcp/ BBCP]</ref>.
+
+== NASA NAS ==
+
+I've installed all the recommended Remote File Transfer tools, for data transfer between Hyades and the [http://www.nas.nasa.gov/ NASA Advanced Supercomputing (NAS)] systems. However, I no longer have an account at NAS, so I am unable to test the commands. You are encouraged to follow their instructions. For your convenience, links to relevant instructions are listed below. Please do let me know if you run into any problem.
+
+{{Finger}} [http://www.nas.nasa.gov/hecc/support/kb/File-Transfer-Overview_140.html File Transfer: Overview]
+
+{{Finger}} [http://www.nas.nasa.gov/hecc/support/kb/Remote-File-Transfer-Commands_142.html Remote File Transfer Commands]
+
+=== Secure Unattended Proxy (SUP) ===
+
+The Secure Unattended Proxy (SUP) allows users to perform remote operations on specific hosts within the NAS enclave (currently the the Pleiades front-ends/bridge nodes and Lou) ''without'' the use of SecurID at the time of the operation. SUP is a Perl script. To use it, load the perl module first:
+<pre>
+$ module load perl
+</pre>
+
+{{Finger}} [http://www.nas.nasa.gov/hecc/support/kb/Using-the-Secure-Unattended-Proxy-(SUP)_145.html Using the Secure Unattended Proxy (SUP)]
+
+=== shift ===
+
+[http://people.nas.nasa.gov/~kolano/projects/shift.html shift] is a framework for Self-Healing Independent File Transfer that provides high performance and resilience for local and remote transfers through a variety of techniques. shift is a Perl script. To use it, the perl module must be loaded first:
+<pre>
+$ module load perl
+</pre>
+
+{{Finger}} [http://www.nas.nasa.gov/hecc/support/kb/Use-Shift-for-Reliable-Local-and-Remote-File-Transfers_300.html Use Shift for Reliable Local and Remote File Transfers]
+
+=== bbFTP ===
+
+[http://doc.in2p3.fr/bbftp/index.html bbFTP] is a file transfer software, optimized for large files (larger than 2GB). Only the bbFTP client is installed on Hyades. It is in your PATH, so you can simply invoke it.
+
+{{Finger}} [http://www.nas.nasa.gov/hecc/support/kb/bbftp_147.html bbftp]
+
+=== bbSCP ===
+
+bbSCP is a NAS-developed wrapper of bbFTP that provides an SCP-like command line interface. bbSCP only encrypts usernames and passwords, it does not encrypt the data being transferred. bbSCP is a Perl script. To use it, the perl module must be loaded first:
+<pre>
+$ module load perl
+</pre>
+
+{{Finger}} [http://www.nas.nasa.gov/hecc/support/kb/The-bbscp-Script_235.html The bbscp Script]
+
+== TACC ==
+
+Ranch (ranch.tacc.utexas.edu), is the long-term mass storage solution at [https://www.tacc.utexas.edu/ Texas Advanced Computing Center (TACC)]. TACC supports three transfer mechanisms: ''scp'', ''rsync'' and ''GridFTP (globus-url-copy)''<ref>[https://www.tacc.utexas.edu/user-services/user-guides/ranch-user-guide Ranch User Guide]</ref>. The first 2 options, ''scp'' & ''rsync'', are too slow to transfer large amounts of data over long distance, e.g., between Hyades and TACC; thus should be avoided. ''globus-url-copy'' is the tool of choice. To use it, first load the ''globus'' module on Hyades:
+<pre>
+$ module load globus
+</pre>
+
+Unfortunately, I don't have an account at TACC; so the following instructions are based on my educated guess. Please give me your feedback; and let me know what work and what don't.
+
+Ranch is a [https://www.xsede.org/home XSEDE] GridFTP Endpoint<ref>[https://www.xsede.org/web/guest/data-transfers XSEDE - Data Transfers & Management]</ref>, the URL of which is gsiftp://gridftp.ranch.tacc.utexas.edu:2811/. The [http://grid.ncsa.illinois.edu/myproxy/ MyProxy] server for the endpoint is myproxy.teragrid.org, from which you'll get a short-lived proxy certificate.
+
+{{Item}} For the ''very first time'' you request a proxy certificate, issue the following command on ''Hyades'': 
+<pre>
+$ myproxy-logon -T -l TACCusername -s myproxy.teragrid.org
+</pre>
+
+Replace ''TACCusername'' with your real TACC/XSEDE username; but if your usernames are the same on Hyades and TACC, it is unnecessary to use the ''-l username'' option. The ''-T'' flag will pick up the necessary trust anchors, to be stored in $HOME/.globus/certificates/, so that the GridFTP client on Hyades can trust XSEDE certificates. 
+
+When prompted '''Enter MyProxy pass phrase:''', enter your TACC/XSEDE password. A short-lived proxy certificate, along with its private key, will be generated and save at /tmp/x509up_u${UID}. By default, the certificate is valid for 12 hours. When it expires, you can request a new one with:
+<pre>
+$ myproxy-logon -l TACCusername -s myproxy.teragrid.org
+</pre>
+
+Now we can use the certificate to transfer files to/from Ranch during its lifetime, ''without'' the hassle of password! 
+
+{{Item}} List the files in a directory:
+<pre>
+$ globus-url-copy -list \
+  gsiftp://TACCusername@gridftp.ranch.tacc.utexas.edu:2811/YourDestinationDirectory/
+</pre>
+
+{{Item}} Copy a 10GB file from Hyades to Ranch:
+<pre>
+$ globus-url-copy -vb -fast -p 8 -stripe -tcp-bs 8M \
+  file:/scratch/tmp/10G.dat \
+  gsiftp://TACCusername@gridftp.ranch.tacc.utexas.edu:2811/YourDestinationDirectory/10G.dat
+</pre>
+'''NOTE''' here we employ the option ''-p 8'' to use 8 parallel data connections; ''-stripe'' to use multiple service nodes; and ''-tcp-bs 8M'' to set ftp data channel buffer size to 8MB.
+
+For more usage examples of ''globus-url-copy'', see the [[#GridFTP|GridFTP]] subsection above.
+
+== OLCF ==
+
+[https://www.olcf.ornl.gov/ OLCF (Oak Ridge Leadership Computing Facility)] provides nodes dedicated to data transfer that are available via ''dtn.ccs.ornl.gov''<ref>[https://www.olcf.ornl.gov/kb_articles/employing-data-transfer-nodes/ OLCF - Employing Data Transfer Nodes]</ref>. These nodes have been tuned specifically for wide-area data transfers, and also perform well on local-area transfers. There are currently four interactive nodes named, ''dtn01'' &ndash; ''dtn04'' each with the ''.css.ornl.gov'' suffix. Only ''dtn03'' and ''dtn04'' are setup to use [http://idmanager.opensciencegrid.org/oim/home Office of Science Grid (OSG) Certificate authentication] and only ''dtn01'' and ''dtn02'' are set up to use [http://www.doegrids.org/ DOE grid certificate authentication].
+
+'''NOTE''' only ''dtn03'' and ''dtn04'' appear to be working.
+
+=== SSHFTP (GridFTP-over-SSH) ===
+
+We can use the SSHFTP (GridFTP-over-SSH) protocol to transfer files between Hyades and OLCF. The scheme is ''sshftp'', which leverages SSH to form control channel connections (the data channel is ''not'' authenticated)<ref>[http://toolkit.globus.org/toolkit/docs/5.2/5.2.5/gridftp/admin/#gridftp-admin-config-security-sshftp SSHFTP (GridFTP-over-SSH)]</ref>.
+
+{{Item}} First, make sure the ''globus'' module is loaded on Hyades:
+<pre>
+$ module load globus
+</pre>
+
+{{Item}} List the files in my ''Work'' directory at OLCF<ref>[https://www.olcf.ornl.gov/computing-resources/data-management/data-management-user-guide/ OLCF - Data Management User Guide]</ref>:
+<pre>
+$ globus-url-copy -list \
+  sshftp://dtn.ccs.ornl.gov/lustre/atlas1/ast006/scratch/dong/
+</pre>
+When prompted '''Enter PASSCODE:''', enter your PIN + 6-digit token code shown on your SecurID key fob.
+
+'''NOTE''' if your OLCF username is different from your hyades one, you ''must'' specify it, e.g.:
+<pre>
+$ globus-url-copy -list \
+  sshftp://OLCFusername@dtn.ccs.ornl.gov/lustre/atlas/scratch/OLCFusername/
+</pre>
+
+{{Item}} On Hyades, transfer a 10GB file from Hyades to dtn at OLCF<ref>[https://www.olcf.ornl.gov/kb_articles/transferring-data-with-gridftp/ OLCF - Transferring Data with GridFTP]</ref>:
+<pre>
+$ globus-url-copy -tcp-bs 12M -bs 12M -p 4 -v -vb \
+  file:/scratch/tmp/10G.dat \
+  sshftp://dtn.ccs.ornl.gov/lustre/atlas1/ast006/scratch/dong/10G.dat
+</pre>
+'''NOTE''' here we employ the option -p 4 to use 4 parallel data connections; and -tcp-bs 12M to set ftp data channel buffer size to 12MB.
+
+{{Item}} On Hyades, transfer a 100GB file from dtn at OLCF to Hyades:
+<pre>
+$ globus-url-copy -tcp-bs 12M -bs 12M -p 4 -v -vb \
+  sshftp://dtn.ccs.ornl.gov/lustre/atlas1/ast006/scratch/dong/100G.dat \
+  file:/scratch/tmp/100G.dat 
+</pre>
+
+GridFTP-over-SSH works fine, albeit with a little inconvenience that you must enter your OTP (one-time password) every time you run ''globus-url-copy''.
+
+=== GridFTP ===
+
+GridFFTP with [[wikipedia:GSI|GSI (Grid Security Infrastructure)]] allows us to use a proxy certificate for authentication, which can save a lot of keystrokes for our passwords. However, it takes a few convoluted steps to set up GSI at OLCF. Please follow the instructions in OLCF's guide on [https://www.olcf.ornl.gov/kb_articles/obtaining-an-open-science-grid-certificate/ Obtaining an Open Science Grid Certificate]. The whole procedure may take a few days; fortunately we only need to do it once.
+
+OLCF's security is fairly hardened. Even after your certificate has been successfully registered with OLCF, if you simply try to obtain a short-lived proxy certificate on Hyades, without taking the extra step below, you'll get an error like the following:
+<pre>
+$ myproxy-logon -s myproxy.ccs.ornl.gov
+Enter MyProxy pass phrase:
+Failed to receive credentials.
+ERROR from myproxy-server:
+No credentials exist for username "dong".
+</pre>
+
+{{Item}} You ''must'' first generate a proxy certificate from your OSG certificate at OLCF. Log on to ''dtn03'' or ''dtn04'' at OLCF, the run:
+<pre>
+[dtn03]$ module load globus
+[dtn03]$ myproxy-init -n
+Your identity: /DC=com/DC=DigiCert-Grid/O=Open Science Grid/OU=People/CN=Shawfeng Dong 2826
+Enter GRID pass phrase for this identity:
+Creating proxy .......................................................................................................................................................... Done
+Proxy Verify OK
+Your proxy is valid until: Mon Nov  3 18:33:46 2014
+A proxy valid for 168 hours (7.0 days) for user dong now exists on myproxy.ccs.ornl.gov.
+</pre>
+'''NOTE''' here the GRID pass phrase is the pass phrase for your OSG certificate. This step will generate a 7-day proxy certificate from your OSG certificate. The 7-day proxy certificate will then be distributed on the OLCF Myproxy server.
+
+{{Item}} Now you are finally ready to get a proxy certificate on Hyades:
+<pre>
+$ myproxy-logon -s myproxy.ccs.ornl.gov
+Enter MyProxy pass phrase:
+A credential has been received for user dong in /tmp/x509up_u1000.
+</pre>
+'''NOTE''' here the MyProxy pass phrase is your OTP (PIN + 6-digit token code shown on your SecurID key fob). By default, you'll get a 12-hour proxy certificate, from your 7-day proxy certificate at OLCF. Now we can use the proxy certificate to move data between Hyades and OLCF, without the hassle of passwords.
+
+{{Item}} Don't forget to load the ''globus'' module on Hyades:
+<pre>
+$ module load globus
+</pre>
+
+{{Item}} List the files in my ''Work'' directory at OLCF:
+<pre>
+$ globus-url-copy -list \
+  gsiftp://dtn.ccs.ornl.gov/lustre/atlas1/ast006/scratch/dong/
+</pre>
+
+'''NOTE''' if your OLCF username is different from your Hyades one, you ''must'' specify it, e.g.:
+<pre>
+$ globus-url-copy -list \
+  gsiftp://OLCFusername@dtn.ccs.ornl.gov/lustre/atlas/scratch/OLCFusername/
+</pre>
+
+{{Item}} On Hyades, transfer a 10GB file from Hyades to dtn at OLCF:
+<pre>
+$ globus-url-copy -tcp-bs 12M -bs 12M -p 4 -v -vb \
+  file:/scratch/tmp/10G.dat \
+  gsiftp://dtn.ccs.ornl.gov/lustre/atlas1/ast006/scratch/dong/10G.dat
+</pre>
+'''NOTE''' here we employ the option -p 4 to use 4 parallel data connections; and -tcp-bs 12M to set ftp data channel buffer size to 12MB.
+
+{{Item}} On Hyades, transfer a 10GB file from dtn at OLCF to Hyades:
+<pre>
+$ globus-url-copy -tcp-bs 12M -bs 12M -p 8 -v -vb \
+  gsiftp://dtn.ccs.ornl.gov/lustre/atlas1/ast006/scratch/dong/10G.dat \
+  file:/tmp/10G.dat 
+</pre>
+
+=== BBCP ===
+
+For moving larger files, OLCF also supports the multistreaming transfer utility BBCP<ref>[https://www.olcf.ornl.gov/kb_articles/transferring-data-with-bbcp/ OLCF - Transferring Data with BBCP]</ref>.
+
+{{Item}} On Hyades, transfer a local 10GB file to dtn03 at OLCF:
+<pre>
+$ bbcp -P 2 -V -w 8m -s 16 \
+  /scratch/tmp/10G.dat \
+  dtn03.ccs.ornl.gov:/lustre/atlas1/ast006/scratch/dong/10G.dat
+</pre>
+where
+* {{Span|-P 2}} produces progress messages every 2 seconds.
+* {{Span|-V}} produces verbose output, including detailed transfer-speed statistics.
+* {{Span|-w 8m}} sets the size of the disk input/output (I/O) buffers.
+* {{Span|-s 16}} sets the number of parallel network streams to 16.
+
+{{Item}} On Hyades, get a 10GB file on dtn03 at NERSC:
+<pre>
+$ bbcp -z -P 2 -V -w 8m -s 16 \
+  dtn03.ccs.ornl.gov:/lustre/atlas1/ast006/scratch/dong/10G.dat \
+  /tmp/10G.dat 
+</pre>
+where
+* {{Span|-z}} reverses connection initiation, in order to get around firewall on Hyades.
+
+{{Item}} To transfer an entire directory tree, use the following:
+<pre>
+$ bbcp -r -P 2 -V -w 8m -s 16 \
+  /scratch/tmp/ \
+  dtn03.ccs.ornl.gov:/lustre/atlas1/ast006/scratch/dong/10G.dat
+</pre>
+where
+* {{Span|-r}} performs a recursive copy.
+
+== NCSA ==
+
+Although Globus Online is the officially supported, preferred method, at [http://www.ncsa.illinois.edu/ NCSA (National Center for Supercomputing Applications)], for moving files of significant to/from Blue Waters system<ref>[https://bluewaters.ncsa.illinois.edu/data-transfer-doc Blue Waters - Data Transfer]</ref>, we can still use GridFTP command-line tools to move data between Hyades and Blue Waters.
+
+{{Item}} On Hyades, you ''must'' first load the ''globus'' module:
+<pre>
+$ module load globus
+</pre> 
+
+{{Item}} Get a proxy certificate for Blue Waters<ref>[https://bluewaters.ncsa.illinois.edu/getting-started Blue Waters - Getting Started Guide]</ref>
+
+For the ''very first time'' you request a proxy certificate for Blue Waters, issue the following command: 
+<pre>
+$ myproxy-logon -T -l shawdong -s tfca.ncsa.illinois.edu
+</pre>
+
+'''NOTE''' shawdong is my Blue Waters username. Change it to yours; but if your usernames are the same on Hyades and Blue Waters, it is unnecessary to use the ''-l username'' option. The ''-T'' flag will pick up the necessary trust anchors, to be stored in $HOME/.globus/certificates/, so that the GridFTP client on Hyades can trust NCSA certificates. 
+
+When prompted '''Enter MyProxy pass phrase:''', enter your PIN + 6-digit token code shown on your SecurID key fob. A short-lived proxy certificate, along with its private key, will be generated and save at /tmp/x509up_u${UID}. By default, the certificate is valid for 12 hours. 
+
+There is a minor issue. The signing policy of one of the CA certificates is so restrictive that we'll encounter error when running GridFTP client. '''Let's fix it™!''' Edit {{Span|$HOME/.globus/certificates/ba240aa8.signing_policy}}, replace the line:
+<pre>
+cond_subjects globus '"/DC=org/DC=incommon/C=US/ST=IL/L=Urbana/O=University of Illinois/OU=NCSA/OU=IGTF Server/CN=tfca.ncsa.illinois.edu"'
+</pre>
+with
+<pre>
+cond_subjects globus '"/DC=org/DC=incommon/C=US/ST=IL/L=Urbana/O=University of Illinois/OU=NCSA/CN=*.ncsa.illinois.edu"'
+</pre>
+
+{{Item}} In the future, if the proxy certificate has expired, you can request a new one with:
+<pre>
+$ myproxy-logon -l shawdong -s tfca.ncsa.illinois.edu
+</pre>
+
+{{Item}} List my Lustre Scratch directory on Blue Waters<ref>[https://bluewaters.ncsa.illinois.edu/storage Blue Waters - Storage]</ref>:
+<pre>
+$ globus-url-copy -nodcau -list \
+  gsiftp://shawdong@ie01.ncsa.illinois.edu/scratch/sciteam/shawdong/
+</pre>
+'''NOTE''' the option {{Span|-nodcau}} turn off data channel authentication for ftp transfers. Without the option, you'll get the error: ''The GSI XIO driver failed to establish a secure connection''; likely because the default at NCSA is to enable data channel authentication.
+
+'''NOTE''' You can choose a data mover between 1 and 28 for Blue Waters. The hostnames are {{Span|ie[01-28].ncsa.illinois.edu}}.
+
+{{Item}} List my home directory on Nearline tape storage system:
+<pre>
+$ globus-url-copy -nodcau -list \
+  gsiftp://shawdong@hpss-md02.ncsa.illinois.edu/u/sciteam/shawdong/
+</pre>
+'''NOTE''' You can choose a data mover between 1 and 28 for Nearline. The hostnames are {{Span|hpss-md[02-50].ncsa.illinois.edu}}.
+
+{{Item}} Copy a 10GB file from Hyades to my Lustre Scratch directory on Blue Waters:
+<pre>
+$ globus-url-copy -nodcau -vb -fast -p 8 \
+  file:/scratch/tmp/10G.dat \
+  gsiftp://shawdong@ie15.ncsa.illinois.edu/scratch/sciteam/shawdong/10G.dat
+</pre>
+'''NOTE''' here we employ the option ''-p 8'' to use 8 parallel data connections.
+
+{{Item}} Copy a 100GB file directly from Hyades to Nearline tape storage system:
+<pre>
+$ globus-url-copy -nodcau -vb -fast -p 8 \
+  file:/scratch/tmp/100G.dat \
+  gsiftp://shawdong@hpss-md26.ncsa.illinois.edu/u/sciteam/shawdong/100G.dat
+</pre>
+
+{{Item}} Transfer a 4GB file from Blue waters to Hyades:
+<pre>
+$ globus-url-copy -nodcau -vb -fast -p 8 \
+  gsiftp://shawdong@ie22.ncsa.illinois.edu/u/sciteam/shawdong/4G.dat \
+  /tmp/4G.dat
+</pre>
+
+{{Item}} Copy all files in a directory, using the '''-r''' flag, to my home directory on Blue Waters:
+<pre>
+$ globus-url-copy -vb -fast -p 8 -r \
+  file:/scratch/ \
+  gsiftp://shawdong@ie08.ncsa.illinois.edu/u/sciteam/shawdong/scratch/
+</pre>
+
+== References ==
+<references />
