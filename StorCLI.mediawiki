@@ -1,0 +1,44 @@
+Requires Bash:
+
+http://pleiades.ucsc.edu/doc/lsi/storcli/FreeBSD/FreeBSD_readme.txt
+
+
+<pre>
+# pkg install bash
+Updating FreeBSD repository catalogue...
+FreeBSD repository is up-to-date.
+All repositories are up-to-date.
+Updating database digests format: 100%
+The following 1 packages will be affected (of 0 checked):
+
+New packages to be INSTALLED:
+	bash: 4.3.30_1
+
+The process will require 6 MB more space.
+1 MB to be downloaded.
+
+Proceed with this action? [y/N]: y
+Fetching bash-4.3.30_1.txz: 100%    1 MB   1.2M/s    00:01    
+Checking integrity... done (0 conflicting)
+[1/1] Installing bash-4.3.30_1...
+[1/1] Extracting bash-4.3.30_1: 100%
+Message for bash-4.3.30_1:
+ ======================================================================
+
+bash requires fdescfs(5) mounted on /dev/fd
+
+If you have not done it yet, please do the following:
+
+	mount -t fdescfs fdesc /dev/fd
+
+To make it permanent, you need the following lines in /etc/fstab:
+
+	fdesc	/dev/fd		fdescfs		rw	0	0
+
+======================================================================
+</pre>
+
+http://mycusthelp.info/LSI/_cs/AnswerPreview.aspx?sSessionID=&inc=8275
+
+http://www.thomas-krenn.com/en/wiki/LSI_StorCLI
+
