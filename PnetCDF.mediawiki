@@ -1,0 +1,87 @@
+[http://trac.mcs.anl.gov/projects/parallel-netcdf Parallel netCDF] (PnetCDF) is a library providing high-performance parallel I/O while still maintaining file-format compatibility with Unidata's [[NetCDF]], specifically the formats of CDF-1 and CDF-2. Although NetCDF supports parallel I/O starting from version 4, the files must be in [[HDF5]] format. PnetCDF is currently the only choice for carrying out parallel I/O on files that are in classic formats (CDF-1 and 2).
+
+In addition, PnetCDF supports the CDF-5 file format, an extension of CDF-2, that supports more data types and allows users to define large dimensions, attributes, and variables (>2B elements).
+
+NetCDF gives scientific programmers a self-describing and portable means for storing data. However, prior to version 4, netCDF does so in a serial manner. By making some small changes to the netCDF APIs, PnetCDF can use [[MPI-IO]] to achieve high-performance parallel I/O.
+
+== Building PnetCDF 1.5.0 ==
+
+We'll build PnetCDF 1.5.0 with Intel MPI using Intel compilers<ref>[http://trac.mcs.anl.gov/projects/parallel-netcdf/browser/trunk/INSTALL PnetCDF Installation Guide]</ref>.
+
+{{Item}} [http://cucis.ece.northwestern.edu/projects/PnetCDF/download.html Download] the latest stable release of PnetCDF:
+<pre>
+$ cd /scratch
+$ wget http://cucis.ece.northwestern.edu/projects/PnetCDF/Release/parallel-netcdf-1.5.0.tar.bz2
+$ tar xvfj parallel-netcdf-1.5.0.tar.bz2
+$ cd parallel-netcdf-1.5.0
+</pre>
+
+{{Item}} Configure PnetCDF 1.5.0:
+<pre>
+$ export MPICC=mpiicc
+$ export MPICXX=mpiicpc
+$ export MPIF77=mpiifort
+$ export MPIF90=mpiifort
+$ export CC=icc
+$ export CXX=icpc
+$ export FC=ifort
+$ export F77=ifort
+$ export CXXFLAGS="-g -O2 -DMPICH_IGNORE_CXX_SEEK -DMPICH_SKIP_MPICXX"
+$ export FFLAGS="-g -O2"
+$ export FCFLAGS="-g -O2"
+$ export F90FLAGS="-g -O2"
+$ ./configure --prefix=/pfs/sw/parallel/impi_intel/parallel-netcdf-1.5.0
+</pre>
+'''Note'''
+# The defaults for {{Span|CFLAGS|color=blue}} & {{Span|CXXFLAGS|color=blue}} are {{Span|-g -O2|color=blue}}; but the defaults for {{Span|FFLAGS|color=blue}} & {{Span|FCFLAGS|color=blue}} & {{Span|F90FLAGS|color=blue}} are {{Span|-g|color=blue}}.
+# We set the Fortran compiler flags to {{Span|-g -O2|color=blue}} too.
+# I use the C++ compiler flags {{Span|-DMPICH_IGNORE_CXX_SEEK -DMPICH_SKIP_MPICXX|color=blue}} ({{Span|CXXFLAGS}}) to work around a problem in the MPI-2 standard<ref>[http://wiki.mpich.org/mpich/index.php/Frequently_Asked_Questions#Q:_I_get_compile_errors_saying_.22SEEK_SET_is_.23defined_but_must_not_be_for_the_C.2B.2B_binding_of_MPI.22. I get compile errors saying "SEEK_SET is #defined but must not be for the C++ binding of MPI".]</ref><ref>[https://software.intel.com/en-us/articles/intel-cluster-toolkit-for-linux-error-when-compiling-c-aps-using-intel-mpi-library-compilation-driver-mpiicpc Error when compiling C++ aps using Intel® MPI Library compilation driver mpiicpc]</ref>. Without them, we'll get the following error:
+<blockquote>
+catastrophic error: #error directive: "SEEK_SET is #defined but must not be for the C++ binding of MPI. Include mpi.h before stdio.h"
+</blockquote>
+
+{{Item}} Compile PnetCDF 1.5.0:
+<pre>
+$ make all
+</pre>
+
+I got an error!
+<pre>
+/opt/intel/impi/4.1.3.045/intel64/bin/mpiicpc -c -g -O2 -DMPICH_IGNORE_CXX_SEEK -DMPICH_SKIP_MPICXX -I. -I. -I../lib -DHAVE_CONFIG_H  ncmpi_notyet.cpp
+ncmpi_notyet.cpp(7): error: identifier "printf" is undefined
+</pre>
+
+There is a bug in {{Span|src/libcxx/ncmpi_notyet.cpp|color=blue}}: the C++ codes calls repeatedly the C function {{Span|printf|color=blue}}, but it doesn't include the header {{Span|stdio.h|color=blue}}. The bug can be easily fixed. Add the following line to {{Span|src/libcxx/ncmpi_notyet.cpp|color=blue}}:
+<pre>
+#include <stdio.h>
+</pre>
+
+Then recompile PnetCDF:
+<pre>
+$ make all
+</pre>
+It succeeded without a hitch.
+
+{{Item}} Install PnetCDF 1.5.0:
+<pre>
+$ make install
+</pre>
+
+== Using PnetCDF ==
+
+There is extensive online [http://trac.mcs.anl.gov/projects/parallel-netcdf/wiki/Documentation as well as a [http://trac.mcs.anl.gov/projects/parallel-netcdf/wiki/QuickTutorial quick tutorial] for PnetCDF at its official site.
+
+PnetCDF 1.5.0 is installed at {{Span|/pfs/sw/parallel/impi_intel/parallel-netcdf-1.5.0|color=blue}} on Hyades. To facilitate the usage of PnetCDF, I've created a [[module]] {{Span|pnetcdf}} to set up environment for the PnetCDF library<ref>[https://gcc.gnu.org/onlinedocs/gcc-4.8.4/gcc/Environment-Variables.html Environment Variables Affecting GCC]</ref>. '''Note''' the environment variable {{Span|FPATH}} sets the path for include and module files for Intel Fortran Compiler.
+
+{{Item}} To display information about the module:
+<pre>
+$ module show pnetcdf
+</pre>
+
+{{Item}} To load the module:
+<pre>
+$ module load pnetcdf
+</pre>
+
+== References ==
+<references />
