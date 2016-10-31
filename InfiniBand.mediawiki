@@ -1,0 +1,2 @@
+* [https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Networking_Guide/part-InfiniBand_and_RDMA_Networking.html INFINIBAND AND RDMA NETWORKING]
+* [http://en.community.dell.com/techcenter/high-performance-computing/w/wiki/2332 HPC TECH TIP: Infiniband Connectivity Testing]
