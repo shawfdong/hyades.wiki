@@ -1,0 +1,61 @@
+[http://www.openstack.org/ OpenStack] is a free and open-source cloud computing software platform. OpenStack has a modular architecture with various code names for its components:
+* Nova: Compute
+* Swift: Object Storage
+* Cinder: Block Storage
+* Neutron: Networking
+* Horizon: Dashboard
+* Keystone: Identity Service
+* Glance: Image Service
+* Ceilometer: Telemetry
+* Heat: Orchestration
+* Trove: Database
+* Ironic: Bare Metal Provisioning
+* Zaqar: Multiple Tenant Cloud Messaging
+* Sahara: Elastic Map Reduce
+
+== Installing OpenStack on CentOS 7 ==
+
+[https://www.rdoproject.org/Main_Page RDO] is a community of people using and deploying OpenStack on Red Hat Enterprise Linux, Fedora and distributions derived from these (such as CentOS, Scientific Linux and others). We'll follow the [https://www.rdoproject.org/Quickstart RDO Quickstart] to install OpenStack on my CentOS 7 box<ref>[https://www.rdoproject.org/Quickstart RDO Quickstart]</ref><ref>[http://docs.openstack.org/juno/install-guide/install/yum/content/ OpenStack Installation Guide for Red Hat Enterprise Linux 7, CentOS 7, and Fedora 20]</ref>.
+
+{{Item}} The network device is {{Span|enp15s0}} (Broadcom Corporation NetXtreme BCM5755 Gigabit Ethernet PCI Express). Append the following line to {{Span|/etc/sysconfig/network-scripts/ifcfg-enp15s0}}:
+<pre>
+DEVICE="enp15s0"
+</pre>
+
+{{Item}} Stop and disable NetworkManager:
+<pre>
+# systemctl stop NetworkManager
+# systemctl disable NetworkManager
+</pre>
+
+{{Item}} Start the {{Span|network}} service:
+<pre>
+# chkconfig network on
+# service network start
+</pre>
+
+{{Item}} Make sure {{Span|firewalld}} is disabled and {{Span|iptables}} is enabled:
+<pre>
+# systemctl status firewalld
+# systemctl status iptables
+</pre>
+
+{{Item}} Install Packstack Installer:
+<pre>
+# yum update -y
+# yum install -y https://rdo.fedorapeople.org/rdo-release.rpm
+# yum install -y openstack-packstack
+</pre>
+
+{{Item}} Install OpenStack (single node OpenStack deployment):
+<pre>
+# packstack --allinone
+</pre>
+
+== Further Readings ==
+* [https://www.rdoproject.org/Docs RDO documentation]
+* [http://docs.openstack.org/openstack-ops/content/ OpenStack Operations Guide]
+* [http://docs.openstack.org/ OpenStack Documentation]
+
+== References ==
+<references />
