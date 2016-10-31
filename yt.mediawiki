@@ -1,0 +1,17 @@
+yt:
+<pre>
+module load yt
+</pre>
+
+yt dev
+<pre>
+module load yt-dev
+</pre>
+
+yt 3.0
+<pre>
+module load yt-3.0
+</pre>
+
+[[Category:Python]]
+[[Category:Visualization]]
