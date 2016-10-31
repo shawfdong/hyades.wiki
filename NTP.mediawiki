@@ -1,0 +1,69 @@
+On Huawei
+<pre>
+The ntpdate program is deprecated and should not be used any more.  To
+quote the upstream ntp developers:
+
+  "The functionality ntpdate offered is now provided by the ntpd daemon
+  itself.  If you call ntpd with the command line option -q it will
+  retrieve the current time and set it accordingly."
+
+Please check the Network Time Protocol (NTP) daemon man page and
+  http://support.ntp.org/bin/view/Dev/DeprecatingNtpdate
+for further information.
+
+You can replace the ntpdate call with "rcntp ntptimeset" to achieve an
+inital poll of the servers specified in /etc/ntp.conf.
+
+The program /usr/sbin/sntp offers comparable functionality to ntpdate.
+Specifically
+  sntp -P no -r pool.ntp.org
+is equivalent to
+  ntpdate pool.ntp.org
+
+For further details please refer to the man page of sntp.
+</pre>
+
+
+hardware clock
+<pre>
+# hwclock --show
+
+# hwclock --systohc --utc
+</pre>
+<pre>
+# sntp -P no -r ntp.ucsc.edu
+</pre>
+ 
+
+On OMS01, /etc/ntp.conf
+<pre>
+restrict default notrap
+server 127.127.1.0		# local clock (LCL)
+fudge  127.127.1.0 stratum 10	# LCL is unsynchronized
+</pre>
+
+So it only uses local clock! Let's add:
+<pre>
+server ntp.ucsc.edu iburst
+</pre>
+
+<pre>
+OMS01:~ # /etc/init.d/ntp try-restart
+     remote           refid      st t when poll reach   delay   offset  jitter
+==============================================================================
+*LOCAL(0)        .LOCL.          10 l   61   64  377    0.000    0.000   0.001
+
+Checking for network time protocol daemon (NTPD):                                                            running
+Shutting down network time protocol daemon (NTPD)                                                            done
+Starting network time protocol daemon (NTPD)                                                                 done
+OMS01:~ # /etc/init.d/ntp status     
+     remote           refid      st t when poll reach   delay   offset  jitter
+==============================================================================
+ ntp.ucsc.edu    .INIT.          16 u    -   64    0    0.000    0.000   0.000
+ LOCAL(0)        .LOCL.          10 l   13   64    1    0.000    0.000   0.001
+
+Checking for network time protocol daemon (NTPD):                                                            running
+</pre>
+
+
+However, after a few seconds, /etc/ntp.conf was changed back to its original state! Who did it? watchdog???
