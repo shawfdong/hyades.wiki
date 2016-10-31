@@ -1,0 +1,4 @@
+* [http://www.admin-magazine.com/HPC/Articles/Warewulf-Cluster-Manager-Master-and-Compute-Nodes/(language)/eng-US Warewulf Cluster Manager – Howlingly Great]
+* [http://www.admin-magazine.com/HPC/Articles/warewulf_cluster_manager_completing_the_environment/(language)/eng-US Warewulf Cluster Manager – Part 2]
+* [http://www.admin-magazine.com/HPC/Articles/Warewulf-Cluster-Manager-Development-and-Run-Time/(language)/eng-US Warewulf Cluster Manager – Part 3]
+* [http://www.admin-magazine.com/HPC/Articles/Warewulf-Cluster-Manager-Administration-and-Monitoring/(language)/eng-US Warewulf Cluster Manager – Part 4]
