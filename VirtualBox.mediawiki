@@ -1,0 +1,33 @@
+VirtualBox networking modes:
+
+https://pleiades.ucsc.edu/hyades/VirtualBox
+
+* Network Address Translation (NAT) (not to be confused with '''NAT Network''', which is a new NAT flavour introduced in VirtualBox 4.3). Note all guests with NAT have the same IP 10.0.2.15/24, they can't be pinged from the host, or obviously from each other. The guest can reach outside.
+* Host-only networking, a network containing the host and a set of virtual machines. virtual network interface (similar to a loopback interface) is created on the host, providing connectivity among virtual machines and the host.In this network, the host can ping the guests and guests can ping each other. But the guests can connect to outside world.
+
+== Bright Cluster Manager ==
+
+We'll create a virtual cluster, running Bright cluster manager. Since I believe the head node will run a DHCP server itself, we don't use the existing host-only networking (which as DHCP enabled).
+
+Instead, create a new Host-Only Network on VirtualBox Host-Only Ethernet Adapter #2, but don't enable DHCP server. The host IP is 192.168.12.1/24.
+
+2 network adapters on the head node:
+* Adapter 1: attached to VirtualBox Host-Only Ethernet Adapter #2, to simulate the private interface
+* Adapter 2: on the NAT, to simulate the public interface
+
+For the internalnet of Bright:
+* Base address: 192.168.12.0
+* Netmask: 255.255.255.0
+* Domain name: local
+
+externalnet: use DHCP
+
+BOOTIF IP Offset 0.0.0.1
+
+* cm-hadoop-setup
+
+gui port 8081
+
+
+* cm-openstack-setup
+* cm-ceph-setup
