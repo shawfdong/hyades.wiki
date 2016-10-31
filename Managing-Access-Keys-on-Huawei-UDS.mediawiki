@@ -1,0 +1,367 @@
+The [[Huawei Universal Distributed Storage]] (UDS) is a clone of [[wikipedia:Amazon_S3|Amazon S3 (Simple Storage Service)]]. Huawei UDS provides storage through web services interfaces. To use any service on web, a {{Span|user ID}} and {{Span|password}} is required. The '''access key ID''' and '''secret access key''' serve as {{Span|user ID}} and {{Span|password}} to Huawei UDS.
+
+On UDS, the access keys are managed by an [http://geronimo.apache.org/ Apache Geronimo] server running on the ''active'' OMS (Operation Maintenance Server):
+<pre>
+OMS01:~ # cat /opt/obs-V100R001C00SPC100/geronimo/version
+geronimo-jetty7-javaee5-2.2.1
+</pre>
+
+The Apache Geronimo server appears to be listening on many ports<ref>[http://geronimo.apache.org/GMOxKB/how-to-disable-geronimo-services-to-avoid-port-conflicts.html How to disable Geronimo services to avoid port conflicts]</ref>:
+<pre>
+OMS01:~ # netstat -lnp | grep 19204
+tcp        0      0 127.0.0.1:1099          :::*                    LISTEN      19204/java          
+tcp        0      0 127.0.0.1:9998          :::*                    LISTEN      19204/java          
+tcp        0      0 127.0.0.1:9999          :::*                    LISTEN      19204/java          
+tcp        0      0 172.16.0.12:61616       :::*                    LISTEN      19204/java          
+tcp        0      0 127.0.0.1:9009          :::*                    LISTEN      19204/java          
+tcp        0      0 127.0.0.1:8083          :::*                    LISTEN      19204/java          
+tcp        0      0 127.0.0.1:6743          :::*                    LISTEN      19204/java          
+tcp        0      0 127.0.0.1:5719          :::*                    LISTEN      19204/java          
+tcp        0      0 127.0.0.1:1527          :::*                    LISTEN      19204/java          
+tcp        0      0 :::9443                 :::*                    LISTEN      19204/java          
+udp        0      0 :::44262                :::*                                19204/java          
+udp        0      0 :::54008                :::*                                19204/java          
+udp        0      0 :::59701                :::*                                19204/java          
+</pre>
+
+The web application that manages access keys listens on TCP port {{Span|8083}}. It is located at {{Span|/opt/obs-V100R001C00SPC100/geronimo/repository/default/poe/1.0/poe-1.0.car/}}.
+
+==  WSDL ==
+The web application uses [[wikipedia:SOAP|SOAP]] to exchange structured information with clients. The file {{Span|/opt/obs-V100R001C00SPC100/geronimo/repository/default/poe/1.0/poe-1.0.car/WEB-INF/beans.xml}} indicates that there are 4 address endpoints (web services): /user, /srv, /aksk, & /ec. We can extract the [[wikipedia:Web_Services_Description_Language|WSDL (Web Services Description Language)]] description for those web services, as follows. 
+
+=== User Account Management ===
+<pre>
+# curl -s http://127.0.0.1:8083/poe/user?wsdl | xmllint --format -
+</pre>
+'''NOTE''' we use the {{Span|-s}} option to run ''curl'' in silent mode so that it doesn't show progress meter or error messages; we then use ''xmllint'' to pretty print the XML output.
+
+=== Service Provisioning Management ===
+<pre>
+# curl -s http://127.0.0.1:8083/poe/srv?wsdl | xmllint --format -
+</pre>
+
+=== User Keys Management ===
+<pre>
+# curl -s http://127.0.0.1:8083/poe/aksk?wsdl | xmllint --format -
+</pre>
+
+=== Modifying EC Configuration ===
+<pre>
+# curl -s http://127.0.0.1:8083/poe/ec?wsdl | xmllint --format -
+</pre>
+
+== Usage ==
+=== Add a User ===
+
+To add a user, first create a file {{Span|addUserWithAll.xml}}:
+<syntaxhighlight lang="xml">
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:soap1="http://obs.huawei.com/soap/">
+   <soap:Header/>
+   <soap:Body>
+      <soap1:addUserWithAll>
+         <userId>newton</userId>
+         <userName>IsaacNewton</userName>
+         <email>isaac.newton@cam.ac.uk</email>
+         <status>active</status>
+      </soap1:addUserWithAll>
+   </soap:Body>
+</soap:Envelope>
+</syntaxhighlight>
+
+Then run:
+<pre>
+# curl -s -H "content-type: application/soap+xml" \
+    -d @addUserWithAll.xml http://127.0.0.1:8083/poe/user?wsdl \
+    | xmllint --format - | tee newton.xml
+</pre>
+'''NOTE''':
+* {{Span|-d @addUserWithAll.xml}} enables ''curl'' to send the content of {{Span|addUserWithAll.xml}} in a POST request to the web application;
+* {{Span|-H "content-type: application/soap+xml"}} specifies the extra header to use when getting a web page<ref>[http://www.w3schools.com/webservices/ws_soap_example.asp SOAP Example]</ref>. It can be omitted.
+
+When successful, we get output like the following:
+<syntaxhighlight lang="xml">
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope">
+  <soap:Body>
+    <ns2:addUserWithAllResponse xmlns:ns2="http://obs.huawei.com/soap/">
+      <Result>
+        <resultCode>0</resultCode>
+        <resultDesc>add user, register all the service and create the ak/sk pair successfully!</resultDesc>
+        <userinfo>
+          <userId>newton</userId>
+          <userName>IsaacNewton</userName>
+          <canoUserId>90E2BA2C3F640000013FCFE54D730001</canoUserId>
+          <email>isaac.newton@cam.ac.uk</email>
+          <status>active</status>
+        </userinfo>
+        <serviceinfo>
+          <serviceType>BASE</serviceType>
+          <status>active</status>
+          <createTime>1373582478793</createTime>
+        </serviceinfo>
+        <akskinfo>
+          <ak>ABCDEF0123456789ABCD</ak>
+          <sk>Wx/lb2T6UuJV9FcDiw/i/KcM2u4ZZZZ/z+VOnwpS</sk>
+          <status>active</status>
+          <createTime>1373582479013</createTime>
+        </akskinfo>
+      </Result>
+    </ns2:addUserWithAllResponse>
+  </soap:Body>
+</soap:Envelope>
+</syntaxhighlight>
+In this example, the '''access key ID''' is ''ABCDEF0123456789ABCD''; and '''secret access key''' is ''Wx/lb2T6UuJV9FcDiw/i/KcM2u4ZZZZ/z+VOnwpS''.
+
+The above method creates a user with service and access keys in a single step. Alternatively, one can create a user without service and access keys; and then add service and access keys to the user in separate steps.
+
+{{Item}} Create a file {{Span|addUser.xml}}:
+<syntaxhighlight lang="xml">
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:soap1="http://obs.huawei.com/soap/">
+   <soap:Header/>
+   <soap:Body>
+      <soap1:addUser>
+         <userId>einstein</userId>
+         <userName>AlbertEinstein</userName>
+         <email>albert.einstein@ias.edu</email>
+         <status>active</status>
+      </soap1:addUser>
+   </soap:Body>
+</soap:Envelope>
+</syntaxhighlight>
+
+{{Item}} Make a SOAP request to add the user:
+<pre>
+# curl -s -H "content-type: application/soap+xml" \
+    -d @addUser.xml http://127.0.0.1:8083/poe/user?wsdl \
+    | xmllint --format -
+</pre>
+
+We get a SOAP response like the following ('''Note''' there is no serviceinfo or akskinfo ):
+<syntaxhighlight lang="xml">
+<?xml version="1.0"?>
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope">
+  <soap:Body>
+    <ns2:addUserResponse xmlns:ns2="http://obs.huawei.com/soap/">
+      <Result>
+        <resultCode>0</resultCode>
+        <resultDesc>add user success</resultDesc>
+        <userinfo>
+          <userId>einstein</userId>
+          <userName>AlbertEinstein</userName>
+          <canoUserId>90E2BA2C3F6400000140363CAE4F000B</canoUserId>
+          <email>albert.einstein@ias.edu</email>
+          <status>active</status>
+          <createTime>1375299481167</createTime>
+        </userinfo>
+      </Result>
+    </ns2:addUserResponse>
+  </soap:Body>
+</soap:Envelope>
+</syntaxhighlight>
+
+{{Item}} Create a file {{Span|addService.xml}}:
+<syntaxhighlight lang="xml">
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:soap1="http://obs.huawei.com/soap/">
+   <soap:Header/>
+   <soap:Body>
+      <soap1:addService>
+         <userId>einstein</userId>
+         <serviceType>BASE</serviceType>
+         <status>active</status>
+      </soap1:addService>
+   </soap:Body>
+</soap:Envelope>
+</syntaxhighlight>
+
+{{Item}} Make a SOAP request to add the service to the user:
+<pre>
+# curl -s -H "content-type: application/soap+xml" \
+    -d @addService.xml http://127.0.0.1:8083/poe/srv?wsdl \
+    | xmllint --format
+</pre>
+
+{{Item}} Create a file {{Span|addAccountKeySecretKey.xml}}:
+<syntaxhighlight lang="xml">
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:soap1="http://obs.huawei.com/soap/">
+   <soap:Header/>
+   <soap:Body>
+      <soap1:addAccountKeySecretKey>
+         <userId>einstein</userId>
+         <status>active</status>
+      </soap1:addAccountKeySecretKey>
+   </soap:Body>
+</soap:Envelope>
+</syntaxhighlight>
+
+{{Item}} Make a SOAP request to add access keys to the user:
+<pre>
+# curl -s -H "content-type: application/soap+xml" \
+    -d @addAccountKeySecretKey.xml http://127.0.0.1:8083/poe/aksk?wsdl \
+    | xmllint --format -
+</pre>
+
+=== Query a User ===
+
+{{Item}} To query the user info, create a file {{Span|queryUser.xml}}:
+<syntaxhighlight lang="xml">
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:soap1="http://obs.huawei.com/soap/">
+   <soap:Header/>
+   <soap:Body>
+      <soap1:queryUser>
+         <userId>einstein</userId>
+      </soap1:queryUser>
+   </soap:Body>
+</soap:Envelope>
+</syntaxhighlight>
+
+then make a SOAP request:
+<pre>
+# curl -s -H "content-type: application/soap+xml" \
+    -d @queryUser.xml http://127.0.0.1:8083/poe/user?wsdl \
+    | xmllint --format -
+</pre>
+
+{{Item}} To query the user's access keys, create a file {{Span|queryAccountKeySecretKey.xml}}:
+<syntaxhighlight lang="xml">
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:soap1="http://obs.huawei.com/soap/">
+   <soap:Header/>
+   <soap:Body>
+      <soap1:queryAccountKeySecretKey>
+         <userId>einstein</userId>
+         <ak></ak>
+      </soap1:queryAccountKeySecretKey>
+   </soap:Body>
+</soap:Envelope>
+</syntaxhighlight>
+
+then make a SOAP request:
+<pre>
+# curl -s -H "content-type: application/soap+xml" \
+    -d @queryAccountKeySecretKey.xml http://127.0.0.1:8083/poe/aksk?wsdl \
+    | xmllint --format -
+</pre>
+
+=== Modify a User ===
+
+To modify a user, create a file {{Span|modifyUser.xml}} (for example, to change the ''userName''):
+<syntaxhighlight lang="xml">
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:soap1="http://obs.huawei.com/soap/">
+   <soap:Header/>
+   <soap:Body>
+      <soap1:modifyUser>
+         <userId>einstein</userId>
+         <userName>Einstein</userName>
+      </soap1:modifyUser>
+   </soap:Body>
+</soap:Envelope>
+</syntaxhighlight>
+
+then make a SOAP request:
+<pre>
+# curl -s -H "content-type: application/soap+xml" \
+    -d @modifyUser.xml http://127.0.0.1:8083/poe/user?wsdl \
+    | xmllint --format -
+</pre>
+
+=== Remove a User ===
+
+To remove a user, create a file {{Span|removeUser.xml}}:
+<syntaxhighlight lang="xml">
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:soap1="http://obs.huawei.com/soap/">
+   <soap:Header/>
+   <soap:Body>
+      <soap1:removeUser>
+         <userId>test</userId>
+      </soap1:removeUser>
+   </soap:Body>
+</soap:Envelope>
+</syntaxhighlight>
+
+then make a SOAP request:
+<pre>
+# curl -s -H "content-type: application/soap+xml" \
+    -d @removeUser.xml http://127.0.0.1:8083/poe/user?wsdl \
+    | xmllint --format -
+</pre>
+
+=== Erasure Code Configuration ===
+
+By default, the Huawei UDS saves 3 copies of each object, which, although providing great protection against data loss, results in much less effective storage capacity. Fortunately, Huawei has implemented [[wikipedia:Erasure_code|Erasure Code (EC)]] for UDS (but doesn't enable it by default). Optimal erasure codes have the property that any ''k'' out of the ''n'' code word symbols are sufficient to recover the original message. So EC offers much improved effective storage capacity, while maintaining good protection against data loss.
+
+{{Item}} To enable EC, create a file {{Span|modifyECConf.xml}} (code rate = 9/12):
+<syntaxhighlight lang="xml">
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:soap1="http://obs.huawei.com/soap/">
+   <soap:Header/>
+   <soap:Body>
+      <soap1:modifyECConf>
+          <userId>einstein</userId>
+          <ECEnable>TRUE</ECEnable>
+          <GroupSize>12</GroupSize>
+          <NumParities>3</NumParities>	
+      </soap1:modifyECConf>
+   </soap:Body>
+</soap:Envelope>
+</syntaxhighlight>
+
+then make a SOAP request to modify EC configuration for a user:
+<pre>
+# curl -s -H "content-type: application/soap+xml" \
+    -d @modifyECConf.xml http://127.0.0.1:8083/poe/ec?wsdl \
+    | xmllint --format -
+</pre>
+
+{{Item}} To query a user's EC configuration, create a file {{Span|queryECConf.xml}}:
+<syntaxhighlight lang="xml">
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:soap1="http://obs.huawei.com/soap/">
+   <soap:Header/>
+   <soap:Body>
+      <soap1:queryECConf>
+         <userId>einstein</userId>
+      </soap1:queryECConf>
+   </soap:Body>
+</soap:Envelope>
+</syntaxhighlight>
+
+then make a SOAP request:
+<pre>
+# curl -s -H "content-type: application/soap+xml" \
+    -d @queryECConf.xml http://127.0.0.1:8083/poe/ec?wsdl \
+    | xmllint --format -
+</pre>
+
+== LDAP ==
+
+The Huawei UDS uses LDAP directory as the backend to store user data. So we can use LDAP tools to directly manipulate the data, albeit a bit dangerously.
+
+{{Item}} We can run '''slapcat''' to generate an LDAP Directory Interchange Format (LDIF) output based upon the contents of the slapd database:
+<pre>
+# slapcat
+</pre>
+
+{{Item}} LDAP search:
+<pre>
+# ldapsearch -x -b 'dc=cloud,dc=com' -D 'dc=cloud,dc=com' \
+    -w BDCAbbPkekimWTj5
+</pre>
+where:
+* {{Span|-x}}: Use simple authentication instead of SASL;
+* {{Span|<nowiki>-b 'dc=cloud,dc=com'</nowiki>}}: Use 'dc=cloud,dc=com' as the starting point for the search instead of the defaul;
+* {{Span|<nowiki>-D 'dc=cloud,dc=com'</nowiki>}}: Use the Distinguished Name 'dc=cloud,dc=com' to bind to the  LDAP  directory;
+* -w BDCAbbPkekimWTj5: Use ''BDCAbbPkekimWTj5'' as the password for simple authentication.
+
+{{Item}} Use '''ldapdelete''' to delete a user:
+<pre>
+# ldapdelete 'AKID=819706105F122117A309,USERIDENTITY=test,dc=UserInfo,dc=cloud,dc=com' \
+    -x -D 'dc=cloud,dc=com' -w BDCAbbPkekimWTj5
+
+# ldapdelete 'SERVICETYPE=BASE,USERIDENTITY=test,dc=UserInfo,dc=cloud,dc=com' \
+    -x -D 'dc=cloud,dc=com' -w BDCAbbPkekimWTj5
+
+# ldapdelete 'USERIDENTITY=test,dc=UserInfo,dc=cloud,dc=com' 
+    -x -D 'dc=cloud,dc=com' -w BDCAbbPkekimWTj5
+</pre>
+
+== See Also ==
+* [[S3]]
+
+== References ==
+<references />
