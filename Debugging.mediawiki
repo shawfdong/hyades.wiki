@@ -1,0 +1,9 @@
+* DDT
+* valgrind
+* gdb
+* [https://www.technovelty.org/code/separate-debug-info.html Separate debug info]
+* [https://sourceware.org/binutils/docs/binutils/objcopy.html objcopy]
+* [https://sourceware.org/gdb/onlinedocs/gdb/Separate-Debug-Files.html Debugging Information in Separate Files]
+* [http://eli.thegreenplace.net/2011/02/07/how-debuggers-work-part-3-debugging-information How debuggers work: Part 3 - Debugging information]
+* [http://www.dwarfstd.org/doc/Debugging%20using%20DWARF-2012.pdf Introduction to the DWARF Debugging Format]
+* [https://fedoraproject.org/wiki/Packaging:Debuginfo?rd=Packaging/Debuginfo Debuginfo]
