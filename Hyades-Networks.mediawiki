@@ -1,0 +1,102 @@
+== Networks ==
+
+{| class="wikitable"
+|-
+! Network !! Subnet !! Netmask !! MTU
+|-
+| Public || 128.114.126.224 || 255.255.255.224 || 1500
+|-
+| Private GbE || 10.6.0.0 || 255.255.0.0 || 1500
+|-
+| Private 10GbE || 10.7.0.0 || 255.255.0.0 || 9000
+|-
+| IPoIB || 10.8.0.0 || 255.255.0.0 || ?
+|-
+| IPMI || 10.9.0.0 || 255.255.0.0 || 1500
+|}
+
+For private IP addresses, we adopt the numbering scheme of '''${subnet}'''.'''${rack}'''.'''${rank}''', where '''${subnet}''' is the subnet prefix, e.g. 10.6; '''${rack}''' is the rack number and '''${rank}''' is the rank of the node.
+
+== Public Subnet ==
+
+{| class="wikitable"
+|-
+! IP Address !! hostname !! Description
+|-
+| 128.114.126.224 || &nbsp; || network 128.114.126.224/27
+|-
+| 128.114.126.225 || [[Hyades|hyades]] || master node, rack=8 & rank=1
+|-
+| 128.114.126.226 || [[Eudora|eudora]] || analysis node, rack=7 & rank=3
+|-
+| 128.114.126.227 || [[Aesyle|aesyle]] || MIC node, rack=7 & rank=4
+|-
+| 128.114.126.228 || [[Coronis|coronis]] || file server, rack=7 & rank=2
+|-
+| 128.114.126.229 || [[Ambrosia|ambrosia]] || file server, rack=7 & rank=1
+|-
+| 128.114.126.230 || [[Pleiades|pleiades]] || web server, rack=8 & rank=2
+|-
+| 128.114.126.231 || [[Maia|maia]] || web server
+|-
+| 128.114.126.232 || ain || ML
+|-
+| 128.114.126.233 || &nbsp; || 3D Viz
+|-
+| 128.114.126.234 || &nbsp; || &nbsp;
+|-
+| 128.114.126.235 || &nbsp; || &nbsp;
+|-
+| 128.114.126.236 || arcoiris || Guillermo Barro's server
+|-
+| 128.114.126.237 || &nbsp; || &nbsp;
+|-
+| 128.114.126.238 || &nbsp; || gateway / router
+|-
+| 128.114.126.239 || &nbsp; || &nbsp;
+|-
+| 128.114.126.240 || &nbsp; || &nbsp;
+|-
+| 128.114.126.241 || &nbsp; || &nbsp;
+|-
+| 128.114.126.242 || yun-oms01 || [[Huawei OMS]]
+|-
+| 128.114.126.243 || yun-oms02 || [[Huawei OMS]]
+|-
+| 128.114.126.244 || yun1 || [[Huawei OSC]]
+|-
+| 128.114.126.245 || yun2 || [[Huawei OSC]]
+|-
+| 128.114.126.246 || yun3 || [[Huawei OSC]]
+|-
+| 128.114.126.247 || yun4 || [[Huawei OSC]]
+|-
+| 128.114.126.248 || yun5 || [[Huawei OSC]]
+|-
+| 128.114.126.249 || yun6 || [[Huawei OSC]]
+|-
+| 128.114.126.250 || yun-oms || [[Huawei OMS]]
+|-
+| 128.114.126.251 || &nbsp; || &nbsp;
+|-
+| 128.114.126.252 || &nbsp; || &nbsp;
+|-
+| 128.114.126.253 || &nbsp; || &nbsp;
+|-
+| 128.114.126.254 || &nbsp; || &nbsp;
+|-
+| 128.114.126.255 || &nbsp; || broadcast 128.114.126.224/27
+|}
+
+== Switches ==
+
+{| class="wikitable"
+|-
+! Type !! Description !! IP Address
+|-
+| [[Dell_6248_Switch|GbE]] || 7x Dell 6248 GbE switches, stacked in a Ring topology || 10.6.0.1
+|-
+| [[Dell_8132F_Switch|10GbE]] || 1x Dell 8132F 10GbE switch || 10.6.0.2
+|}
+ 
+[[Category:Network]]
