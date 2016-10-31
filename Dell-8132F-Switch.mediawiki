@@ -1,0 +1,76 @@
+The 10 Gigabit Ethernet switch of the [[Hyades:About|Hyades]] cluster is a [http://www.dell.com/us/business/p/powerconnect-8100/pd Dell PowerConnect 8132F switch], which we bought in January 2013 for $9,402.87. Dell 8132F is based on the Broadcom Trident+ ASIC ([https://www.broadcom.com/products/Switching/Carrier-and-Service-Provider/BCM56840-Series BCM56840])<ref>[http://people.ucsc.edu/~warner/buffer.html Jim Warner - Switch Buffers]</ref><ref>[http://people.ucsc.edu/~warner/Bufs/Dell Jim Warner - Dell Switches]</ref><ref>[http://people.ucsc.edu/~warner/Bufs/trident Jim Warner - Trident+]</ref>. The Dell 8132F switch came standard with 24x 10Gb SFP+ (10Gb/1Gb) ports; we also bought a 10GBase-T Module, which offers 4 additional 10GBase-T ports (RJ45 for Cat6 cables). In the PowerConnect OS, the 10Gb SFP+ ports are named {{Span|Te1/0/1}} - {{Span|Te1/0/24}}; and the 10GBase-T ports {{Span|Te1/1/1}} - {{Span|Te1/1/4}}.
+<pre>
+show interfaces status
+</pre>
+
+The Dell 8132F runs a PowerConnect OS 5.1.4.5, which is a [[wikipedia:Cisco_IOS|Cisco IOS]] clone. It can be upgraded to [[wikipedia:Dell_Networking_Operating_System|DNOS]] (Dell Networking Operating System ) 6.x. Following the upgrade, the Dell PowerConnect 8132F switch will become a ''Dell Networking N4032F'' switch.
+<pre>
+show version
+</pre>
+
+To disable output paging so that see the complete command output without pauses<ref>[https://supportforums.cisco.com/document/29596/show-complete-configuration-without-breakspauses-cisco-routerswitches-asa-firewall Show the Complete Configuration without Breaks/Pauses on Cisco Router/Switches, ASA Firewall and WLC (Wireless LAN Controller)]</ref>:
+<pre>
+terminal length 0
+</pre>
+
+PowerConnect OS 5.1.4.5 seems to run a Linux kernel:
+<pre>
+console#show running-config
+!Current Configuration:
+!System Description "PowerConnect 8132F, 5.1.4.5, Linux 2.6.27.47"
+!System Software Version 5.1.4.5
+!Cut-through mode is configured as disabled
+!
+...
+</pre>
+
+== '''VLAN''' ==
+[[Huawei_S6700_Switches#VLANs|VLAN 3076]] is the ''Management Plane'' of the [[Huawei Universal Distributed Storage]]. For a detailed guide on how to configure VLAN on Dell 8132F, see {{Span|Chapter 37: VLAN Command}} of ''Dell PowerConnect 8024/8132/8164 Series Systems CLI Reference Guide''<ref>[http://pleiades.ucsc.edu/doc/dell/network/PowerConnect8100_Reference_Guide.pdf Dell PowerConnect 8024/8132/8164 Series Systems CLI Reference Guide]</ref>.
+<pre>
+console#configure
+console(config)#vlan 3076
+console(config-vlan3076)#exit
+console(config)#interface Te1/0/23
+console(config-if-Te1/0/23)#description "to S6700 management plane"
+console(config-if-Te1/0/23)#switchport access vlan 3076
+console(config-if-Te1/0/23)#exit
+console(config)#interface Te1/1/1
+console(config-if-Te1/1/1)#description "pleiades eth1 to UDS management plane"
+console(config-if-Te1/1/1)#switchport access vlan 3076
+console(config-if-Te1/1/1)#exit
+</pre>
+
+== Link Aggregation ==
+We use [[wikipedia:Link_aggregation|Link Aggregation]] (also called ''Port Channels'', or ''Trunking'', or ''Bonding'') to increase network throughput to the [[Huawei Universal Distributed Storage]]. Huawei switches' link aggregation scheme is called '''Eth-Trunk''', which supports the vendor-independent standard Link Aggregation Control Protocol (LACP). LACP is supported by Dell 8132F as well (see {{Span|Chapter 30: Port Channel Commands}} of ''Dell PowerConnect 8024/8132/8164 Series Systems CLI Reference Guide'').
+<pre>
+console(config)#interface Te1/0/17
+console(config-if-Te1/0/17)#channel-group 6 mode active
+console(config-if-Te1/0/17)#description "LAG 6"
+console(config-if-Te1/0/17)#exit
+console(config)#interface Te1/0/18
+console(config-if-Te1/0/18)#channel-group 6 mode active
+console(config-if-Te1/0/18)#description "LAG 6"
+console(config-if-Te1/0/18)#exit
+console(config)#interface Te1/0/19
+console(config-if-Te1/0/19)#channel-group 6 mode active
+console(config-if-Te1/0/19)#description "LAG 6"
+console(config-if-Te1/0/19)#exit
+console(config)#interface Te1/0/20
+console(config-if-Te1/0/20)#channel-group 6 mode active
+console(config-if-Te1/0/20)#description "LAG 6"
+console(config-if-Te1/0/20)#exit
+</pre>
+
+== Jumbo Frame ==
+We use [[wikipedia:Jumbo_frame|Jumbo Frame]] in the [[Hyades_Networks|Hyades private 10GbE network]]. To enable jumbo frame on a port of Dell 8132F switch, the '''MTU''' (Max Frame Size) must be extended from the standard 1518 (1522 with VLAN header) bytes to 9216 (rather than 9000) bytes (see {{Span|Chapter 15: Ethernet Configuration Commands}} of ''Dell PowerConnect 8024/8132/8164 Series Systems CLI Reference Guide'').
+<pre>
+console(config)#interface Te1/0/13
+console(config-if-Te1/0/13)#description "hyades em2"
+console(config-if-Te1/0/13)#mtu 9216
+console(config-if-Te1/0/13)#exit
+</pre>
+
+== References ==
+<references />
+
+[[Category:Network]]
