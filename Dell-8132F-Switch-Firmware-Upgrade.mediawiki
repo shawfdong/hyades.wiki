@@ -1,0 +1,174 @@
+In July 2014, we upgraded the firmware on the [[Dell 8132F Switch]]<ref>[http://pleiades.ucsc.edu/doc/dell/network/PowerConnect8132F_Firmware_Upgrade_from_Version_5.x.x.x_to_5.1.4.5.pdf Upgrading Dell PowerConnect 8132/8132F/8164/8164F Switches to 5.1.4.5 Firmware]</ref>.
+
+The old firmware was version 5.0.0.4:
+<pre>
+console#show version 
+Image Descriptions
+ active :
+ backup :
+ Images currently available on Flash
+unit  active       backup       current-active     next-active
+----- ------------ ------------ ----------------- -----------------
+1     5.0.0.4      5.0.0.4      5.0.0.4            5.0.0.4
+</pre>
+
+== tftp ==
+
+A [[wikipedia:Trivial_File_Transfer_Protocol|tftp]] server is required for the firmware upgrade. The [http://www.rocksclusters.org/wordpress/ Rocks Toolkit] comes with a tftp server, whose root directory is {{Span|/tftpboot/pxelinux}}. However, by default, the Linux '''tftpd''' will only allow upload of files that already exist, according to the manpage of '''tftpd''':
+<pre>
+       --create, -c
+              Allow  new  files  to  be created.  By default, tftpd will only allow upload of files
+              that already exist.  Files are created with default permissions  allowing  anyone  to
+              read or write them, unless the --permissive or --umask options are specified.
+</pre>
+
+For example, on another Linux client the following command will fail:
+<pre>
+$ tftp 10.6.8.1 -c put 6248.txt 6248.txt
+Error code 1: File not found
+<pre>
+
+One workaround is to manually create the file on the tftp server:
+<pre>
+# cd /tftpboot/pxelinux
+# touch 6248.txt
+# chmod 666 6248.txt
+</pre>
+
+Note that the file must be world-writable (''chmod 666''). Otherwise we'll get the following error:
+<pre>
+$ tftp 10.6.8.1 -c put 6248.txt 6248.txt
+Error code 2: File must have global write permissions
+</pre>
+Note: chmod is required!
+
+Now upload will work:
+<pre>
+$ tftp 10.6.8.1 -c put 6248.txt 6248.txt
+</pre>
+
+Another option is enable file creation on the tftp server. Change the following line of {{Span|/etc/xinetd.d/tftp}}:
+<pre>
+        server_args             = -s /tftpboot/pxelinux -B 1468
+</pre>
+to
+<pre>
+        server_args             = -s /tftpboot/pxelinux -B 1468 -c
+</pre>
+then restart xinetd:
+<pre>
+# service xinetd restart
+</pre>
+
+For this approach to work, the enclosing directory needs to be writable by {{Span|nobody}} (owner of the ''tftp'' process), which is dangerous. For a little extra security, we'll create a subdirectory {{Span|switches}} and make it owned by {{Span|nobody}}:
+<pre>
+# cd /tftpboot/pxelinux
+# mkdir switches
+# chown nobody:nobody switches
+</pre>
+
+Now uploading a file to the root directory will fail:
+<pre>
+# tftp 10.6.8.1 -c put 8132f.txt 8132f.test
+Error code 0: Permission denied
+</pre>
+but to the subdirectory {{Span|switches}} will succeed:
+<pre>
+$ tftp 10.6.8.1 -c put 8132f.txt switches/8132f.test
+</pre>
+
+On the tftp server:
+<pre>
+# cd /tftpboot/pxelinux/switches
+# ls -l
+-rw-rw-rw- 1 nobody nobody 2101 Oct  7 15:06 8132f.test
+</pre>
+
+== Firmware Upgrade ==
+{{Item}} On the tftp server, copy the firmware file {{Span|PC8100v5.1.4.5.stk}} to the directory {{Span|/tftpboot/pxelinux/switches}}.
+
+{{Item}} Log into the [[Dell 8132F Switch]] via the console or telnet.
+
+{{Item}} Back up running configuration of the switch: 
+<pre>
+console#copy running-config tftp://10.6.8.1/switches/8132f.config
+
+Transfer Mode.................................. TFTP  
+Server IP Address.............................. 10.6.8.1
+Destination File Path.......................... switches/
+Destination Filename........................... 8132f.config
+Data Type...................................... Config Script   
+Source Filename................................ running-config
+
+Management access will be blocked for the duration of the transfer
+Are you sure you want to start? (y/n) y
+
+2058 bytes transferred   
+
+File transfer operation completed successfully.
+</pre>
+
+{{Item}} Set an enable password and save the configuration:
+<pre>
+console#configure
+console(config)#enable password XXXXXX
+console(config)# exit
+console#copy running-config startup-config
+</pre>
+
+{{Item}} Download firmware 5.1.4.5 from the tftp server:
+<pre>
+console#copy tftp://10.6.8.1/switches/PC8100v5.1.4.5.stk backup
+</pre>
+
+{{Item}} List the firmware images:
+<pre>
+console#show switch
+    Management Standby   Preconfig     Plugged-in    Switch        Code
+SW  Status     Status    Model ID      Model ID      Status        Version
+--- ---------- --------- ------------- ------------- ------------- -----------
+1   Mgmt Sw              PCT8132F      PCT8132F      OK            5.0.0.4
+
+console#show version
+Image Descriptions
+ active :
+ backup :
+ Images currently available on Flash
+unit  active       backup       current-active     next-active
+----- ------------ ------------ ----------------- -----------------
+1     5.0.0.4      5.1.4.5      5.0.0.4            5.0.0.4
+</pre>
+
+{{Item}} Activate the new firmware:
+<pre>
+console#boot system backup
+Activating image backup ..
+</pre>
+
+{{Item}} Reboot the switch:
+<pre>
+console#reload
+</pre>
+
+After rebooting is finished, log in and verify that firmware has been successfully upgraded:
+<pre>
+console#show version 
+
+System Description................ Dell Ethernet Switch
+System Up Time.................... 497 days, 17h:19m:21s
+System Contact....................
+System Name.......................
+System Location...................
+Burned In MAC Address............. D067.E5B2.FABB
+System Object ID.................. 1.3.6.1.4.1.674.10895.3044
+System Model ID................... PCT8132F
+Machine Type...................... PowerConnect 8132F
+CPU Version....................... XLP308H-A1
+
+unit active      backup      current-active next-active
+---- ----------- ----------- -------------- --------------
+1    5.1.4.5     5.0.0.4     5.1.4.5        5.1.4.5
+</pre>
+
+== References ==
+<references />
