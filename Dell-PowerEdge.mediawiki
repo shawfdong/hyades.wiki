@@ -1,0 +1,18 @@
+[[wikipedia:Dell_PowerEdge|PowerEdge]] is Dell's server computer product line. In the Hyades cluster, there are PowerEdge servers that belong to various generations<ref>[https://www.dell.com/support/article/us/en/04/SLN294897/EN How to identify which generation your Dell PowerEdge server belongs to]</ref><ref>[https://en.wikipedia.org/wiki/List_of_Dell_PowerEdge_Servers List of Dell PowerEdge Servers]</ref>.
+
+== Generation 9 ==
+; PowerEdge 2950 : [[Pleiades]]
+
+== Generation 11 ==
+; PowerEdge R210II : [[Intel Manager for Lustre]]
+; PowerEdge R710 : [[Intel_Enterprise_Edition_for_Lustre|IEEL]] Metadata Servers & Object Storage Servers
+; PowerEdge R510 : [[dtn]]
+
+== Generation 12 ==
+; PowerEdge R820 : [[Hyades]] & [[Eudora]]
+; PowerEdge R720 : [[Aesyle]]
+; PowerEdge R620 : Compute Nodes
+; PowerEdge C8220x : GPU Nodes
+
+== References ==
+<references />
