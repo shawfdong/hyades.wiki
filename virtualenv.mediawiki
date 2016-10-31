@@ -1,0 +1,63 @@
+[https://virtualenv.pypa.io/en/latest/ virtualenv] is tool to create isolated Python environments. It creates an environment that has its own installation directories, that doesn’t share libraries with other '''virtualenv''' environments. '''virtualenv''' addresses the problem of dependencies and versions for Python modules.
+
+For example, I recently installed [http://wiki.quantsoftware.org/index.php?title=QuantSoftware_ToolKit QSTK] (QuantSoftware ToolKit, a Python-based framework designed to support portfolio construction and management) on my Mid 2010 27-inch iMac and I used '''virtualenv''' to solve the problem of version conflict. QSTK depends on an older version of the ''datetime'' module ({{Span|python-dateutil 1.5}} to be exact). However, the globally installed ''datetime'' module is much newer at version 2.4.0. '''virtualenv''' to the rescue!
+
+The primary Python I use on my iMac is the '''python27''' distribution provided by [[MacPorts]]. Let's install '''virtualenv''' first:
+<pre>
+$ sudo port install py27-virtualenv
+
+$ sudo port select --set virtualenv virtualenv27
+Selecting 'virtualenv27' for 'virtualenv' succeeded. 'virtualenv27' is now active.
+
+$ which virtualenv
+/opt/local/bin/virtualenv
+</pre>
+
+{{Item}} Create a directory for '''virtualenv''' environments in the home folder:
+<pre>
+$ mkdir ~/py27-virtualenv
+</pre>
+
+{{Item}} Create a '''virtualenv''' environment for '''QSTK''':
+<pre>
+$ cd ~/py27-virtualenv
+$ virtualenv QSTK
+</pre>
+
+{{Item}} Activate the '''virtualenv''' environment:
+<pre>
+$ source ~/py27-virtualenv/QSTK/bin/activate
+</pre>
+The prompt will change, e.g., {{Button|dong@manjusri: ~/py27-virtualenv $ }} to {{Button|(QSTK)dong@manjusri: ~/py27-virtualenv $ }}.
+
+{{Item}} Install '''QSTK''':
+<pre>
+$ pip install QSTK
+</pre>
+which will also install its dependencies in the same virtual environment:
+<pre>
+$ pip list
+matplotlib (1.4.3)
+mock (1.0.1)
+nose (1.3.4)
+numpy (1.9.1)
+pandas (0.15.2)
+pip (1.5.6)
+pyparsing (2.0.3)
+python-dateutil (1.5)
+pytz (2014.10)
+QSTK (0.2.8)
+scikit-learn (0.15.2)
+scipy (0.15.1)
+setuptools (3.6)
+six (1.9.0)
+wsgiref (0.1.2)
+</pre>
+
+{{Item}} When done working in the virtual environment for the moment, we can deactivate it:
+<pre>
+$ deactivate
+</pre>
+
+[[Category:Python]]
+[[Category:OS X]]
