@@ -1,0 +1,44 @@
+As of version 1.6.0, [[nginx]] supports [[wikipedia:Basic_access_authentication|HTTP Basic Authentication]], but not yet officially support [[wikipedia:Digest_access_authentication|HTTP Digest Authentication]]. Here we document how to set up 
+HTTP Basic Authentication with nginx.<ref>[http://nginx.org/en/docs/http/ngx_http_auth_basic_module.html Module ngx_http_auth_basic_module]</ref>
+
+== Create a Password File ==
+
+The password file is in the following format:
+<pre>
+# comment
+name1:password1
+name2:password2:comment
+</pre>
+
+For educational purpose, we'll add two users (name1 & name2), both with the same password '''123456'''.
+
+1. name1's password is hashed with the Apache variant of the MD5-based password algorithm (apr1). It can be generated with the '''htpasswd''' utility (available as part of the '''httpd-tools''' package on CentOS):
+<pre>
+$ htpasswd -nb name1 123456
+name1:$apr1$YW0lMOh2$zxlZbYfHFAH5xprkzZKzE1
+</pre>
+
+2. name2's password is hashed with SSHA (salted SHA-1 hashing). It can be generated with the '''slappasswd''' utility (available as part of the '''openldap-clients''' package on CentOS):
+<pre>
+$ slappasswd
+New password:123456
+Re-enter new password:123456 
+{SSHA}nViGkJ4iymabBNLxWuuTJ1AIN5krP85p
+</pre>
+
+Here is the final password file ('''/etc/nginx/htpasswd'''):
+<pre>
+name1:$apr1$YW0lMOh2$zxlZbYfHFAH5xprkzZKzE1:htpasswd
+name2:{SSHA}nViGkJ4iymabBNLxWuuTJ1AIN5krP85p:slappasswd
+</pre>
+
+== Configure nginx ==
+
+Add the following lines to the configuration file of nginx (e.g., [[MoinMoin_on_Nginx#nginx| /etc/nginx/conf.d/maia.conf]]):
+<pre>
+    auth_basic   "Basic Authentication Required";
+    auth_basic_user_file   htpasswd;
+</pre>
+
+== References ==
+<references />
