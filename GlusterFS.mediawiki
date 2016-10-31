@@ -1,4 +1,4 @@
-e'll use VirtualBox VMs to test GlusterFS.
+We'll use VirtualBox VMs to test GlusterFS.
 
 1. NAT Network
 
