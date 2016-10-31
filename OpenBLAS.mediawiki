@@ -1,0 +1,70 @@
+[http://www.openblas.net/ OpenBLAS] is an optimized [[BLAS]] library based on [https://www.tacc.utexas.edu/research-development/tacc-software/gotoblas2 GotoBLAS2]. [[wikipedia:GotoBLAS|GotoBLAS]], GotoBLAS2 and OpenBLAS are related implementations of the BLAS API with many hand-crafted optimizations for specific processor types. GotoBLAS was originally developed by Kazushige Goto (後藤和茂) at the [https://www.tacc.utexas.edu/ Texas Advanced Computing Center]; but is no longer under active development by TACC, with a final version touting optimal performance on Intel's [[wikipedia:Nehalem_(microarchitecture)|Nehalem]] architecture (contemporary in 2008).
+
+OpenBLAS is a continuation of GotoBLAS development. It adds optimized implementations of linear algebra kernels for several processor architectures, including Intel Sandy Bridge, which is the processor of choice for the Hyades cluster. It claims to achieve performance comparable to the [[Intel MKL]].
+
+== Building OpenBLAS 0.2.13 ==
+
+{{Item}} Download the latest release tar ball from the [http://www.openblas.net/ official site] and unpack it.
+
+The stock GCC provided by RHEL/CentOS 6 is version 4.6.4, which appears to have [[wikipedia:Advanced_Vector_Extensions|AVX]] instruction set support<ref>[https://gcc.gnu.org/onlinedocs/gcc-4.6.4/gcc/i386-and-x86_002d64-Options.html#i386-and-x86_002d64-Options GCC 4.6.4 - Intel 386 and AMD x86-64 Options]</ref>. OpenBLAS FAQ, however, recommends using gcc version 4.6 or above to compile Sandy Bridge AVX kernels<ref>[https://github.com/xianyi/OpenBLAS/wiki/Faq OpenBLAS FAQ]</ref>. So we'll use [[GCC]] 4.9.2.
+
+{{Item}} Load module {{Span|gcc/4.9.2}}.
+<pre>
+$ module load gcc
+</pre>
+
+{{Item}} Compile OpenBLAS 0.2.13:
+<pre>
+$ make USE_THREAD=0
+ OpenBLAS build complete. (BLAS CBLAS LAPACK LAPACKE)
+
+  OS               ... Linux             
+  Architecture     ... x86_64               
+  BINARY           ... 64bit                 
+  C compiler       ... GCC  (command line : gcc)
+  Fortran compiler ... GFORTRAN  (command line : gfortran)
+  Library Name     ... libopenblas_sandybridge-r0.2.13.a (Single threaded)  
+</pre>
+'''Note''':
+# OpenBLAS can be compiled sequentially, or using the normal threading model (pthread pool, which is the ''default''), or using OpenMP.
+# Here we build a serial library({{Span|<nowiki>USE_THREAD=0</nowiki>}}).
+# To compile a threaded version using OpenMP, replace {{Span|<nowiki>USE_THREAD=0</nowiki>}} with {{Span|<nowiki>USE_OPENMP=1</nowiki>}}.
+# This step will produce {{Span|libopenblas.a}} (a symbolic link to {{Span|libopenblas_sandybridgep-r0.2.13.a}}.
+# The library contain object codes for all routines in [[BLAS]], CBLAS (C interface to BLAS), [[LAPACK]], and LAPACKE (C interface to LAPACK).
+
+{{Item}} Install OpenBLAS 0.2.13:
+<pre>
+$ make PREFIX=/pfs/sw/serial/gcc/openblas-0.2.13 install
+</pre>
+
+== Using OpenBLAS ==
+
+OpenBLAS 0.2.13 is installed at {{Span|/pfs/sw/serial/gcc/openblas-0.2.13}}. To facilitate the usage of OpenBLAS, I've created a module {{Span|lapack/s_gcc_OpenBLAS_0.2.13}} to set up its environment. If you load the module, you can use more concise commands to link with the OpenBLAS library.
+
+{{Item}} Load the OpenBLAS module:
+<pre>
+$ module load lapack/s_gcc_OpenBLAS_0.2.13
+</pre>
+
+{{Item}} To compile a Fortran program and link with OpenBLAS, using {{Span|gfortran}}:
+<pre>
+$ gfortran -o lapackpgm.x lapackpgm.f -lopenblas
+</pre>
+
+{{Item}} To compile a Fortran program and link with OpenBLAS, using the {{Span|Intel Fortran Compiler}}:
+<pre>
+$ ifort -o lapackpgm.x lapackpgm.f -lopenblas -lgfortran
+</pre>
+
+{{Item}} To compile a C program and link with OpenBLAS, using {{Span|gcc}}:
+<pre>
+$ gcc -o lapackepgm.x lapackepgm.f -lopenblas
+</pre>
+
+{{Item}} To compile a C program and link with OpenBLAS, using the {{Span|Intel C Compiler}}:
+<pre>
+$ icc -o lapackepgm.x lapackepgm.f -lopenblas
+</pre>
+
+== References ==
+<references />
