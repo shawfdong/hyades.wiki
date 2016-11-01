@@ -86,11 +86,11 @@ There are 3 types of Compute Nodes in the Hyades cluster:
 
 The Storage subsystem of the Hyades cluster is a rich medley of many interesting technologies:
 
-#  The '''/home''' partition is served from a [[ZFS on FreeBSD|ZFS pool on a FreeBSD server]]. The server is a SuperMicro box containing 2x 4-core Intel Ivy Bridge Xeon E5-2609V2 processors at 2.5 GHz, 64GB memory, 2x 120GB SSDs, 36x 4TB HDDs. Among those 36x HDDs, 12 are in a RAIDZ2 ZFS volume which is NFS-mounted at '''/home''' on each node; the remaining 24 are in another RAIDZ2 ZFS volume which is NFS-mounted at '''/trove''' on the Master Node & [[Eudora]].
+#  The '''/home''' partition is served from a ZFS pool on a FreeBSD server. The server is a SuperMicro box containing 2x 4-core Intel Ivy Bridge Xeon E5-2609V2 processors at 2.5 GHz, 64GB memory, 2x 120GB SSDs, 36x 4TB HDDs. Among those 36x HDDs, 12 are in a RAIDZ2 ZFS volume which is NFS-mounted at '''/home''' on each node; the remaining 24 are in another RAIDZ2 ZFS volume which is NFS-mounted at '''/trove''' on the Master Node & [[Eudora]].
 
 #  On Hyades, the workhorse file system is [https://en.wikipedia.org/wiki/Lustre_(file_system) Lustre], which is a high performance parallel distributed file system, and is widely used in top supercomputers in the world. The Lustre storage of Hyades is served from a Terascala/Dell storage cluster. It provides 146TB of usable capacity, and is mounted at '''/pfs''' on each node. 
 
-#  The last piece of our storage jigsaw is a '''Huawei Cloud Storage''' system. In 2013, We were very privileged to collaborate with [http://www.huawei.com/en/ Huawei] on [http://www.reuters.com/article/2013/08/27/ucsc-huawei-cloud-idUSnPNCN69948+1e0+PRN20130827 deploying a UDS cloud storage system at UCSC]. The [[Huawei Cloud Storage]] system provides a petabyte-level data storage, archiving, and sharing platform for Hyades. It is an [https://en.wikipedia.org/wiki/Object_storage Object Storage] System, utilizing the [https://en.wikipedia.org/wiki/Amazon_S3 Amazon S3] protocol. For further details, please refer to the main article [[Huawei Cloud Storage]].
+#  The last piece of our storage jigsaw is a '''Huawei Cloud Storage''' system. In 2013, We were very privileged to collaborate with [http://www.huawei.com/en/ Huawei] on [http://www.reuters.com/article/2013/08/27/ucsc-huawei-cloud-idUSnPNCN69948+1e0+PRN20130827 deploying a UDS cloud storage system at UCSC]. The [[Huawei Universal Distributed Storage|Huawei Cloud Storage]] system provides a petabyte-level data storage, archiving, and sharing platform for Hyades. It is an [https://en.wikipedia.org/wiki/Object_storage Object Storage] System, utilizing the [https://en.wikipedia.org/wiki/Amazon_S3 Amazon S3] protocol. For further details, please refer to the main article [[Huawei Universal Distributed Storage|Huawei Cloud Storage]].
 
 === Interconnects ===
 
@@ -98,7 +98,7 @@ Here is a bird's eye view of the internetworking of the Hyades cluster:
 
 [[https://github.com/shawfdong/hyades/raw/master/images/Hyades_Network_Topology.png|Hyades Network Topology]]
 
-#  [https://en.wikipedia.org/wiki/Infiniband InfiniBand] fabric is the expressway of Hyades. The backbone of the InfiniBand fabric is made up of 17 Mellanox IS5024 QDR InfiniBand switches, which are interconnected to form a 1:1 non-blocking Fat Tree topology. The InfiniBand fabric delivers high bandwidth (40 Gb/s) as well as low latency (~ 1 microsecond). Every Compute Node, the Master Node, [[Eudora]], as well as the Lustre storage cluster are all plugged into InfiniBand fabric. By default, the [https://en.wikipedia.org/wiki/Message_passing Message Passing] of your [[MPI]] programs is conducted through InfiniBand; so is the Lustre file system served to all nodes in the cluster.  
+#  [https://en.wikipedia.org/wiki/Infiniband InfiniBand] fabric is the expressway of Hyades. The backbone of the InfiniBand fabric is made up of 17 Mellanox IS5024 QDR InfiniBand switches, which are interconnected to form a 1:1 non-blocking Fat Tree topology. The InfiniBand fabric delivers high bandwidth (40 Gb/s) as well as low latency (~ 1 microsecond). Every Compute Node, the Master Node, [[Eudora]], as well as the Lustre storage cluster are all plugged into InfiniBand fabric. By default, the [https://en.wikipedia.org/wiki/Message_passing Message Passing] of your MPI programs is conducted through InfiniBand; so is the Lustre file system served to all nodes in the cluster.  
 
 #  Every Compute Node, the Master Node, Eudora, the Lustre storage cluster, and the ZFS file servers are all interconnected through a [https://en.wikipedia.org/wiki/Gigabit_Ethernet Gigabit Ethernet (GbE)] fabric too. The backbone of the fabric is made up of 7 Dell 6248 GbE switches, stacked in a Ring topology. The GbE is mostly used for management and [https://en.wikipedia.org/wiki/Network_File_System Network File System (NFS)] traffics. Although it is possible to run MPI programs through Gigabit Ethernet, it is not wise to do so; as the bandwidth is too low (1 Gb/s, of course) and the latency too high (~ a few milliseconds).
 
@@ -106,7 +106,7 @@ Here is a bird's eye view of the internetworking of the Hyades cluster:
 
 == User Environment ==
 
-Each user has a home directory at /home/$USER, where $USER is the username. The home directory is NFS-mounted on all the nodes in the Hyades cluster. It has a usable capacity of 36TB and is intended for storing your source codes and configuration files, and some reasonable amount of data as well. But because its I/O performance is relatively sluggish, {{Warn|do not run your jobs from your home directory!}}
+Each user has a home directory at /home/$USER, where $USER is the username. The home directory is NFS-mounted on all the nodes in the Hyades cluster. It has a usable capacity of 36TB and is intended for storing your source codes and configuration files, and some reasonable amount of data as well. But because its I/O performance is relatively sluggish, '''do not run your jobs from your home directory!'''
 
 Instead you should run jobs from the Lustre scratch storage, which is mounted at /pfs on all the nodes. For your convenience, a symbolic link '''pfs''' (pointing to /pfs/$USER) is also created in your home directory.
 
@@ -156,22 +156,22 @@ Intel Compilers are the default and ''recommended'' compilers on Hyades; PGI Com
 
 Here are a few examples:
 
-To compile [http://pleiades.ucsc.edu/codes/hello.c hello.c], a serial "Hello world" program written in C, run
+To compile [https://github.com/shawfdong/hyades/blob/master/codes/hello.c hello.c], a serial "Hello world" program written in C, run
 <pre>
 icc -o hello.x hello.c
 </pre>
 
-To compile [http://pleiades.ucsc.edu/codes/hello.cpp hello.cpp], a serial "Hello world" program written in C++, run
+To compile [https://github.com/shawfdong/hyades/blob/master/codes/hello.cpp hello.cpp], a serial "Hello world" program written in C++, run
 <pre>
 icpc -o hello.x hello.cpp
 </pre>
 
-To compile [http://pleiades.ucsc.edu/codes/hello.f hello.f], a serial "Hello world" program written in Fortran 77, run
+To compile [https://github.com/shawfdong/hyades/blob/master/codes/hello.f hello.f], a serial "Hello world" program written in Fortran 77, run
 <pre>
 ifort -o hello.x hello.f
 </pre>
 
-To compile [http://pleiades.ucsc.edu/codes/hello.f90 hello.f90], a serial "Hello world" program written in Fortran 90, run
+To compile [https://github.com/shawfdong/hyades/blob/master/codes/hello.f90 hello.f90], a serial "Hello world" program written in Fortran 90, run
 <pre>
 ifort -o hello.x hello.f90
 </pre>
@@ -196,32 +196,32 @@ Intel MPI is the default MPI implementation on Hyades. The Intel MPI Library is 
 | mpif77 || g77 || Fortran 77
 |-
 | mpif90 || gfortran || Fortran 90
-|- style="font-style: italic; color: green;"
+|-
 | mpiicc || icc || C
-|- style="font-style: italic; color: green;"
+|-
 | mpiicpc || icpc || C++
-|- style="font-style: italic; color: green;"
+|-
 | mpiifort || ifort || Fortran 77/90
 |}
 
 The '''mpicmds''' in the table above are just wrappers of the GNU and Intel compilers. They automatically link startup and message passing libraries for Intel MPI into the executables. Here are a few examples:
 
-To compile [http://pleiades.ucsc.edu/codes/mpi_hello.c mpi_hello.c], an MPI "Hello world" program written in C, run
+To compile [https://github.com/shawfdong/hyades/blob/master/codes/mpi_hello.c mpi_hello.c], an MPI "Hello world" program written in C, run
 <pre>
 mpiicc -o mpi_hello.x mpi_hello.c
 </pre>
 
-To compile [http://pleiades.ucsc.edu/codes/mpi_hello.cpp mpi_hello.cpp], an MPI "Hello world" program written in C++, run
+To compile [https://github.com/shawfdong/hyades/blob/master/codes/mpi_hello.cpp mpi_hello.cpp], an MPI "Hello world" program written in C++, run
 <pre>
 mpiicpc -o mpi_hello.x mpi_hello.cpp
 </pre>
 
-To compile [http://pleiades.ucsc.edu/codes/mpi_hello.f mpi_hello.f], an MPI "Hello world" program written in Fortran 77, run
+To compile [https://github.com/shawfdong/hyades/blob/master/codes/mpi_hello.f mpi_hello.f], an MPI "Hello world" program written in Fortran 77, run
 <pre>
 mpiifort -o mpi_hello.x mpi_hello.f
 </pre>
 
-To compile [http://pleiades.ucsc.edu/codes/mpi_hello.f90 mpi_hello.f90], an MPI "Hello world" program written in Fortran 90, run
+To compile [https://github.com/shawfdong/hyades/blob/master/codes/mpi_hello.f90 mpi_hello.f90], an MPI "Hello world" program written in Fortran 90, run
 <pre>
 mpiifort -o mpi_hello.x mpi_hello.f90
 </pre>
@@ -230,22 +230,22 @@ mpiifort -o mpi_hello.x mpi_hello.f90
 
 To compile OpenMP programs using Intel compilers, option '''-openmp''' must be set. Here are a few examples:
 
-To compile [http://pleiades.ucsc.edu/codes/omp_hello.c omp_hello.c], an OpenMP "Hello world" program written in C, run
+To compile [https://github.com/shawfdong/hyades/blob/master/codes/omp_hello.c omp_hello.c], an OpenMP "Hello world" program written in C, run
 <pre>
 icc -openmp -o omp_hello.x omp_hello.c
 </pre>
 
-To compile [http://pleiades.ucsc.edu/codes/omp_hello.cpp omp_hello.cpp], an OpenMP "Hello world" program written in C++, run
+To compile [https://github.com/shawfdong/hyades/blob/master/codes/omp_hello.cpp omp_hello.cpp], an OpenMP "Hello world" program written in C++, run
 <pre>
 icpc -openmp -o omp_hello.x omp_hello.cpp
 </pre>
 
-To compile [http://pleiades.ucsc.edu/codes/omp_hello.f omp_hello.f], an OpenMP "Hello world" program written in Fortran 77, run
+To compile [https://github.com/shawfdong/hyades/blob/master/codes/omp_hello.f omp_hello.f], an OpenMP "Hello world" program written in Fortran 77, run
 <pre>
 ifort -openmp -o omp_hello.x omp_hello.f
 </pre>
 
-To compile [http://pleiades.ucsc.edu/codes/omp_hello.f90 omp_hello.f90], an OpenMP "Hello world" program written in Fortran 90, run
+To compile [https://github.com/shawfdong/hyades/blob/master/codes/omp_hello.f90 omp_hello.f90], an OpenMP "Hello world" program written in Fortran 90, run
 <pre>
 ifort -openmp -o omp_hello.x omp_hello.f90
 </pre>
@@ -266,22 +266,22 @@ All the nodes in Hyades are [https://en.wikipedia.org/wiki/Non-uniform_memory_ac
 
 Here are a few examples on how to compile MPI/OpenMP hybrid programs:
 
-To compile [http://pleiades.ucsc.edu/codes/hybrid_hello.c hybrid_hello.c], a hybrid "Hello world" program written in C, run
+To compile [https://github.com/shawfdong/hyades/blob/master/codes/hybrid_hello.c hybrid_hello.c], a hybrid "Hello world" program written in C, run
 <pre>
 mpiicc -mt_mpi -openmp -o hybrid_hello.x hybrid_hello.c
 </pre>
 
-To compile [http://pleiades.ucsc.edu/codes/hybrid_hello.cpp hybrid_hello.cpp], an hybrid "Hello world" program written in C++, run
+To compile [https://github.com/shawfdong/hyades/blob/master/codes/hybrid_hello.cpp hybrid_hello.cpp], a hybrid "Hello world" program written in C++, run
 <pre>
 mpiicpc -mt_mpi -openmp -o hybrid_hello.x hybrid_hello.cpp
 </pre>
 
-To compile [http://pleiades.ucsc.edu/codes/hybrid_hello.f hybrid_hello.f], an hybrid "Hello world" program written in Fortran 77, run
+To compile [https://github.com/shawfdong/hyades/blob/master/codes/hybrid_hello.f hybrid_hello.f], a hybrid "Hello world" program written in Fortran 77, run
 <pre>
 mpiifort -mt_mpi -openmp -o hybrid_hello.x hybrid_hello.f
 </pre>
 
-To compile [http://pleiades.ucsc.edu/codes/hybrid_hello.f90 hybrid_hello.f90], an hybrid "Hello world" program written in Fortran 90, run
+To compile [https://github.com/shawfdong/hyades/blob/master/codes/hybrid_hello.f90 hybrid_hello.f90], a hybrid "Hello world" program written in Fortran 90, run
 <pre>
 mpiifort -mt_mpi -openmp -o hybrid_hello.x hybrid_hello.f90
 </pre>
@@ -374,7 +374,7 @@ To run your code on Hyades, usually you create a PBS job script, and then use th
 
 === Running Serial Programs ===
 
-To run the serial executable '''hello.x''' compiled in subsection [[Home#Compiling_Serial_Programs|Compiling Serial Programs]], first make sure the executable resides in the Lustre scratch storage (in /pfs/$USER or one of its subdirectories); then create a PBS script named [http://pleiades.ucsc.edu/codes/serial.pbs serial.pbs] in the same directory, with the following content:
+To run the serial executable '''hello.x''' compiled in subsection [[Home#Compiling_Serial_Programs|Compiling Serial Programs]], first make sure the executable resides in the Lustre scratch storage (in /pfs/$USER or one of its subdirectories); then create a PBS script named [https://github.com/shawfdong/hyades/blob/master/codes/serial.pbs serial.pbs] in the same directory, with the following content:
 
 <pre>
 #!/bin/bash
@@ -411,7 +411,6 @@ Hello, world!
 </pre>
 
 === Running Embarrassingly Parallel Programs ===
-{{Details|PBS Job Array}}
 
 Oftentimes we need to run a lot of instances of the same executable simultaneously, but with different parameters. For example, here is a sample serial program (jobarray_hello.x) that takes an integer argument:
 <pre>
@@ -427,7 +426,7 @@ For educational purpose, let's assume that we need to run the following instance
 ./jobarray_hello.x 164
 </pre>
 
-Instead of submitting 64 serial jobs, we can submit one job array. Create a PBS script named [http://pleiades.ucsc.edu/codes/jobarray.pbs jobarray.pbs], with the following content:
+Instead of submitting 64 serial jobs, we can submit one job array. Create a PBS script named [https://github.com/shawfdong/hyades/blob/master/codes/jobarray.pbs jobarray.pbs], with the following content:
 <pre>
 #!/bin/bash
 
@@ -452,7 +451,7 @@ We submit the jobs with the following command:
 qsub jobarray.pbs
 </pre>
 
-Each member's standard output will be saved in a file whose name has the following form: <span style="color:green">job_name</span>.'''o'''<span style="color:green">job_ID</span>'''-'''<span style="color:green">task_id</span>. When our job array is completed, for example, we'll get jobarray.o12345-101, ..., jobarray.o12345-164.
+Each member's standard output will be saved in a file whose name has the following form: job_name.'''o'''job_ID'''-'''task_id. When our job array is completed, for example, we'll get jobarray.o12345-101, ..., jobarray.o12345-164.
 <pre>
 $ cat jobarray.o12345-103
 Hello master, I am slave no. 103 running on astro-3-5.local!
@@ -460,7 +459,7 @@ Hello master, I am slave no. 103 running on astro-3-5.local!
 
 === Running MPI programs ===
 
-Assume that we've successfully compiled the sample MPI program [http://pleiades.ucsc.edu/codes/mpi_hello.c mpi_hello.c] in subsection [[Home#Compiling_MPI_Programs|Compiling MPI Programs]], and we want to run the executable '''mpi_hello.x''' on 64 cores. First make sure the executable resides in the Lustre scratch storage (in /pfs/$USER or one of its subdirectories); then create a PBS script named [http://pleiades.ucsc.edu/codes/impi.pbs impi.pbs] in the same directory, with the following content:
+Assume that we've successfully compiled the sample MPI program [https://github.com/shawfdong/hyades/blob/master/codes/mpi_hello.c mpi_hello.c] in subsection [[Home#Compiling_MPI_Programs|Compiling MPI Programs]], and we want to run the executable '''mpi_hello.x''' on 64 cores. First make sure the executable resides in the Lustre scratch storage (in /pfs/$USER or one of its subdirectories); then create a PBS script named [https://github.com/shawfdong/hyades/blob/master/codes/impi.pbs impi.pbs] in the same directory, with the following content:
 
 <pre>
 #!/bin/bash
@@ -489,7 +488,7 @@ qsub impi.pbs
 
 === Running OpenMP Programs ===
 
-To run the  OpenMP executable omp_hello.x (compiled in subsection [[Home#Compiling_OpenMP_Programs|Compiling OpenMP Programs]]) on 16 cores of a compute node, create a PBS script named [http://pleiades.ucsc.edu/codes/omp.pbs omp.pbs], with the following content:
+To run the  OpenMP executable omp_hello.x (compiled in subsection [[Home#Compiling_OpenMP_Programs|Compiling OpenMP Programs]]) on 16 cores of a compute node, create a PBS script named [https://github.com/shawfdong/hyades/blob/master/codes/omp.pbs omp.pbs], with the following content:
 
 <pre>
 #!/bin/bash
@@ -518,7 +517,7 @@ qsub omp.pbs
 
 === Running Hybrid Programs ===
 
-To run the MPI/OpenMP hybrid hybrid_hello.x (compiled in subsection [[Home#Compiling_Hybrid_Programs|Compiling Hybrid Programs]]) on 64 cores (8 MPI processes and 8 OpenMP threads per MPI process), create a PBS script named [http://pleiades.ucsc.edu/codes/hybrid.pbs hybrid.pbs], with the following content:
+To run the MPI/OpenMP hybrid hybrid_hello.x (compiled in subsection [[Home#Compiling_Hybrid_Programs|Compiling Hybrid Programs]]) on 64 cores (8 MPI processes and 8 OpenMP threads per MPI process), create a PBS script named [https://github.com/shawfdong/hyades/blob/master/codes/hybrid.pbs hybrid.pbs], with the following content:
 
 <pre>
 #!/bin/bash
