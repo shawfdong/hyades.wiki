@@ -1,4 +1,4 @@
-Each of the 8 [[GPU nodes]] in Hyades contains an Nvidia [http://pleiades.ucsc.edu/doc/cuda/pdf/Tesla-K20-Passive-BD-06455-001-v07.pdf Tesla K20 GPU Accelerator]. Based on the [https://en.wikipedia.org/wiki/Kepler_(microarchitecture) Kepler] architecture, K20 accelerator boasts the following key features:
+Each of the 8 GPU nodes in Hyades contains an Nvidia [http://pleiades.ucsc.edu/doc/cuda/pdf/Tesla-K20-Passive-BD-06455-001-v07.pdf Tesla K20 GPU Accelerator]. Based on the [https://en.wikipedia.org/wiki/Kepler_(microarchitecture) Kepler] architecture, K20 accelerator boasts the following key features:
 * GPU
 ** Chip: Kepler GK110<ref>[http://pleiades.ucsc.edu/doc/cuda/pdf/NVIDIA-Kepler-GK110-Architecture-Whitepaper.pdf NVIDIA Kepler GK110 Architecture Whitepaper]</ref>
 ** Streaming Multiprocessors (SMX): 13
@@ -26,13 +26,13 @@ Here is a proof-of-concept CUDA C program ([https://github.com/shawfdong/hyades/
 
 The code is based on a sample program by TAMU<ref>[http://sc.tamu.edu/help/eos/compiling/cuda/cuda_c_cpp.php Compiling and Running CUDA Programs]</ref>. The original version, however, has several bugs!
 
-* Load the ''cuda'' module (for CUDA Toolkit 6.5):
+To compile the sample code, first Load the ''cuda'' module (for CUDA Toolkit 6.5):
 <pre>
 module load cuda
 </pre>
 You can append the above line to your ''~/.bashrc'' to make it permanent. Note that although there is no Nvidia GPU in the master node [[Hyades]], you can compile your CUDA codes there.
 
-* Compile the code with NVIDIA's CUDA Compiler (NVCC)<ref>[http://pleiades.ucsc.edu/doc/cuda/6.5/cuda-compiler-driver-nvcc/index.html NVIDIA CUDA Compiler Driver NVCC]</ref>:
+Compile the code with NVIDIA's CUDA Compiler (NVCC)<ref>[http://pleiades.ucsc.edu/doc/cuda/6.5/cuda-compiler-driver-nvcc/index.html NVIDIA CUDA Compiler Driver NVCC]</ref>:
 <pre>
 $ nvcc -Xcompiler "-O3" -gencode arch=compute_35,code=sm_35 -o daxpy.cu.x daxpy.cu
 </pre>
@@ -45,7 +45,7 @@ $ nvcc -Xcompiler "-O3" -gencode arch=compute_35,code=sm_35 -o daxpy.cu.x daxpy.
 # To compile codes for Nvidia Tesla K20 (a Kepler GPU), use option '''-gencode arch=compute_35,code=sm_35'''.
 # For further details, run '''nvcc -h''', or consult the documentation [http://pleiades.ucsc.edu/doc/cuda/6.5/cuda-compiler-driver-nvcc/index.html NVIDIA CUDA Compiler Driver NVCC].
 
-* Run the executable on one of the [[GPU nodes]]:
+Run the executable on one of the GPU nodes:
 <pre>
 $ ssh gpu-1 /pfs/dong/gpu/daxpy.cu.x
 </pre>
@@ -64,7 +64,7 @@ Here is a proof-of-concept OpenCL program ([https://github.com/shawfdong/hyades/
 $ gcc -o saxpy.cl.x -Wall -I/pfs/sw/cuda/6.5/include -L/pfs/sw/cuda/6.5/lib64 -lOpenCL saxpy.cl.c
 </pre>
 
-* Run the executable on one of the [[GPU nodes]]:
+* Run the executable on one of the GPU nodes:
 <pre>
 $ ssh gpu-1 /pfs/dong/gpu/saxpy.cl.x
 </pre>
@@ -85,12 +85,12 @@ Here is a proof-of-concept CUDA Fortran program ([https://github.com/shawfdong/h
 
 The code is a complete rewrite of a sample program by TAMU<ref>[http://sc.tamu.edu/help/eos/compiling/cuda/cuda_fortran.php Compiling CUDA Fortran with PGI Compilers]</ref>.
 
-* To compile the code, first load the ''pgi'' module (for PGI Compilers 14.10):
+To compile the code, first load the ''pgi'' module (for PGI Compilers 14.10):
 <pre>
 module load pgi
 </pre>
 
-* Compile the code with PGI Fortran compiler ''pgfortran'':
+Compile the code with PGI Fortran compiler ''pgfortran'':
 <pre>
 $ pgfortran -Mcuda=cuda6.5,cc35 daxpy.cuf -o daxpy.cuf.x
 </pre>
@@ -100,7 +100,7 @@ $ pgfortran -Mcuda=cuda6.5,cc35 daxpy.cuf -o daxpy.cuf.x
 # To compile the code for Nvidia Tesla K20 (a Kepler GPU) using CUDA Toolkit 6.5, we use the option '''-Mcuda=cuda6.5,cc35'''.
 # To learn more about PGI Fortran compiler, consult PGI Compiler User's Guide<ref>[http://pleiades.ucsc.edu/doc/pgi/14.10/pgi14ug.pdf PGI Compiler User's Guide (Version 2014)]</ref> or the man page ('''man pgfortran''').
 
-* Run the executable on one of the GPU nodes:
+Run the executable on one of the GPU nodes:
 <pre>
 $ ssh gpu-1 /pfs/dong/gpu/daxpy.cuf.x
 </pre>
@@ -146,7 +146,7 @@ $ pgcc -mp -acc -ta=nvidia,kepler -Mcuda=6.5 -o daxpy.omp.acc.x daxpy.c
 # Use the '''-mp''' option to build OpenMP programs with PGI compilers. For GCC, the option is '''-fopenmp'''; and for Intel Compilers, option is '''-openmp'''.
 # Use the option '''-acc -ta=nvidia,kepler -Mcuda=6.5''' to build OpenACC executables that target the Nvidia Kepler architecture and use CUDA Toolkit 6.5.
 
-* Run the OpenMP+OpenACC executable on one of the GPU nodes:
+Run the OpenMP+OpenACC executable on one of the GPU nodes:
 <pre>
 $ ssh gpu-1 OMP_NUM_THREADS=16 /pfs/dong/gpu/daxpy.omp.acc.x
 </pre>
@@ -172,7 +172,7 @@ $ mkdir ~/.continuum
 $ cp /pfs/sw/python/Anaconda-2.1.0/license_academic_20141216224815.txt ~/.continuum
 </pre>
 
-* Run the sample Python code on one of the [[GPU nodes]]:
+* Run the sample Python code on one of the GPU nodes:
 <pre>
 $ ssh gpu-1
 [gpu-1]$ module load python/Anaconda-2.1.0
@@ -190,7 +190,7 @@ Another option for accelerating Python code on an Nvidia GPU is [http://mathema.
 
 Here is a proof-of-concept PyCUDA program ([https://github.com/shawfdong/hyades/blob/master/codes/daxpy_pycuda.py daxpy_pycuda.py]) that computes [http://www.netlib.org/lapack/explore-html/d9/dcd/daxpy_8f.html DAXPY]:
 
-* Run the sample Python code on one of the [[GPU nodes]]:
+Run the sample Python code on one of the GPU nodes:
 <pre>
 $ ssh gpu-1
 [gpu-1]$ module load python
@@ -208,7 +208,7 @@ $ ssh gpu-1
 
 Here is a proof-of-concept PyOpenCL program ([https://github.com/shawfdong/hyades/blob/master/codes/saxpy_opencl.py saxpy_opencl.py]) that computes [http://www.netlib.org/lapack/explore-html/d8/daf/saxpy_8f.html SAXPY]:
 
-* Run the sample Python code on one of the [[GPU nodes]]:
+Run the sample Python code on one of the GPU nodes:
 <pre>
 $ ssh gpu-1
 [gpu-1]$ module load python
