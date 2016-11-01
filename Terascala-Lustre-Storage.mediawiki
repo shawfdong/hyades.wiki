@@ -79,23 +79,23 @@
 | mds-01 || Meta Data Server #1 (PE R710) || 10.7.8.142 || 10.8.8.142 || 192.168.3.142 || 192.168.4.142 || 192.168.199.1 || 192.168.3.11
 |-
 | mds-02 || Meta Data Server #2 (PE R710) || 10.7.8.143 || 10.8.8.143 || 192.168.3.143 || 192.168.4.143 || 192.168.199.2 || 192.168.4.12
-|- style="background: SkyBlue;"
+|-
 | mdt || Meta Data Target (MD3220) || &nbsp; || &nbsp; || 192.168.3.201 || 192.168.4.201 || &nbsp; || &nbsp;
 |-
 | oss-01 || Object Storage Server #1 (PE R710) || 10.7.8.144 || 10.8.8.144 || 192.168.3.144 || 192.168.4.144 || 192.168.199.3 || 192.168.3.13
 |-
 | oss-02 || Object Storage Server #2 (PE R710) || 10.7.8.145 || 10.8.8.145 || 192.168.3.145 || 192.168.4.145 || 192.168.199.4 || 192.168.4.14
-|- style="background: SkyBlue;"
+|-
 | osts-01-a || Object Storage Target #1a (MD3220) || &nbsp; || &nbsp; || 192.168.3.202 || 192.168.4.202 || &nbsp; || &nbsp;
-|- style="background: SkyBlue;"
+|-
 | osts-01-b || Object Storage Target #1b (MD3220) || &nbsp; || &nbsp; || 192.168.3.203 || 192.168.4.203 || &nbsp; || &nbsp;
 |-
 | oss-03 || Object Storage Server #3 (PE R710) || 10.7.8.146 || 10.8.8.146 || 192.168.3.146 || 192.168.4.146 || 192.168.199.5 || 192.168.3.15
 |-
 | oss-04 || Object Storage Server #4 (PE R710) || 10.7.8.147 || 10.8.8.147 || 192.168.3.147 || 192.168.4.147 || 192.168.199.6 || 192.168.4.16
-|- style="background: SkyBlue;"
+|-
 | osts-02-a || Object Storage Target #2a (MD3220) || &nbsp; || &nbsp; || 192.168.3.204 || 192.168.4.204 || &nbsp; || &nbsp;
-|- style="background: SkyBlue;"
+|-
 | osts-02-b || Object Storage Target #2b (MD3220) || &nbsp; || &nbsp; || 192.168.3.205 || 192.168.4.205 || &nbsp; || &nbsp;
 |}
 
@@ -105,27 +105,23 @@ Additionally, '''tms''', the Terascala Management Server, has the IP address '''
 
 1. Management Network
 
-[[File:TS_Management_Network.png|800px|link=https://pleiades.ucsc.edu/hyades/images/b/b4/TS_Management_Network.png|Management Network]]
+[[https://raw.githubusercontent.com/shawfdong/hyades/master/images/TS_Management_Network.png|Terascala Management Network]]
 
 2. MDS SAS Interconnects
 
-[[File:TS_MDS.png|800px|link=https://pleiades.ucsc.edu/hyades/images/3/33/TS_MDS.png|MDS SAS Interconnects]]
+[[https://raw.githubusercontent.com/shawfdong/hyades/master/images/TS_MDS.png|Terascala MDS SAS Interconnects]]
 
 3. OSS SAS Interconnects
 
-[[File:TS_OSS.png|800px|link=https://pleiades.ucsc.edu/hyades/images/7/7e/TS_OSS.png|OSS SAS Interconnects]]
+[[https://raw.githubusercontent.com/shawfdong/hyades/master/images/TS_OSS.png|Terascala OSS SAS Interconnects]]
 
 4. MD3200 to MD1200 SAS Interconnects
 
-[[File:TS_MD3200_to_MD1200.png|800px|link=https://pleiades.ucsc.edu/hyades/images/8/8b/TS_MD3200_to_MD1200.png|MD3200 to MD1200 SAS Interconnects]]
+[[https://raw.githubusercontent.com/shawfdong/hyades/master/images/TS_MD3200_to_MD1200.png|Terascala MD3200 to MD1200 SAS Interconnects]]
 
 == Lustre Versions ==
-Initially, the Terascala Lustre Storage ran Lustre server {{Span|1.8.8}} on top of Linux kernel {{Span|2.6.18-308.4.1.el5_lustre.1.8.8_1.3.4}}. In May 2014, the Terascala Lustre Storage was upgrade to run Lustre server {{Span|2.1.5}} on top of Linux kernel {{Span|2.6.32-279.19.1.el6_lustre.2.1.5_1.0.7}}.
+Initially, the Terascala Lustre Storage ran Lustre server '''1.8.8''' on top of Linux kernel '''2.6.18-308.4.1.el5_lustre.1.8.8_1.3.4'''. In May 2014, the Terascala Lustre Storage was upgrade to run Lustre server '''2.1.5''' on top of Linux kernel '''2.6.32-279.19.1.el6_lustre.2.1.5_1.0.7'''.
 
 == Further Readings ==
 * [http://pleiades.ucsc.edu/doc/dell/lustre/200-DELL-CAMBRIDGE-SOLUTIONS-WHITEPAPER-20072010b.pdf Dell Lustre Storage System Whitepaper]
 * [http://pleiades.ucsc.edu/doc/dell/lustre/DT-HSS45-Whitepaper.pdf Dell Terascala HPC Storage Solution (DT-HSS4.5)]
-
-[[Category:Storage]]
-[[Category:Hardware]]
-[[Category:Network]]

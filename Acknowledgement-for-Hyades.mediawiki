@@ -1,4 +1,4 @@
-Please kindly acknowledge in your publications the role [[Hyades:About|Hyades]] played in your research. Here is a sample acknowledgement:
+Please kindly acknowledge in your publications the role Hyades played in your research. Here is a sample acknowledgement:
 
 <div style="padding-left: 30px;font-weight: bold;">
 The simulations for this research were carried out on the UCSC supercomputer Hyades, which is supported by National Science Foundation (award number AST-1229745) and University of California, Santa Cruz.
