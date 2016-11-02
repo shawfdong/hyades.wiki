@@ -6,24 +6,24 @@ We were very fortunate to receive a donation of a PetaByte Cloud Storage system 
 |-
 ! Component !! QTY !! Description
 |-
-| [[Huawei_MN|MN (Management Node)]] || 1 || Huawei  RH2288 V2 2U 2-socket rack server
+| [[Huawei MN|MN (Management Node)]] || 1 || Huawei  RH2288 V2 2U 2-socket rack server
 |- 
-| [[Huawei_OMS|OMS (Operation Maintenance Server)]] || 2 || Huawei  RH2288 V2 2U 2-socket rack servers
+| [[Huawei OMS|OMS (Operation Maintenance Server)]] || 2 || Huawei  RH2288 V2 2U 2-socket rack servers
 |- 
-| [[Huawei_OSC|OSC (Object Storage service Controller)]] || 6 || Huawei  RH2288 V2 2U 2-socket rack servers
+| [[Huawei OSC|OSC (Object Storage service Controller)]] || 6 || Huawei  RH2288 V2 2U 2-socket rack servers
 |-
-| [[Huawei_S3700_Switches|GbE Switches]] || 3 || Huawei Quidway S3700 Switches
+| [[Huawei S3700 Switches|GbE Switches]] || 3 || Huawei Quidway S3700 Switches
 |- 
-| [[Huawei_S6700_Switches|10GbE Switches]] || 6 || Huawei Quidway S6700 10G Switches
+| [[Huawei S6700 Switches|10GbE Switches]] || 6 || Huawei Quidway S6700 10G Switches
 |-
-| [[Huawei_UDSN|UDSN (Unified Distributed Storage Node)]] || 32 || SoD enclosures, each housing 16 SoD nodes
+| [[Huawei UDSN|UDSN (Unified Distributed Storage Node)]] || 32 || SoD enclosures, each housing 16 SoD nodes
 |-
-| [[Huawei_SoD|SoD]] || 512 || Storage nodes, each suppoting a 2TB HDD
+| [[Huawei SoD|SoD]] || 512 || Storage nodes, each suppoting a 2TB HDD
 |}
 
 == Rack Layout ==
 
-[[File:Huawei_UDS_Rack_Layout.png|600px|link=https://pleiades.ucsc.edu/hyades/images/8/8b/Huawei_UDS_Rack_Layout.png|Huawei UDS Rack Layout]]
+[[https://github.com/shawfdong/hyades/blob/master/images/Huawei_UDS_Rack_Layout.png|Huawei UDS Rack Layout]]
 
 == Networks ==
 
@@ -31,7 +31,7 @@ We were very fortunate to receive a donation of a PetaByte Cloud Storage system 
 |-
 ! Network !! Subnet !! Netmask !! Description
 |-
-| Public || 128.114.126.224 || 255.255.255.224 || [[Hyades_Networks#Public_Subnet|public subnet of Hyades]]
+| Public || 128.114.126.224 || 255.255.255.224 || [[Hyades-Networks#Public_Subnet|public subnet of Hyades]]
 |-
 | Storage Plane || 172.16.0.0 (cabinet 1), <BR> 172.16.1.0 (cabinet 2), <BR> 172.16.2.0 (cabinet 3) || 255.255.255.0 || &nbsp;
 |-
@@ -340,7 +340,4 @@ We were very fortunate to receive a donation of a PetaByte Cloud Storage system 
 == See Also ==
 * [[Huawei UDS Deployment Diagrams]]
 
-[[Category:Storage]]
-[[Category:Hardware]]
-[[Category:Network]]
 
