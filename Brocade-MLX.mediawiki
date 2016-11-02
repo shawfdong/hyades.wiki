@@ -1,4 +1,4 @@
-[[Hyades:About|Hyades]] is inside UCSC's [[wikipedia:Science_DMZ_Network_Architecture|Science DMZ Network]]. The Science DMZ is designed to handle high volume data transfers, typical with scientific and high-performance computing, by creating a special DMZ (demilitarized zone) to accommodate those transfers<ref>[https://fasterdata.es.net/science-dmz/ Science DMZ]</ref>. The border router for UCSC's Science DMZ is a [http://www.brocade.com/en/products-services/routers/mlx-series.html Brocade MLXe] ({{Span|border-comm-2-g.ucsc.edu}}, which was bought in June 2014, with a grant awarded by the [http://www.nsf.gov/pubs/2012/nsf12541/nsf12541.htm Campus Cyberinfrastructure - Network Infrastructure and Engineering Program (CC-NIE)] of [http://www.nsf.gov/ National Science Foundation (NSF)].
+Hyades is inside UCSC's [https://en.wikipedia.org/wiki/Science_DMZ_Network_Architecture Science DMZ Network]. The Science DMZ is designed to handle high volume data transfers, typical with scientific and high-performance computing, by creating a special DMZ (demilitarized zone) to accommodate those transfers<ref>[https://fasterdata.es.net/science-dmz/ Science DMZ]</ref>. The border router for UCSC's Science DMZ is a [http://www.brocade.com/en/products-services/routers/mlx-series.html Brocade MLXe] ('''border-comm-2-g.ucsc.edu''', which was bought in June 2014, with a grant awarded by the [http://www.nsf.gov/pubs/2012/nsf12541/nsf12541.htm Campus Cyberinfrastructure - Network Infrastructure and Engineering Program (CC-NIE)] of [http://www.nsf.gov/ National Science Foundation (NSF)].
 
 The Brocade MLXe chassis<ref>[http://pleiades.ucsc.edu/doc/brocade/brocade-mlx-series-ds.pdf Brocade MLX Series Routers Data Sheet]</ref> has 8 slots:
 <pre>
@@ -22,7 +22,6 @@ Switch Fabric Module 3 Up Time is 8 days 1 hours 38 minutes 32 seconds
 
 At present the Brocade MLXe chassis is populated with 2 redundant Management Modules:
 <pre>
-==========================================================================
 SL M2: BR-MLX-MR2-X Management Module Active (Serial #: BVR2510K00D, Part #: 60-1002375-06):
 Boot     : Version 5.7.0T165 Copyright (c) 1996-2014 Brocade Communications Systems, Inc.
 Compiled on May  5 2014 at 10:42:14 labeled as xmprm05700
@@ -39,7 +38,7 @@ Board ID : 00 MBRIDGE Revision : 37
 4096 MB DRAM INSTALLED
 4096 MB DRAM ADDRESSABLE
 Active Management uptime is 8 days 1 hours 38 minutes 32 seconds 
-==========================================================================
+
 SL M1: BR-MLX-MR2-X Management Module Standby (Serial #: BVR2507K00H, Part #: 60-1002375-06):
 Boot     : Version 5.7.0T165 Copyright (c) 1996-2014 Brocade Communications Systems, Inc.
 Compiled on May  5 2014 at 10:42:14 labeled as xmprm05700
@@ -60,7 +59,6 @@ Standby Management uptime is 8 days 1 hours 37 minutes 37 seconds
 
 and a 8-port 10GbE Module:
 <pre>
-==========================================================================
 SL 1: BR-MLX-10Gx8-X 8-port 10GbE (X) Module (Serial #: BQQ0407K01C, Part #: 60-1002031-10)
 (LID: dssFJFMmFGe)
 Boot     : Version 5.7.0T175 Copyright (c) 1996-2014 Brocade Communications Systems, Inc.
@@ -87,7 +85,6 @@ LP Slot 1 uptime is 8 days 1 hours 36 minutes 14 seconds
 
 and a 2-port 100 GbE CFP2 Module<ref>[http://pleiades.ucsc.edu/doc/brocade/brocade-mlx-2x100gbe-cfp2-ds.pdf Brocade MLX 2-Port 100 GbE CFP2 Module Data Sheet]</ref>:
 <pre>
-==========================================================================
 SL 3: BR-MLX-100Gx2-X 2-port 100GbE Module (Serial #: BQS0351J00C, Part #: 60-1001928-14)
 License: MLXe_1PORT_100G (LID: dsuFIKGlFFe)
 Boot     : Version 5.7.0T175 Copyright (c) 1996-2014 Brocade Communications Systems, Inc.
@@ -109,7 +106,8 @@ MACXPP100G 1
 2048 MB DRAM, 8 KB SRAM, 286331153 Bytes (~274 MB) BRAM
 LP Slot 3 uptime is 8 days 1 hours 37 minutes 37 seconds 
 </pre>
-'''Note''' that the ports on the [[wikipedia:100_Gigabit_Ethernet|100 GbE]] module are of type {{Span|CFP2}} (10x 10Gbit/s lanes). By comparison, the 100 GbE ports on [[Dell Z9100-ON Switch]] are {{Span|QSFP28}} (4x 25Gbit/s lanes). The first 100 GbE port is connected to a [[wikipedia:Corporation_for_Education_Network_Initiatives_in_California|CENIC]] HPR (High-Performance Research) router in Sunnyvale, CA, by way of a [http://www.pnwgp.net/services/pacific-wave-peering-exchange/ PacWave] switch.
+
+'''Note''' that the ports on the [https://en.wikipedia.org/wiki/100_Gigabit_Ethernet 100 GbE] module are of type '''CFP2''' (10x 10Gbit/s lanes). By comparison, the 100 GbE ports on [[Dell Z9100-ON Switch]] are '''QSFP28''' (4x 25Gbit/s lanes). The first 100 GbE port is connected to a [https://en.wikipedia.org/wiki/Corporation_for_Education_Network_Initiatives_in_California CENIC] HPR (High-Performance Research) router in Sunnyvale, CA, by way of a [http://www.pnwgp.net/services/pacific-wave-peering-exchange/ PacWave] switch.
 
 == Further Readings ==
 * [http://pleiades.ucsc.edu/doc/brocade/netiron-05900-adminguide.pdf Brocade NetIron Administration Guide]
