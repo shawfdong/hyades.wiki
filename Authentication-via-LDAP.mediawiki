@@ -20,7 +20,7 @@ Aggressive OS guesses: FreeBSD 6.3-RELEASE (96%), OpenBSD 4.0 (92%), FreeBSD 7.0
 </pre>
 while Gold is heavily firewalled; and is probably accessible only from a handful of hardened servers at UCSC.
 
-In this article, I document how to enable Authentication<ref>[https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Deployment_Guide/ch-Configuring_Authentication.html RHEL6 Deployment Guide - Configuring Authentication]</ref> via OpenLDAP to the Blue directory service, on the [[HP xw8600 Workstation]] running CentOS 7. The same procedure should work on a RHEL/CentOS 6 box as well, with no or minimal modification.
+In this article, I document how to enable Authentication<ref>[https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Deployment_Guide/ch-Configuring_Authentication.html RHEL6 Deployment Guide - Configuring Authentication]</ref> via OpenLDAP to the Blue directory service, on my HP xw8600 Workstation running CentOS 7. The same procedure should work on a RHEL/CentOS 6 box as well, with no or minimal modification.
 
 == Install required packages ==
 <pre>
@@ -62,9 +62,9 @@ Essentially, it complains that the certificate of the CA (GlobalSign Organizatio
 
 == Install the CA certificate ==
 
-{{Tip|We need the CA certificate, rather than the server certificate for Blue.}}
+'''Tip''': We need the CA certificate, rather than the server certificate for Blue.
 
-{{Check}} Download both of the certificates:
+Download both of the certificates:
 <pre>
 # openssl s_client -showcerts -connect ldap-blue.ucsc.edu:636 </dev/null 2>/dev/null |\
     sed -ne '/-BEGIN CERTIFICATE-/,/-END CERTIFICATE-/p' |\
@@ -72,14 +72,14 @@ Essentially, it complains that the certificate of the CA (GlobalSign Organizatio
 </pre>
 where the switch '''-showcerts''' is required, otherwise we'll only get the server certificate. ''ldap-blue-bundle.crt'' is comprised of two certificates, the first for the server and the second for the CA. 
 
-{{Check}} Save the CA certificate as /etc/openldap/certs/GlobalSign.crt.
+Save the CA certificate as /etc/openldap/certs/GlobalSign.crt.
 
 Note that the stock '''/etc/openldap/ldap.conf''' says:
 <pre>
 TLS_CACERTDIR	/etc/openldap/certs
 </pre>
 
-{{Check}}  Create a softlink between the CA certificate and its hash:
+ Create a softlink between the CA certificate and its hash:
 <pre>
 # cd /etc/openldap/certs/
 # HASH=$(openssl x509 -in GlobalSign.crt -hash -noout)
@@ -210,13 +210,13 @@ id: cannot find name for group ID 100000
 
 == Technical Notes ==
 
-{{Check}} Here we employ the '''System Security Services Daemon (SSSD)''' to provide access to the identity and authentication provider '''Blue'''. SSSD is an intermediary between local clients and any configured data store. What SSSD does is allow a local service to check with a local cache in SSSD, but that cache may be taken from any variety of ''remote'' identity providers &mdash; an LDAP directory, an Identity Management domain, Active Directory, possibly even a Kerberos realm.<ref>[https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Deployment_Guide/SSSD-Introduction.html RHEL6 Deployment Guide - SSSD]</ref>
+Here we employ the '''System Security Services Daemon (SSSD)''' to provide access to the identity and authentication provider '''Blue'''. SSSD is an intermediary between local clients and any configured data store. What SSSD does is allow a local service to check with a local cache in SSSD, but that cache may be taken from any variety of ''remote'' identity providers &mdash; an LDAP directory, an Identity Management domain, Active Directory, possibly even a Kerberos realm.<ref>[https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Deployment_Guide/SSSD-Introduction.html RHEL6 Deployment Guide - SSSD]</ref>
 
-{{Check}} The following configuration files have been modified by '''authconfig''': /etc/sysconfig/authconfig, /etc/nsswitch.conf, /etc/openldap/ldap.conf, /etc/pam.d/password-auth-ac, /etc/pam.d/system-auth-ac, /etc/pam.d/fingerprint-auth-ac, /etc/pam.d/smartcard-auth-ac.
+The following configuration files have been modified by '''authconfig''': /etc/sysconfig/authconfig, /etc/nsswitch.conf, /etc/openldap/ldap.conf, /etc/pam.d/password-auth-ac, /etc/pam.d/system-auth-ac, /etc/pam.d/fingerprint-auth-ac, /etc/pam.d/smartcard-auth-ac.
 
-{{Check}} The old-fashioned approach is to configure PAM<ref>[https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Managing_Smart_Cards/Pluggable_Authentication_Modules.html RHEL6 - PAM]</ref> to access the OpenLDAP service directly, via '''pam_ldap.so'''. The basic rule of thumb is to include '''pam_ldap.so''' wherever '''pam_unix.so''' is included.<ref>[https://wiki.archlinux.org/index.php/LDAP_authentication#Client_Setup Arch Linux wiki - LDAP authentication Client Setup]</ref> However, I can't find a package that provides pam_ldap.so in CentOS 7.
+The old-fashioned approach is to configure PAM<ref>[https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Managing_Smart_Cards/Pluggable_Authentication_Modules.html RHEL6 - PAM]</ref> to access the OpenLDAP service directly, via '''pam_ldap.so'''. The basic rule of thumb is to include '''pam_ldap.so''' wherever '''pam_unix.so''' is included.<ref>[https://wiki.archlinux.org/index.php/LDAP_authentication#Client_Setup Arch Linux wiki - LDAP authentication Client Setup]</ref> However, I can't find a package that provides pam_ldap.so in CentOS 7.
 
-{{Check}} Here LDAP is the provider for both identity and authentication. Alternatively, we can use LDAP solely as the identity provider, but use [[Kerberos]] as the authentication provider.
+Here LDAP is the provider for both identity and authentication. Alternatively, we can use LDAP solely as the identity provider, but use [[Kerberos]] as the authentication provider.
 
 == References ==
 
