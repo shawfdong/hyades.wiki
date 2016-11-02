@@ -1,37 +1,15 @@
-Rebuild Lustre client 2.5.34.1:
+Here we document the steps we took to rebuild the Lustre client 2.5.34.1 on Hyades:
+
+== Build RPMs ==
 <pre>
 # rpm -ivh /tmp/lustre-client-source-2.5.34.1-2.6.32_504.16.2.el6.x86_64.x86_64.rpm
-
 # cd /usr/src/lustre-2.5.34.1
 # ./configure
 # make rpms
 </pre>
-which will produce RPMs in /root/rpmbuild
+which produced a few RPMs in '''/root/rpmbuild'''.
 
-But maybe Intel provided client RPMs can work. Let give it a try
-
-lustre-iokit requires sg3_utils
-<pre>
-# 
-# cd /mnt/admin/lustre_client
-# rpm -ivh lustre-client-2.5.34.1-2.6.32_504.16.2.el6.x86_64.x86_64.rpm lustre-client-modules-2.5.34.1-2.6.32_504.16.2.el6.x86_64.x86_64.rpm lustre-client-tests-2.5.34.1-2.6.32_504.16.2.el6.x86_64.x86_64.rpm lustre-iokit-2.5.34.1-2.6.32_504.16.2.el6.x86_64.x86_64.rpm 
-Preparing...                ########################################### [100%]
-   1:lustre-client-modules  ########################################### [ 25%]
-WARNING: /lib/modules/2.6.32-504.16.2.el6.x86_64/extra/kernel/net/lustre/ko2iblnd.ko needs unknown symbol backport_dependency_symbol
-WARNING: /lib/modules/2.6.32-504.16.2.el6.x86_64/extra/kernel/net/lustre/ko2iblnd.ko needs unknown symbol backport_dependency_symbol
-   2:lustre-client          ########################################### [ 50%]
-   3:lustre-iokit           ########################################### [ 75%]
-   4:lustre-client-tests    ########################################### [100%]
-WARNING: /lib/modules/2.6.32-504.16.2.el6.x86_64/extra/kernel/net/lustre/ko2iblnd.ko needs unknown symbol backport_dependency_symbol
-</pre>
-
-Not good!
-<pre>
-# rpm -e lustre-client lustre-client-modules lustre-iokit lustre-client-tests
-WARNING: /lib/modules/2.6.32-504.16.2.el6.x86_64/extra/kernel/net/lustre/ko2iblnd.ko needs unknown symbol backport_dependency_symbol
-</pre>
-
-Try the RPMs I built:
+== Install RPMs ==
 <pre>
 # cd /root/rpmbuild/RPMS/x86_64
 # rpm -ivh lustre-client-2.5.34.1-2.6.32_504.16.2.el6.x86_64.x86_64.rpm lustre-client-modules-2.5.34.1-2.6.32_504.16.2.el6.x86_64.x86_64.rpm lustre-client-tests-2.5.34.1-2.6.32_504.16.2.el6.x86_64.x86_64.rpm lustre-iokit-2.5.34.1-2.6.32_504.16.2.el6.x86_64.x86_64.rpm
@@ -42,9 +20,7 @@ Preparing...                ########################################### [100%]
    4:lustre-client-tests    ########################################### [100%]
 </pre>
 
-No warning or error!
-
-Try mount it:
+== Mount Lustre ==
 <pre>
 # mkdir /pfs
 # mount -t lustre 10.8.8.5@o2ib0:10.8.8.4@o2ib0:/pfs /pfs
@@ -54,80 +30,16 @@ Is the filesystem name correct?
 If upgrading, is the copied client log valid? (see upgrade docs)
 </pre>
 
-Maybe we need this?
-
-<pre>
-# cat /etc/modprobe.d/lustre.conf 
-options lnet networks=o2ib0(ib0)
-</pre>
-
-For some reason, if we stop the lnet service, then it can work:
+But if we stop the '''lnet''' service, then it can work:
 <pre>
 # /etc/init.d/lnet stop
 # mount -t lustre 10.8.8.5@o2ib0:10.8.8.4@o2ib0:/pfs /pfs
 </pre>
 
-Test done. Clean up:
-<pre>
-# rpm -qa  | grep lustre
-lustre-client-source-2.5.34.1-2.6.32_504.16.2.el6.x86_64.x86_64
-lustre-iokit-2.5.34.1-2.6.32_504.16.2.el6.x86_64.x86_64
-lustre-client-2.5.34.1-2.6.32_504.16.2.el6.x86_64.x86_64
-lustre-client-modules-2.5.34.1-2.6.32_504.16.2.el6.x86_64.x86_64
-lustre-client-tests-2.5.34.1-2.6.32_504.16.2.el6.x86_64.x86_64
-
-# rpm -e lustre-client-source lustre-iokit lustre-client lustre-client-modules lustre-client-tests
-# cd /usr/src
-# rm -rf lustre-2.5.34.1
-</pre>
-
 === Lustre Client ===
+In Lustre verion 2.x, unlike in older versions (e.g. 1.8.9), '''/etc/passwd''' & '''/etc/group''' must be synced between Lustre clients and Lustre MDS. Otherwise one would get "''Permission denied''" error on the clients.
 
-Permission problem for users:
-<pre>
-[dong@hyades ~]$ ls -l /pfs/dong
-ls: cannot access /pfs/dong: Permission denied
-</pre>
-
-although:
-<pre>
-[root@hyades ~]# ls -la /pfs/dong/
-total 24
-drwxr-xr-x   2 dong dong  4096 Nov  6 22:25 .
-drwxr-xr-x 244 root root 20480 Nov  6 21:19 ..
--rw-r--r--   1 dong dong     0 Nov  6 22:25 empty.txt
-</pre>
-
-Adding to /etc/passwd on only mds-01:
-<pre>
-dong:x:1000:1000:Shawfeng Dong:/home/dong:/bin/bash
-</pre>
-
-seems to work:
-<pre>
-[dong@hyades dong]$ ls -l /pfs/dong/
-total 0
--rw-r--r-- 1 dong dong 0 Nov  6 22:25 empty.txt
-[dong@hyades dong]$ dd if=/dev/urandom of=random.txt count=100 
-100+0 records in
-100+0 records out
-51200 bytes (51 kB) copied, 0.0103662 s, 4.9 MB/s
-[dong@hyades dong]$ ls -l
-total 1
--rw-r--r-- 1 dong dong     0 Nov  6 22:25 empty.txt
--rw-rw-r-- 1 dong dong 51200 Nov  6 23:34 random.txt
-[dong@hyades dong]$ rm empty.txt 
-rm: remove regular empty file `empty.txt'? y
-</pre>
-
-Note that I don't need to modify /etc/shadow, /etc/group nor /etc/gshadow. And only on one MDS is enough!
-
-But I copied all user data to both MDS anyway!!!
-
-Maybe related to ACL on MDS???
-* https://jira.hpdd.intel.com/browse/LU-1790
-
-== old lustre ==
+== Rebuild Lustre client 1.8.9 ==
 <pre>
 # rpmbuild --rebuild lustre-client-1.8.9-wc1_2.6.32_279.19.1.el6.x86_64.src.rpm 
 # cd /root/rpmbuild/RPMS/x86_64
