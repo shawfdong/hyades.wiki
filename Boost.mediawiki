@@ -2,13 +2,13 @@
 
 == Installing Boost 1.57.0 ==
 
-{{Item}} Download the tar ball for the latest Boost release, and unpack it:
+Download the tar ball for the latest Boost release, and unpack it:
 <pre>
 $ cd /scratch
 $ tar xvfj boost_1_57_0.tar.bz2
 </pre>
 
-{{Item}} Build and install Boost 1.57.0<ref>[http://www.boost.org/doc/libs/1_57_0/more/getting_started/unix-variants.html Boost - Getting Started on Unix Variants]</ref>:
+Build and install Boost 1.57.0<ref>[http://www.boost.org/doc/libs/1_57_0/more/getting_started/unix-variants.html Boost - Getting Started on Unix Variants]</ref>:
 <pre>
 $ module load python
 $ cd boost_1_57_0
@@ -24,18 +24,20 @@ Boost.MPI is a C++-friendly interface to the standard Message Passing Interface 
 
 We'll build Boost.MPI with Intel MPI.
 
-{{Item}} Create a file {{Span|user-config.jam}} in the home directory, with the following content:
+Create a file {{Span|user-config.jam}} in the home directory, with the following content:
 <pre>
 using mpi : /opt/intel/impi/4.1.3.045/intel64/bin/mpigxx ;
 </pre>
 
-{{Item}} Install Boost.MPI:
+Install Boost.MPI:
 <pre>
 $ ./bjam --with-mpi install \
   --prefix=/pfs/sw/serial/gcc/boost-1.57.0
 </pre>
 
 == Using Boost ==
+
+Boost 1.57.0 is installed in '''/pfs/sw/serial/gcc/boost-1.57.0''' on Hyades.
 
 == References ==
 <references />
