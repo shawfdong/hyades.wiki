@@ -218,5 +218,3 @@ The NVBLAS library ''is'' a drop-in replacement of standard BLAS. It can acceler
 
 == References ==
 <references />
-
-[[Category:Library]]
