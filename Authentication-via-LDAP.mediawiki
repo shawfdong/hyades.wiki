@@ -192,7 +192,7 @@ if ( ! -d $HOME ) then
 endif
 </pre>
 
-For this to work, we also need to change the permission of /home/ (turning on the [[wikipedia:Sticky_bit|sticky bit]]):
+For this to work, we also need to change the permission of /home/ (turning on the [https://en.wikipedia.org/wiki/Sticky_bit sticky bit]):
 <pre>
 # chmod 1777 /home
 </pre>
