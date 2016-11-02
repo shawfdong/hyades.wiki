@@ -1,11 +1,32 @@
+On Mac OS X, the Terminal application says its terminal type is:
 <pre>
 $ echo $TERM
 xterm-256color
 </pre>
 
+I have the following in my '''~/.bash_profile''':
+<pre>
+NORMAL="\[\e[0m\]"
+LRED="\[\e[0;31m\]"
+RED="\[\e[1;31m\]"
+GREEN="\[\e[1;32m\]"
+BLUE="\[\e[1;34m\]"
+PS1="$LRED\u@\h: $BLUE\w $RED\$ $NORMAL"
+
+# function for setting terminal titles in OSX
+function title {
+  printf "\033]0;%s\007" "$1"
+}
+
+function t {
+  title bash
+  clear
+}
+</pre>
+
 == References ==
 
-* [http://en.wikipedia.org/wiki/ANSI_escape_code ANSI escape code]]
+* [http://en.wikipedia.org/wiki/ANSI_escape_code ANSI escape code]
 * [http://wiki.bash-hackers.org/scripting/terminalcodes Terminal codes (ANSI/VT100) introduction]
 * [http://misc.flogisoft.com/bash/tip_colors_and_formatting Bash tips: Colors and formatting (ANSI/VT100 Control sequences)]
 * [http://www.tldp.org/HOWTO/text/Xterm-Title How to change the title of an xterm]
