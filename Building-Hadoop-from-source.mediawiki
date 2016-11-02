@@ -8,7 +8,7 @@ $ tar xvfz hadoop-2.5.2-src.tar.gz
 $ cd hadoop-2.5.2-src
 </pre>
 
-According to {{Span|BUILDING.txt}}, the requirements for building Hadoop 2.5.2 are:
+According to '''BUILDING.txt''', the requirements for building Hadoop 2.5.2 are:
 * Unix System
 * JDK 1.6+
 * Maven 3.0 or later
@@ -25,24 +25,24 @@ Let's first install all missing requirements.
 
 [http://maven.apache.org/ Apache Maven] is a software project management and comprehension tool. Based on the concept of a project object model (POM), Maven can manage a Java  development project's build, reporting and documentation from a central piece of information.
 
-{{Item}} Download Maven 3.2.3 from one of the mirrors:
+Download Maven 3.2.3 from one of the mirrors:
 <pre>
 $ cd /scratch/
 $ wget http://mirror.metrocast.net/apache/maven/maven-3/3.2.3/binaries/apache-maven-3.2.3-bin.tar.gz
 </pre>
 
-{{Item}} Unpack the tar ball:
+Unpack the tar ball:
 <pre>
 $ tar xvfz apache-maven-3.2.3-bin.tar.gz -C /pfs/sw/java
 </pre>
 
-{{Item}} Create a module file (''/pfs/sw/modulefiles/maven/3.2.3'') that sets the following environment variables:
-<syntaxhighlight lang="bash">
+Create a module file (''/pfs/sw/modulefiles/maven/3.2.3'') that sets the following environment variables:
+<pre>
 M2_HOME=/pfs/sw/java/apache-maven-3.2.3
 PATH=$M2_HOME/bin:$PATH
-</syntaxhighlight>
+</pre>
 
-{{Item}} Load the module:
+Load the module:
 <pre>
 $ module load maven
 </pre>
@@ -51,13 +51,13 @@ $ module load maven
 
 As of December 1st, 2014, the latest release of [https://developers.google.com/protocol-buffers/ Protocol Buffers] is [https://developers.google.com/protocol-buffers/docs/downloads 2.6.0]. However, Hadoop 2.5.2 requires exactly Protocol Buffers 2.5.0!
 
-{{Item}} Download Protocol Buffers 2.5.0:
+Download Protocol Buffers 2.5.0:
 <pre>
 $ cd /scratch/
 $ wget https://protobuf.googlecode.com/files/protobuf-2.5.0.tar.bz2
 </pre>
 
-{{Item}} Build and install Protocol Buffers 2.5.0:
+Build and install Protocol Buffers 2.5.0:
 <pre>
 $ module load python
 $ tar xvfj protobuf-2.5.0.tar.bz
@@ -68,13 +68,13 @@ $ make check
 $ make install
 </pre>
 
-{{Item}} Create a module file (''/pfs/sw/modulefiles/protobuf/2.5.0'') that sets the following environment variables:
-<syntaxhighlight lang="bash">
+Create a module file (''/pfs/sw/modulefiles/protobuf/2.5.0'') that sets the following environment variables:
+<pre>
 PATH=/pfs/sw/serial/gcc/protobuf-2.5.0/bin:$PATH
 PKG_CONFIG_PATH=/pfs/sw/serial/gcc/protobuf-2.5.0/lib/pkgconfig:$PKG_CONFIG_PATH
-</syntaxhighlight>
+</pre>
 
-{{Item}} Load the module:
+Load the module:
 <pre>
 $ module load protobuf
 </pre>
@@ -90,13 +90,13 @@ $ yum install cmake
 $ cd /scratch/hadoop-2.5.2-src
 </pre>
 
-{{Item}} Create binary distribution with native libraries:
+Create binary distribution with native libraries:
 <pre>
 $ mvn package -Pdist,native -DskipTests=true -Dtar
 </pre>
-'''NOTE''' there is a typo in the [http://pleiades.ucsc.edu/doc/hadoop/2.5.2/hadoop-project-dist/hadoop-common/NativeLibraries.html Hadoop documentation]. The option to skip tests should be {{Span|-DskipTests}}, not ''-Dskiptests''!
+'''NOTE''' there is a typo in the [http://pleiades.ucsc.edu/doc/hadoop/2.5.2/hadoop-project-dist/hadoop-common/NativeLibraries.html Hadoop documentation]. The option to skip tests should be '''-DskipTests''', not ''-Dskiptests''!
 
-The resulting distribution is stored in {{Span|/scratch/hadoop-2.5.2-src/hadoop-dist/target/}}.
+The resulting distribution is stored in '''/scratch/hadoop-2.5.2-src/hadoop-dist/target/'''.
 
 == Fix native libraries of the official Hadoop release ==
 
