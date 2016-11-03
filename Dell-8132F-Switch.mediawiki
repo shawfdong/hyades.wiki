@@ -1,4 +1,4 @@
-The 10 Gigabit Ethernet switch of the [[Hyades:About|Hyades]] cluster is a [http://www.dell.com/us/business/p/powerconnect-8100/pd Dell PowerConnect 8132F switch], which we bought in January 2013 for $9,402.87. Dell 8132F is based on the Broadcom Trident+ ASIC ([https://www.broadcom.com/products/Switching/Carrier-and-Service-Provider/BCM56840-Series BCM56840])<ref>[http://people.ucsc.edu/~warner/buffer.html Jim Warner - Switch Buffers]</ref><ref>[http://people.ucsc.edu/~warner/Bufs/Dell Jim Warner - Dell Switches]</ref><ref>[http://people.ucsc.edu/~warner/Bufs/trident Jim Warner - Trident+]</ref>. The Dell 8132F switch came standard with 24x 10Gb SFP+ (10Gb/1Gb) ports; we also bought a 10GBase-T Module, which offers 4 additional 10GBase-T ports (RJ45 for Cat6 cables). In the PowerConnect OS, the 10Gb SFP+ ports are named {{Span|Te1/0/1}} - {{Span|Te1/0/24}}; and the 10GBase-T ports {{Span|Te1/1/1}} - {{Span|Te1/1/4}}.
+The 10 Gigabit Ethernet switch of the Hyades cluster is a [http://www.dell.com/us/business/p/powerconnect-8100/pd Dell PowerConnect 8132F switch], which we bought in January 2013 for $9,402.87. Dell 8132F is based on the Broadcom Trident+ ASIC ([https://www.broadcom.com/products/Switching/Carrier-and-Service-Provider/BCM56840-Series BCM56840])<ref>[http://people.ucsc.edu/~warner/buffer.html Jim Warner - Switch Buffers]</ref><ref>[http://people.ucsc.edu/~warner/Bufs/Dell Jim Warner - Dell Switches]</ref><ref>[http://people.ucsc.edu/~warner/Bufs/trident Jim Warner - Trident+]</ref>. The Dell 8132F switch came standard with 24x 10Gb SFP+ (10Gb/1Gb) ports; we also bought a 10GBase-T Module, which offers 4 additional 10GBase-T ports (RJ45 for Cat6 cables). In the PowerConnect OS, the 10Gb SFP+ ports are named '''Te1/0/1''' - '''Te1/0/24'''; and the 10GBase-T ports '''Te1/1/1''' - '''Te1/1/4'''.
 <pre>
 show interfaces status
 </pre>
@@ -25,7 +25,7 @@ console#show running-config
 </pre>
 
 == '''VLAN''' ==
-[[Huawei_S6700_Switches#VLANs|VLAN 3076]] is the ''Management Plane'' of the [[Huawei Universal Distributed Storage]]. For a detailed guide on how to configure VLAN on Dell 8132F, see {{Span|Chapter 37: VLAN Command}} of ''Dell PowerConnect 8024/8132/8164 Series Systems CLI Reference Guide''<ref>[http://pleiades.ucsc.edu/doc/dell/network/PowerConnect8100_Reference_Guide.pdf Dell PowerConnect 8024/8132/8164 Series Systems CLI Reference Guide]</ref>.
+[[Huawei_S6700_Switches#VLANs|VLAN 3076]] is the ''Management Plane'' of the [[Huawei Universal Distributed Storage]]. For a detailed guide on how to configure VLAN on Dell 8132F, see '''Chapter 37: VLAN Command''' of ''Dell PowerConnect 8024/8132/8164 Series Systems CLI Reference Guide''<ref>[http://pleiades.ucsc.edu/doc/dell/network/PowerConnect8100_Reference_Guide.pdf Dell PowerConnect 8024/8132/8164 Series Systems CLI Reference Guide]</ref>.
 <pre>
 console#configure
 console(config)#vlan 3076
@@ -41,7 +41,7 @@ console(config-if-Te1/1/1)#exit
 </pre>
 
 == Link Aggregation ==
-We use [[wikipedia:Link_aggregation|Link Aggregation]] (also called ''Port Channels'', or ''Trunking'', or ''Bonding'') to increase network throughput to the [[Huawei Universal Distributed Storage]]. Huawei switches' link aggregation scheme is called '''Eth-Trunk''', which supports the vendor-independent standard Link Aggregation Control Protocol (LACP). LACP is supported by Dell 8132F as well (see {{Span|Chapter 30: Port Channel Commands}} of ''Dell PowerConnect 8024/8132/8164 Series Systems CLI Reference Guide'').
+We use [[wikipedia:Link_aggregation|Link Aggregation]] (also called ''Port Channels'', or ''Trunking'', or ''Bonding'') to increase network throughput to the [[Huawei Universal Distributed Storage]]. Huawei switches' link aggregation scheme is called '''Eth-Trunk''', which supports the vendor-independent standard Link Aggregation Control Protocol (LACP). LACP is supported by Dell 8132F as well (see '''Chapter 30: Port Channel Commands''' of ''Dell PowerConnect 8024/8132/8164 Series Systems CLI Reference Guide'').
 <pre>
 console(config)#interface Te1/0/17
 console(config-if-Te1/0/17)#channel-group 6 mode active
@@ -62,7 +62,7 @@ console(config-if-Te1/0/20)#exit
 </pre>
 
 == Jumbo Frame ==
-We use [[wikipedia:Jumbo_frame|Jumbo Frame]] in the [[Hyades_Networks|Hyades private 10GbE network]]. To enable jumbo frame on a port of Dell 8132F switch, the '''MTU''' (Max Frame Size) must be extended from the standard 1518 (1522 with VLAN header) bytes to 9216 (rather than 9000) bytes (see {{Span|Chapter 15: Ethernet Configuration Commands}} of ''Dell PowerConnect 8024/8132/8164 Series Systems CLI Reference Guide'').
+We use [https://en.wikipedia.org/wiki/Jumbo_frame Jumbo Frame] in the [[Hyades-Networks|Hyades private 10GbE network]]. To enable jumbo frame on a port of Dell 8132F switch, the '''MTU''' (Max Frame Size) must be extended from the standard 1518 (1522 with VLAN header) bytes to 9216 (rather than 9000) bytes (see '''Chapter 15: Ethernet Configuration Commands''' of ''Dell PowerConnect 8024/8132/8164 Series Systems CLI Reference Guide'').
 <pre>
 console(config)#interface Te1/0/13
 console(config-if-Te1/0/13)#description "hyades em2"
@@ -72,5 +72,3 @@ console(config-if-Te1/0/13)#exit
 
 == References ==
 <references />
-
-[[Category:Network]]

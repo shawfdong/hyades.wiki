@@ -4,7 +4,7 @@
 
 deal.II uses the [http://www.cmake.org/ CMake] configuration and build system<ref>[https://www.dealii.org/8.2.1/readme.html Installation instructions and further information on deal.II]</ref>. Our goal here is to build a pure MPI version of deal.II. '''deal.II''' enables multithreading by default, with the help of the [http://www.threadingbuildingblocks.org Threading Building Blocks (TBB)] library. We can disable multithreading via the '''DEAL_II_WITH_THREADS''' configuration toggle passed to cmake<ref>[https://github.com/dealii/dealii/wiki/Frequently-Asked-Questions deal.II - Frequently Asked Questions]</ref>.
 
-However, disabling multithreading alone is not enough, as the CMake configuration system for deal.II is poorly written! Regardless whether multithreading is turned on or off, CMake will always configure the flag '''-openmp''' for Intel C++ compiler (see '''dealii-8.2.1/cmake/checks/check_01_cpu_features.cmake'''). That flag will in turn cause the thread safe version of the Intel MPI library ('''-mt_mpi''') to be linked! Unless all of deall.II's dependencies ([[p4est]], [[Trilinos]], etc.) are linked with the thread safe version of the [[Intel MPI]] library, the building of the deall.II libraries and applications will fail!
+However, disabling multithreading alone is not enough, as the CMake configuration system for deal.II is poorly written! Regardless whether multithreading is turned on or off, CMake will always configure the flag '''-openmp''' for Intel C++ compiler (see '''dealii-8.2.1/cmake/checks/check_01_cpu_features.cmake'''). That flag will in turn cause the thread safe version of the Intel MPI library ('''-mt_mpi''') to be linked! Unless all of deall.II's dependencies ([[p4est]], [[Trilinos]], etc.) are linked with the thread safe version of the Intel MPI library, the building of the deall.II libraries and applications will fail!
 
 Here we document how we build a pure MPI version of deal.II 8.2.1 on Hyades.
 
@@ -65,5 +65,3 @@ $ module load deal.II
 
 == References ==
 <references />
-
-[[Category:Library]]

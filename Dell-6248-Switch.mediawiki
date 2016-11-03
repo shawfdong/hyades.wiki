@@ -1,30 +1,30 @@
-The backbone of [[Hyades_Networks#Switches|Hyades's Gigabit Ethernet (GbE) fabric]] is comprised of seven (7x) Dell PowerConnect 6248 switches, stacked in a ''ring'' topology. A Dell 6248 switch is based on two (2x) Broadcom BCM56314 ASICs, which predate the the Trident switch ASIC family<ref>[http://people.ucsc.edu/~warner/Bufs/Dell6248 Jim Warner - Dell 6248]</ref>. 
+The backbone of [[Hyades-Networks#Switches|Hyades's Gigabit Ethernet (GbE) fabric]] is comprised of seven (7x) Dell PowerConnect 6248 switches, stacked in a ''ring'' topology. A Dell 6248 switch is based on two (2x) Broadcom BCM56314 ASICs, which predate the the Trident switch ASIC family<ref>[http://people.ucsc.edu/~warner/Bufs/Dell6248 Jim Warner - Dell 6248]</ref>. 
 
 == Firmware Upgrade ==
-{{Item}} Download the latest firmware from [http://www.dell.com/support/home/us/en/04/product-support/product/powerconnect-6248/drivers Drives and downloads for PowerConnect 6248];
+Download the latest firmware from [http://www.dell.com/support/home/us/en/04/product-support/product/powerconnect-6248/drivers Drives and downloads for PowerConnect 6248];
 
-{{Item}} Follow the instructions in [http://pleiades.ucsc.edu/doc/dell/network/PC6200UpgradeSoftwareFromVersion3.x.x.xProcedure.pdf PowerConnect 6224/6224F/6224P/6248/6248P Firmware Upgrade Procedure From Version 3.x.x.x to 3.3.13.1] or [http://pleiades.ucsc.edu/doc/dell/network/PC6200UpgradeSoftwareFromVersion2.xProcedure.pdf PowerConnect 6224/6224F/6224P/6248/6248P from 2.x.x.x to 3.3.13.1 Firmware Upgrade Procedure] to upgrade the firmware on each Dell PowerConnect 6248 switch. The procedure is similar to [[Dell 8132F Switch Firmware Upgrade]].
+Follow the instructions in [http://pleiades.ucsc.edu/doc/dell/network/PC6200UpgradeSoftwareFromVersion3.x.x.xProcedure.pdf PowerConnect 6224/6224F/6224P/6248/6248P Firmware Upgrade Procedure From Version 3.x.x.x to 3.3.13.1] or [http://pleiades.ucsc.edu/doc/dell/network/PC6200UpgradeSoftwareFromVersion2.xProcedure.pdf PowerConnect 6224/6224F/6224P/6248/6248P from 2.x.x.x to 3.3.13.1 Firmware Upgrade Procedure] to upgrade the firmware on each Dell PowerConnect 6248 switch. The procedure is similar to [[Dell 8132F Switch Firmware Upgrade]].
 
 == Stacking == 
-Stacking allows multiple PowerConnect 6248 switches to be combined together to act as a single, high-performance, highly resilient switching unit with a single management interface. We purchased a stacking module for each PowerConnect 6248, and installed it in rear {{Span|Bay 1}} of each switch. We connected the stacking modules, using CX-4 copper cables, to form a {{Span|Ring}} topology. The aggregate bandwidth between the switches is  48 Gbps (2 ports, 12 Gbps Tx and Rx each)<ref>[http://pleiades.ucsc.edu/doc/dell/network/pwcnt_stacking_switches.pdf Stacking Dell PowerConnect 6200 Series Switches]</ref>.
+Stacking allows multiple PowerConnect 6248 switches to be combined together to act as a single, high-performance, highly resilient switching unit with a single management interface. We purchased a stacking module for each PowerConnect 6248, and installed it in rear '''Bay 1''' of each switch. We connected the stacking modules, using CX-4 copper cables, to form a '''Ring''' topology. The aggregate bandwidth between the switches is  48 Gbps (2 ports, 12 Gbps Tx and Rx each)<ref>[http://pleiades.ucsc.edu/doc/dell/network/pwcnt_stacking_switches.pdf Stacking Dell PowerConnect 6200 Series Switches]</ref>.
 
-The 2 interfaces on each stacking module are {{Span|1/xg1}} & {{Span|1/xg2}}, respectively. Their default ''Stack Mode'' is {{Span|Ethernet}} (rather than {{Span|Stack}}). Consequentially the switches won't form a stack<ref>[http://www.seanlabrie.com/2011/configuring-stacking-on-dell-6248-switches/ Configuring Stacking on Dell 6248 Switches]</ref>.
+The 2 interfaces on each stacking module are '''1/xg1''' & '''1/xg2''', respectively. Their default ''Stack Mode'' is '''Ethernet''' (rather than '''Stack'''). Consequentially the switches won't form a stack<ref>[http://www.seanlabrie.com/2011/configuring-stacking-on-dell-6248-switches/ Configuring Stacking on Dell 6248 Switches]</ref>.
 
 In order to form a stack, perform the following steps on each switch:
 
-{{Item}} log into the switch via the console;
+log into the switch via the console;
 
-{{Item}} Enter {{Span|privileged EXEC}} mode:
+Enter '''privileged EXEC''' mode:
 <pre>
 console>enable
 </pre>
 
-{{Item}} Display Stack Port information:
+Display Stack Port information:
 <pre>
 console#show stack-port
 </pre>
 
-{{Item}} Change the ''Stack Mode'' of the interfaces to {{Span|Stack}}:
+Change the ''Stack Mode'' of the interfaces to '''Stack''':
 <pre>
 console#configure 
 console(config)#stack
@@ -33,12 +33,12 @@ console(config-stack)#stack-port 1/xg2 stack
 console(config-stack)#end
 </pre>
 
-{{Item}} Save the running configuration:
+Save the running configuration:
 <pre>
 console#copy running-config startup-config
 </pre>
 
-{{Item}} Reboot the switch:
+Reboot the switch:
 <pre>
 console#reload
 </pre>
