@@ -1,4 +1,4 @@
-[https://en.wikipedia.org/wiki/Apache_Cassandra Apache Cassandra] is a free and open-source distributed database management system designed to handle large amounts of data across many commodity servers, providing high availability with no single point of failure. Interestingly, the network performance and troubleshooting tool, [http://www.perfsonar.net/ perfSONAR], uses cassandra; although typically perfSONAR runs on a single server.
+[https://en.wikipedia.org/wiki/Apache_Cassandra Apache Cassandra] is a free and open-source distributed database management system designed to handle large amounts of data across many commodity servers, providing high availability with no single point of failure. Interestingly, the network performance and troubleshooting tool, [http://www.perfsonar.net/ perfSONAR], uses Cassandra; although typically perfSONAR runs on a single server.
 
 Let's check the status of the Cassandra ''cluster'' on one of our perfSONAR boxes<ref>[https://docs.datastax.com/en/cassandra/2.1/cassandra/tools/toolsNodetool_r.html The nodetool utility]</ref>:
 <pre>
