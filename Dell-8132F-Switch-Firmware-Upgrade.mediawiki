@@ -14,7 +14,7 @@ unit  active       backup       current-active     next-active
 
 == tftp ==
 
-A [[wikipedia:Trivial_File_Transfer_Protocol|tftp]] server is required for the firmware upgrade. The [http://www.rocksclusters.org/wordpress/ Rocks Toolkit] comes with a tftp server, whose root directory is {{Span|/tftpboot/pxelinux}}. However, by default, the Linux '''tftpd''' will only allow upload of files that already exist, according to the manpage of '''tftpd''':
+A tftp server is required for the firmware upgrade. The [http://www.rocksclusters.org/wordpress/ Rocks Toolkit] comes with a tftp server, whose root directory is '''/tftpboot/pxelinux'''. However, by default, the Linux '''tftpd''' will only allow upload of files that already exist, according to the manpage of '''tftpd''':
 <pre>
        --create, -c
               Allow  new  files  to  be created.  By default, tftpd will only allow upload of files
@@ -47,7 +47,7 @@ Now upload will work:
 $ tftp 10.6.8.1 -c put 6248.txt 6248.txt
 </pre>
 
-Another option is enable file creation on the tftp server. Change the following line of {{Span|/etc/xinetd.d/tftp}}:
+Another option is enable file creation on the tftp server. Change the following line of '''/etc/xinetd.d/tftp''':
 <pre>
         server_args             = -s /tftpboot/pxelinux -B 1468
 </pre>
@@ -60,7 +60,7 @@ then restart xinetd:
 # service xinetd restart
 </pre>
 
-For this approach to work, the enclosing directory needs to be writable by {{Span|nobody}} (owner of the ''tftp'' process), which is dangerous. For a little extra security, we'll create a subdirectory {{Span|switches}} and make it owned by {{Span|nobody}}:
+For this approach to work, the enclosing directory needs to be writable by '''nobody''' (owner of the ''tftp'' process), which is dangerous. For a little extra security, we'll create a subdirectory '''switches''' and make it owned by '''nobody''':
 <pre>
 # cd /tftpboot/pxelinux
 # mkdir switches
@@ -72,7 +72,7 @@ Now uploading a file to the root directory will fail:
 # tftp 10.6.8.1 -c put 8132f.txt 8132f.test
 Error code 0: Permission denied
 </pre>
-but to the subdirectory {{Span|switches}} will succeed:
+but to the subdirectory '''switches''' will succeed:
 <pre>
 $ tftp 10.6.8.1 -c put 8132f.txt switches/8132f.test
 </pre>
@@ -85,11 +85,11 @@ On the tftp server:
 </pre>
 
 == Firmware Upgrade ==
-{{Item}} On the tftp server, copy the firmware file {{Span|PC8100v5.1.4.5.stk}} to the directory {{Span|/tftpboot/pxelinux/switches}}.
+On the tftp server, copy the firmware file '''PC8100v5.1.4.5.stk''' to the directory '''/tftpboot/pxelinux/switches'''.
 
-{{Item}} Log into the [[Dell 8132F Switch]] via the console or telnet.
+Log into the [[Dell 8132F Switch]] via the console or telnet.
 
-{{Item}} Back up running configuration of the switch: 
+Back up running configuration of the switch: 
 <pre>
 console#copy running-config tftp://10.6.8.1/switches/8132f.config
 
@@ -108,7 +108,7 @@ Are you sure you want to start? (y/n) y
 File transfer operation completed successfully.
 </pre>
 
-{{Item}} Set an enable password and save the configuration:
+Set an enable password and save the configuration:
 <pre>
 console#configure
 console(config)#enable password XXXXXX
@@ -116,12 +116,12 @@ console(config)# exit
 console#copy running-config startup-config
 </pre>
 
-{{Item}} Download firmware 5.1.4.5 from the tftp server:
+Download firmware 5.1.4.5 from the tftp server:
 <pre>
 console#copy tftp://10.6.8.1/switches/PC8100v5.1.4.5.stk backup
 </pre>
 
-{{Item}} List the firmware images:
+List the firmware images:
 <pre>
 console#show switch
     Management Standby   Preconfig     Plugged-in    Switch        Code
@@ -139,13 +139,13 @@ unit  active       backup       current-active     next-active
 1     5.0.0.4      5.1.4.5      5.0.0.4            5.0.0.4
 </pre>
 
-{{Item}} Activate the new firmware:
+Activate the new firmware:
 <pre>
 console#boot system backup
 Activating image backup ..
 </pre>
 
-{{Item}} Reboot the switch:
+Reboot the switch:
 <pre>
 console#reload
 </pre>

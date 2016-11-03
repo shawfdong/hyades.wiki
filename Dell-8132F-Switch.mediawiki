@@ -3,7 +3,7 @@ The 10 Gigabit Ethernet switch of the Hyades cluster is a [http://www.dell.com/u
 show interfaces status
 </pre>
 
-The Dell 8132F runs a PowerConnect OS 5.1.4.5, which is a [[wikipedia:Cisco_IOS|Cisco IOS]] clone. It can be upgraded to [[wikipedia:Dell_Networking_Operating_System|DNOS]] (Dell Networking Operating System ) 6.x. Following the upgrade, the Dell PowerConnect 8132F switch will become a ''Dell Networking N4032F'' switch.
+The Dell 8132F runs a PowerConnect OS 5.1.4.5, which is a [https://en.wikipedia.org/wiki/Cisco_IOS Cisco IOS] clone. It can be upgraded to [https://en.wikipedia.org/wiki/Dell_Networking_Operating_System DNOS] (Dell Networking Operating System ) 6.x. Following the upgrade, the Dell PowerConnect 8132F switch will become a ''Dell Networking N4032F'' switch.
 <pre>
 show version
 </pre>
@@ -41,7 +41,7 @@ console(config-if-Te1/1/1)#exit
 </pre>
 
 == Link Aggregation ==
-We use [[wikipedia:Link_aggregation|Link Aggregation]] (also called ''Port Channels'', or ''Trunking'', or ''Bonding'') to increase network throughput to the [[Huawei Universal Distributed Storage]]. Huawei switches' link aggregation scheme is called '''Eth-Trunk''', which supports the vendor-independent standard Link Aggregation Control Protocol (LACP). LACP is supported by Dell 8132F as well (see '''Chapter 30: Port Channel Commands''' of ''Dell PowerConnect 8024/8132/8164 Series Systems CLI Reference Guide'').
+We use [https://en.wikipedia.org/wiki/Link_aggregation Link Aggregation] (also called ''Port Channels'', or ''Trunking'', or ''Bonding'') to increase network throughput to the [[Huawei Universal Distributed Storage]]. Huawei switches' link aggregation scheme is called '''Eth-Trunk''', which supports the vendor-independent standard Link Aggregation Control Protocol (LACP). LACP is supported by Dell 8132F as well (see '''Chapter 30: Port Channel Commands''' of ''Dell PowerConnect 8024/8132/8164 Series Systems CLI Reference Guide'').
 <pre>
 console(config)#interface Te1/0/17
 console(config-if-Te1/0/17)#channel-group 6 mode active
