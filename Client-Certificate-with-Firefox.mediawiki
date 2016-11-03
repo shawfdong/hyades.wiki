@@ -6,11 +6,11 @@ Among all web browsers, Firefox offers the most flexible and intuitive interface
 
 3. Launch Firefox's Certificate Manager (on a Mac, "Preferences" -&gt; "Advanced" -&gt; "Certificates" -&gt; "View Certificates"; on Windows, "Options" -&gt; "Advanced" -&gt; "Certificates" -&gt; "View Certificates").
 
-4. Click {{Button|Your Certificates}}, then click {{Button|Import...}}.
+4. Click '''Your Certificates''', then click '''Import...'''.
 
-5. Follow the screen prompts, and import the [[SSL_Client_Certificates#Export_the_certificate_in_PKCS12_format|PKCS#12 certificate]].
+5. Follow the screen prompts, and import the [[SSL-Client-Certificates#Export_the_certificate_in_PKCS12_format|PKCS#12 certificate]].
 
-{{Tip|It is highly recommended that we use a master password to protect the client certificate and remembered passwords.}}
+'''Tip''': It is highly recommended that we use a master password to protect the client certificate and remembered passwords.
 
 In "Preferences" ("Options") -&gt; "Advanced" -&gt; "Certificates" -&gt; "View Certificates", for "When a server requests my personal certificate:", I choose "Select one automatically".
 

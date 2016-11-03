@@ -82,5 +82,3 @@
 |-
 | shutdown / no shutdown || shutdown / undo shutdown
 |}
-
-[[Category:Network]]
