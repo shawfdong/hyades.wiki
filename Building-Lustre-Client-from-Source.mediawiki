@@ -36,10 +36,11 @@ But if we stop the '''lnet''' service, then it can work:
 # mount -t lustre 10.8.8.5@o2ib0:10.8.8.4@o2ib0:/pfs /pfs
 </pre>
 
-=== Lustre Client ===
+== Lustre Client ==
 In Lustre verion 2.x, unlike in older versions (e.g. 1.8.9), '''/etc/passwd''' & '''/etc/group''' must be synced between Lustre clients and Lustre MDS. Otherwise one would get "''Permission denied''" error on the clients.
 
 == Rebuild Lustre client 1.8.9 ==
+Rebuilding Lustre client from a source RPM is slightly different. For example, to rebuild the older Lustre client 1.8.9 from source RPM: 
 <pre>
 # rpmbuild --rebuild lustre-client-1.8.9-wc1_2.6.32_279.19.1.el6.x86_64.src.rpm 
 # cd /root/rpmbuild/RPMS/x86_64

@@ -1,9 +1,6 @@
-http://www.visitusers.org/index.php?title=Build_visit_overview
+We followed the instructions in the [http://visitusers.org/index.php?title=Main_Page visitusers.org] article [http://visitusers.org/index.php?title=Using_build_visit_with_intel_tools Using build visit with intel tools], to build parallel VisIt (version 2.9.1) using Intel MPI and Intel C compiler<ref>[http://www.visitusers.org/index.php?title=Build_visit_overview Build visit overview]</ref>, on Hyades.
 
-http://www.visitusers.org/index.php?title=ParallelPorting
-
-https://wci.llnl.gov/simulation/computer-codes/visit/source
-
+Download the '''build_visit''' script:
 <pre>
 $ cd /scratch
 $ mkdir visit-2.9.1
@@ -12,69 +9,12 @@ $ wget http://portal.nersc.gov/project/visit/releases/2.9.1/build_visit2_9_1
 $ chmod +x build_visit2_9_1
 </pre>
 
-
-Requires dialog:
-* http://invisible-island.net/dialog/
-* http://www.linuxjournal.com/article/2807
+Install [http://invisible-island.net/dialog/ dialog]<ref>[http://www.linuxjournal.com/article/2807 Dialog: An Introductory Tutorial]</ref>:
 <pre>
 # yum install dialog
 </pre>
 
-Note:
-<pre>
-$ ./build_visit2_9_1
-
-...
-Building VisIt . . . (~50 minutes)
-All indications are that VisIt successfully built.
-Finished building VisIt.
-
-You many now try to run VisIt by cd'ing into the
-visit2.9.1/src/bin directory and invoking "visit"
-
-To create a binary distribution tarball from this build, cd to
-/scratch/visit-2.9.1/visit2.9.1/src
-then enter: "make package"
-
-This will produce a tarball called visitVERSION.ARCH.tar.gz, where
-VERSION is the version number, and ARCH is the OS architecure.
-
-To install the above tarball in a directory called "INSTALL_DIR_PATH"
-enter: svn_bin/visit-install VERSION ARCH INSTALL_DIR_PATH
-
-If you run into problems, contact visit-users@ornl.gov.
-</pre>
-will just build a serial version!!! not choices!!!
-
-<pre>
-$ cd /scratch/visit-2.9.1/visit2.9.1/src
-$ make package
-...
-Run CPack packaging tool...
-CPack: Create package using TGZ
-CPack: Install projects
-CPack: - Run preinstall target for: VISIT
-CPack: - Install project: VISIT
-Symlinking current to 2.9.1
-failed to create symbolic link '/usr/local/current': Permission denied
-warning: build_py: byte-compiling is disabled, skipping.
-
-warning: install_lib: byte-compiling is disabled, skipping.
-
-CPack: Create package
-CPack: - package: /scratch/visit-2.9.1/visit2.9.1/src/visit2_9_1.linux-x86_64.tar.gz generated.
-</pre>
-
-<pre>
-$ ./build_visit2_9_1 --gui
-</pre>
-
-must have --gui option. The option is ''not'' in ./build_visit2_9_1 -h !!!
-
-
-== Intel MPI ==
-* http://visitusers.org/index.php?title=Using_build_visit_with_intel_tools
-
+Build parallel VisIt using Intel MPI and Intel C compiler:
 <pre>
 export PAR_COMPILER="mpiicc"
  
@@ -92,87 +32,7 @@ export PAR_COMPILER="mpiicc"
     --prefix /pfs/sw/visit/impi
 </pre>
 
-It failed!!!
-<pre>
-...
-Creating host.conf
-Creating hyades.ucsc.edu.cmake
-Building VisIt (~50 minutes)
-Unzipping/untarring visit2.9.1.tar.gz . . .
-Configuring VisIt . . .
-Building VisIt . . . (~50 minutes)
-All indications are that VisIt successfully built.
-VisIt installation failed.  Giving up
-Unable to build or install VisIt.  Bailing out.
-Error in build process.  See build_visit2_9_1_log for more information. If the error is unclear, please include build_visit2_9_1_log in a  message to the visit-users@ornl.gov list.  You will probably  need to compress the build_visit2_9_1_log using a program like gzip  so it will fit within the size limits for email attachments.
-</pre>
+To make VisIt run in parallel, see [http://visitusers.org/index.php?title=Main_Page visitusers.org] article [http://www.visitusers.org/index.php?title=ParallelPorting ParallelPorting].
 
-It is a permission problem. /pfs/sw/visit is owned by root! I'll make it owned by dong.
-
-<pre>
-$ ./build_visit2_9_1 --print-vars
-Processing bsd license.
-Setting VisIt info...
-The following is a list of user settable environment variables
-
-OPSYS=Linux
-PROC=x86_64
-REL=2.6.32-358.el6.x86_64
-ARCH=linux-x86_64
-VISITARCH=linux-x86_64_gcc-4.4
-C_COMPILER=gcc
-CXX_COMPILER=g++
-CFLAGS= -m64 -fPIC
-CXXFLAGS= -m64 -fPIC
-C_OPT_FLAGS= -O2
-CXX_OPT_FLAGS= -O2
-PAR_INCLUDE=
-PAR_LIBS=
-MAKE=make
-THIRD_PARTY_PATH=./visit
-...
-</pre>
-
-<pre>
-./build_visit2_9_1 \
-    --cc icc \
-    --cxx icpc \
-    --parallel \
-    --cflags   "-O2 -xAVX"  \
-    --cxxflags "-O2 -xAVX" \
-    --makeflags "-j8" \
-    --cmake --python --vtk --qt --pyside \
-    --szip --hdf5 --silo --boxlib \
-    --cgns --fastbit \
-    --netcdf --xdmf \
-    --prefix /pfs/sw/visit/impi
-
-...
-Creating host.conf
-Creating hyades.ucsc.edu.cmake
-Building VisIt (~50 minutes)
-Unzipping/untarring visit2.9.1.tar.gz . . .
-Configuring VisIt . . .
-Building VisIt . . . (~50 minutes)
-All indications are that VisIt successfully built.
-All indications are that VisIt successfully installed.
-Finished building VisIt.
-
-You many now try to run VisIt by cd'ing into the
-visit2.9.1/src/bin directory and invoking "visit"
-
-To create a binary distribution tarball from this build, cd to
-/scratch/visit-2.9.1/visit2.9.1/src
-then enter: "make package"
-
-This will produce a tarball called visitVERSION.ARCH.tar.gz, where
-VERSION is the version number, and ARCH is the OS architecure.
-
-To install the above tarball in a directory called "INSTALL_DIR_PATH"
-enter: svn_bin/visit-install VERSION ARCH INSTALL_DIR_PATH
-
-If you run into problems, contact visit-users@ornl.gov.
-</pre>
-
-On eudora:
-<pre>
+== References ==
+<references />
