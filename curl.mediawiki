@@ -1,4 +1,4 @@
-{{Item}} [[Terascala_Management_Server#PHPDevShell|TeraView]] requires cookies:
+[[Terascala-Management-Server#PHPDevShell|TeraView]] requires cookies:
 <pre>
 $ curl -v \
   -b "TerascalaCookie=true; nagios_user=nagiosadmin" \
