@@ -20,7 +20,7 @@ wmi                    19070  3 hp_wmi,mxm_wmi,nouveau
 
 However, the quality of '''nouveau''' is very poor &mdash; the screen would flicker constantly &mdash; and it doesn't support CUDA nor OpenCL. So let's replace it with NVIDIA's proprietary driver.
 
-{{Check}} Download latest CUDA release from https://developer.nvidia.com/cuda-downloads. There is no RPM packages for RHEL/CentOS 7 yet; so we downloaded the RUN file:
+Download latest CUDA release from https://developer.nvidia.com/cuda-downloads. There is no RPM packages for RHEL/CentOS 7 yet; so we downloaded the RUN file:
 <pre>
 $ wget http://developer.download.nvidia.com/compute/cuda/6_5/rel/installers/cuda_6.5.14_linux_64.run
 </pre>
@@ -33,51 +33,50 @@ $ ./cuda_6.5.14_linux_64.run -extract=/home/dong/Downloads
 
 which resulted in 3 installers: ''NVIDIA-Linux-x86_64-340.32.run'' (for the driver), ''cuda-linux64-rel-6.5.14-18749181.run'' (for CUDA 6.5), and ''cuda-samples-linux-6.5.14-18745345.run'' (for sample codes).
 
-{{Check}} I also downloaded the standalone driver from http://www.nvidia.com/Download/index.aspx?lang=en-us. The installer was ''NVIDIA-Linux-x86_64-340.32.run''. The version was slightly newer (340.32 vs. 340.29); so we'll use this installer.
+I also downloaded the standalone driver from http://www.nvidia.com/Download/index.aspx?lang=en-us. The installer was ''NVIDIA-Linux-x86_64-340.32.run''. The version was slightly newer (340.32 vs. 340.29); so we'll use this installer.
 
-{{Check}} We'll need to compile the kernel module for NVIDIA driver. Let's install the required packages first: 
+We'll need to compile the kernel module for NVIDIA driver. Let's install the required packages first: 
 <pre>
 # yum -y groupinstall "Development Tools"
 # yum -y install kernel-devel kernel-headers
 </pre>
 
-{{Check}} Blacklist '''nouveau''':
+Blacklist '''nouveau''':
 <pre>
 # echo "blacklist nouveau" >> /etc/modprobe.d/blacklist.conf
 </pre>
 
-{{Check}} Update the initial ram file system, so it won't contain the kernel module for '''nouveau''':
+Update the initial ram file system, so it won't contain the kernel module for '''nouveau''':
 <pre>
 # mv /boot/initramfs-$(uname -r).img /boot/initramfs-$(uname -r).img.bak   
 # dracut -v /boot/initramfs-$(uname -r).img $(uname -r)
 </pre>
 
-{{Check}} We'll boot into multi-user target to install the NVIDIA driver. '''systemd''' is the system and service manager for RHEL/CentOS 7, replacing the venerable SysV init. Let's change the default target to multi-user (roughly equivalent to run level 3 of init):<ref>https://fedoraproject.org/wiki/Systemd</ref>
+We'll boot into multi-user target to install the NVIDIA driver. '''systemd''' is the system and service manager for RHEL/CentOS 7, replacing the venerable SysV init. Let's change the default target to multi-user (roughly equivalent to run level 3 of init):<ref>https://fedoraproject.org/wiki/Systemd</ref>
 <pre>
 # systemctl set-default multi-user.target
 </pre>
 
-{{Check}} Reboot.
+Reboot.
 
-{{Message|In case we mess it up, we can still boot into multi-user target without loading the '''nouveau''' kernel module, by editing the menu entry of grub2 during boot, and appending the following kernel parameters: }}
-
+Tip: In case we mess it up, we can still boot into multi-user target without loading the '''nouveau''' kernel module, by editing the menu entry of grub2 during boot, and appending the following kernel parameters:
 <pre>
 modprobe.blacklist=nouveau systemd.unit=multi-user.target
 </pre>
 
-{{Check}} Install NVIDIA driver and CUDA:
+Install NVIDIA driver and CUDA:
 <pre>
 # ./NVIDIA-Linux-x86_64-340.32.run
 # ./cuda-linux64-rel-6.5.14-18749181.run
 # ./cuda-samples-linux-6.5.14-18745345.run
 </pre>
 
-{{Check}} Change the default systemd target back to graphical (roughly equivalent to run level 5 of init):
+Change the default systemd target back to graphical (roughly equivalent to run level 5 of init):
 <pre>
 # systemctl set-default graphical.target
 </pre>
 
-{{Check}} Reboot. If nothing has gone wrong, we are now using the NVIDIA driver and enjoying flickerless graphics:
+Reboot. If nothing has gone wrong, we are now using the NVIDIA driver and enjoying flickerless graphics:
 <pre>
 # lsmod | grep nvidia 
 nvidia              10540234  39 
