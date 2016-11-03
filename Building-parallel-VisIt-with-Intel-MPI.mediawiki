@@ -32,7 +32,7 @@ export PAR_COMPILER="mpiicc"
     --prefix /pfs/sw/visit/impi
 </pre>
 
-To make VisIt run in parallel, see [http://visitusers.org/index.php?title=Main_Page visitusers.org] article [http://www.visitusers.org/index.php?title=ParallelPorting ParallelPorting].
+To run VisIt in parallel, see the [http://visitusers.org/index.php?title=Main_Page visitusers.org] article [http://www.visitusers.org/index.php?title=ParallelPorting ParallelPorting].
 
 == References ==
 <references />

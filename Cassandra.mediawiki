@@ -1,23 +1,25 @@
-perfSONAR uses cassandra.
+[https://en.wikipedia.org/wiki/Apache_Cassandra Apache Cassandra] is a free and open-source distributed database management system designed to handle large amounts of data across many commodity servers, providing high availability with no single point of failure. Interestingly, the network performance and troubleshooting tool, [http://www.perfsonar.net/ perfSONAR], uses cassandra; although typically perfSONAR runs on a single server.
 
+Let's check the status of the Cassandra ''cluster'' on one of our perfSONAR boxes<ref>[https://docs.datastax.com/en/cassandra/2.1/cassandra/tools/toolsNodetool_r.html The nodetool utility]</ref>:
 <pre>
 # nodetool status
 Failed to connect to '127.0.0.1:7199': Connection refused
 </pre>
+so '''JMX (Java Management Extensions) remote connection''' was not enabled<ref>[https://docs.datastax.com/en/cassandra/2.1/cassandra/operations/ops_monitoring_c.html Monitoring a Cassandra cluster]</ref>.
 
-JMX remote connection is not enabled.
-
-/etc/cassandra/default.conf/cassandra-env.sh, uncomment:
+To enable JMX remote connection, uncomment the following lines in '''/etc/cassandra/default.conf/cassandra-env.sh''':
 <pre>
 JVM_OPTS="$JVM_OPTS -Dcom.sun.management.jmxremote.port=$JMX_PORT"
 JVM_OPTS="$JVM_OPTS -Dcom.sun.management.jmxremote.ssl=false"
 JVM_OPTS="$JVM_OPTS -Dcom.sun.management.jmxremote.authenticate=false"
 </pre>
 
+Restart Cassandra:
 <pre>
 # service cassandra restart
 </pre>
 
+Then we were able to check the status of the Cassandra ''cluster'':
 <pre>
 # nodetool status
 Note: Ownership information does not include topology; for complete information, specify a keyspace
@@ -28,7 +30,9 @@ Status=Up/Down
 --  Address    Load       Owns   Host ID                               Token                                    Rack
 UN  127.0.0.1  101.02 MB  100.0%  d88de376-d087-4ac6-a8e2-2166ae0ad5bd  -9047867919027360828                     rack1
 </pre>
+Unsurprisingly, there is only one node in the ''cluster''.
 
+We can use the Cassandra Query Language shell ('''cqlsh''') to communicate with Cassandra<ref>[https://docs.datastax.com/en/cql/3.1/cql/cql_reference/cqlsh.html cqlsh]<ref>: 
 <pre>
 # cqlsh 
 Connected to Test Cluster at localhost:9160.
@@ -91,3 +95,6 @@ cqlsh:system> select key,host_id from local;
 (1 rows)
 
 </pre>
+
+== References ==
+<references />
