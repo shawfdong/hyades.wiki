@@ -1,3 +1,6 @@
-License type:
+On Hyades, [https://www.allinea.com/products/ddt Allinea DDT] is available for you to debug your C, C++ and Fortran threaded and parallel codes.
 
-Cluster -- for all types of software, up to a defined process count and maximum number of concurrent users. The user interface is locked to one machine (but may still be X-forwarded) but the parallel processes may run on other machines.
+Our license type is '''Cluster''', which means the license is "for all types of software, up to a defined process count and maximum number of concurrent users. The user interface is locked to one machine (but may still be X-forwarded) but the parallel processes may run on other machines."
+
+* [https://www.allinea.com/user-guide/forge/userguide.html Allinea Forge User Guide]
+* [https://www.allinea.com/debugger-videos Debugging video demos and tutorials]
