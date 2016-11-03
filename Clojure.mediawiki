@@ -1,23 +1,11 @@
-Download Clojure:
-<pre>
-# cd /scratch
-# wget http://repo1.maven.org/maven2/org/clojure/clojure/1.7.0/clojure-1.7.0.zip
-</pre>
+[http://clojure.org/ Clojure] is a dialect of the Lisp programming language. Clojure runs on the Java virtual machine, Common Language Runtime, and JavaScript engines.
 
+On Hyades, Clojure 1.7.0 is installed at '''/pfs/sw/java/clojure-1.7.0/''':
 <pre>
+$ cd /scratch
+$ wget http://repo1.maven.org/maven2/org/clojure/clojure/1.7.0/clojure-1.7.0.zip
 $ cd /pfs/sw/java
 $ unzip /scratch/clojure-1.7.0.zip
 </pre>
 
-<pre>
-$ cd /pfs/sw/java/clojure-1.7.0
-$ java -cp clojure-1.7.0.jar clojure.main
-</pre>
-
-== Leiningen ==
-http://leiningen.org/
-
-<pre>
-# wget https://raw.githubusercontent.com/technomancy/leiningen/stable/bin/lein
-# chmod +x lein
-</pre>
+[http://leiningen.org/ Leiningen] is a tool for automating Clojure projects.
