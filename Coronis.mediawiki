@@ -1,4 +1,4 @@
-Coronis (hostname: {{Span|coronis.ucsc.edu}}) is a file server, acquired in January 2015 to expand the storage capacity for the Hyades cluster. Its hardware specifications are as follows:
+Coronis (hostname: '''coronis.ucsc.edu''') is a file server, acquired in January 2015 to expand the storage capacity for the Hyades cluster. Its hardware specifications are as follows:
 * Two quad-core [http://ark.intel.com/products/75787/Intel-Xeon-Processor-E5-2609-v2-10M-Cache-2_50-GHz Intel Xeon E5-2609V2 CPUs] at 2.5GHz
 * 192GB (12 x 16GB) RAM at 1600MHz
 * Two [http://ark.intel.com/products/56563/Intel-SSD-320-Series-120GB-2_5in-SATA-3Gbs-25nm-MLC 120GB Intel 320 Series SSDs]
@@ -26,18 +26,17 @@ Coronis (hostname: {{Span|coronis.ucsc.edu}}) is a file server, acquired in Janu
 
 The goal is to install the latest FreeBSD release on a [https://wiki.freebsd.org/RootOnZFS root ZFS filesystem] to be created on the two Intel SSDs. We'll closely follow the instructions in the FreeBSD wiki article [https://wiki.freebsd.org/RootOnZFS/GPTZFSBoot/9.0-RELEASE Installing FreeBSD 9.0 (or later) Root on ZFS using GPT].
 
-{{Note|Notes:|
+'''Notes:''' 
 # The instructions in [https://wiki.freebsd.org/RootOnZFS/GPTZFSBoot/Mirror Installing FreeBSD Root on ZFS (Mirror) using GPT] are only applicable to FreeBSD 8.x; thus are outdated;
-# There is no support for booting FreeBSD on a ZFS root under [https://wiki.freebsd.org/UEFI UEFI] yet. So we'll boot under legacy BIOS; but we'll use [[wikipedia:GUID_Partition_Table|GPT]] instead of [[wikipedia:Master_boot_record|MBR]].
-}}
+# There is no support for booting FreeBSD on a ZFS root under [https://wiki.freebsd.org/UEFI UEFI] yet. So we'll boot under legacy BIOS; but we'll use [https://en.wikipedia.org/wiki/GUID_Partition_Table GPT] instead of [https://en.wikipedia.org/wiki/Master_boot_record MBR].
 
 === Downloading FreeBSD 10.1 ===
 
 As of January 2015, the latest version of [https://www.freebsd.org/ FreeBSD] is 10.1. We'll use a USB stick to install FreeBSD 10.1 onto Coronis.
 
-{{Item}} Download {{Span|FreeBSD-10.1-RELEASE-amd64-memstick.img}} (the memory stick image of FreeBSD 10.1 for amd64) from ftp://ftp.freebsd.org/pub/FreeBSD/releases/amd64/amd64/ISO-IMAGES/10.1/
+Download '''FreeBSD-10.1-RELEASE-amd64-memstick.img''' (the memory stick image of FreeBSD 10.1 for amd64) from ftp://ftp.freebsd.org/pub/FreeBSD/releases/amd64/amd64/ISO-IMAGES/10.1/
 
-{{Item}} Write the image to a USB stick. On my iMac (running OS X Maverick 10.9), I did the following:
+Write the image to a USB stick. On my iMac (running OS X Maverick 10.9), I did the following:
 <pre>
 $ diskutil list
 $ diskutil umount /dev/disk2s2
@@ -47,13 +46,13 @@ $ sudo dd if=FreeBSD-10.1-RELEASE-amd64-memstick.img of=/dev/disk2 bs=64k
 
 === Creating a bootable ZFS filesystem ===
 
-{{Item}} Boot FreeBSD from the USB stick.
+Boot FreeBSD from the USB stick.
 
-{{Item}} Go through the initial setup as usual<ref>[https://www.freebsd.org/doc/handbook/bsdinstall.html Installing FreeBSD 9.X and Later]</ref>.
+Go through the initial setup as usual<ref>[https://www.freebsd.org/doc/handbook/bsdinstall.html Installing FreeBSD 9.X and Later]</ref>.
 
-{{Item}} When the partitioning dialogue in ''bsdinstall'' comes up, choose the {{Button|Shell}} option.
+When the partitioning dialogue in ''bsdinstall'' comes up, choose the '''Shell''' option.
 
-{{Item}} Create new GPT (GUID Partition Table) on the two Intel SSDs:
+Create new GPT (GUID Partition Table) on the two Intel SSDs:
 <pre>
 # camcontrol devlist | grep -i intel
 <INTEL SSDSA2CW120G3 4PC10362>     at scbus2 target 0 lun 0 (ada0,pass17)
@@ -64,7 +63,7 @@ $ sudo dd if=FreeBSD-10.1-RELEASE-amd64-memstick.img of=/dev/disk2 bs=64k
 # gpart create -s gpt ada1
 </pre>
 
-{{Item}} Add partitions for the boot loader and swap then install the ''protective MBR'' and ''gptzfsboot'' boot loader. All partitions are aligned to 4k for optimal performance with [[wikipedia:Advanced_Format|advanced format]] drives.
+Add partitions for the boot loader and swap then install the ''protective MBR'' and ''gptzfsboot'' boot loader. All partitions are aligned to 4k for optimal performance with [https://en.wikipedia.org/wiki/Advanced_Format advanced format] drives.
 <pre>
 # gpart add -s 222 -a 4k -t freebsd-boot -l boot0 ada0
 # gpart add -s 8g -a 4k -t freebsd-swap -l swap0 ada0
@@ -77,27 +76,25 @@ $ sudo dd if=FreeBSD-10.1-RELEASE-amd64-memstick.img of=/dev/disk2 bs=64k
 # gpart bootcode -b /boot/pmbr -p /boot/gptzfsboot -i 1 ada1
 </pre>
 
-{{Note|Note:|
-The Intel 320 Series SSDs don't appear to be ''advanced format'' drives:
+'''Note:''' The Intel 320 Series SSDs don't appear to be ''advanced format'' drives:
 <pre>
 # camcontrol identify ada0 | grep "sector size"
 sector size           logical 512, physical 512, offset 0
 </pre>
 but using a 4k sector size probably doesn't hurt.
-}}
 
-{{Item}} Ensure ZFS uses the correct block size (value of 9 means 512 bytes sector size and value of 12 means 4096 bytes sector size): 
+Ensure ZFS uses the correct block size (value of 9 means 512 bytes sector size and value of 12 means 4096 bytes sector size): 
 <pre>
 # sysctl vfs.zfs.min_auto_ashift=12
 vfs.zfs.min_auto_ashift: 9 -> 12
 </pre>
 
-{{item}} Load the necessary kernel modules:
+Load the necessary kernel modules:
 <pre>
 # kldload zfs
 </pre>
 
-{{Item}} Create the ZFS pool:
+Create the ZFS pool:
 <pre>
 # zpool create -o altroot=/mnt -O canmount=off -m none zroot mirror /dev/gpt/disk0 /dev/gpt/disk1
 </pre>
@@ -105,7 +102,7 @@ This will create a zpool called ''zroot'' which will not be mounted. This zpool 
 
 ===  Installing FreeBSD to the ZFS filesystem ===
 
-{{Item}} Create ZFS filesystem hierarchy:
+Create ZFS filesystem hierarchy:
 <pre>
 # zfs set checksum=fletcher4 zroot
 # zfs set atime=off zroot
@@ -137,20 +134,20 @@ This will create a zpool called ''zroot'' which will not be mounted. This zpool 
 # chmod 1777 /mnt/var/tmp
 </pre>
 
-{{Note|Notes:|
+'''Notes:''' 
 # The ''fletcher4'' checksum algorithm is more robust than the old default fletcher2 algorithm.
 # Set atime off to avoid writing a metadata change every time a file is accessed, a serious performance penalty.
 # Compression may be set to on, off, lzjb, gzip, gzip-N (where N is an integer from 1 (fastest) to 9 (best compression ratio); gzip is equivalent to gzip-6).
 # On FreeBSD 8.4 and 9.2 or later, lz4 compression is also supported, providing the best trade-off (significantly faster compression and decompression with moderately higher compression ratios).
-# During installation, the new root file system is mounted under {{Span|/mnt}}.
-}}
+# During installation, the new root file system is mounted under '''/mnt'''.
 
-{{Item}} Set the dataset to boot from:
+
+Set the dataset to boot from:
 <pre>
 # zpool set bootfs=zroot/ROOT/default zroot
 </pre>
 
-{{Item}} Add the swap devices to fstab, so that they will automatically show up when the system starts:
+Add the swap devices to fstab, so that they will automatically show up when the system starts:
 <pre>
 # cat << EOF > /tmp/bsdinstall_etc/fstab
 # Device        Mountpoint  FStype  Options  Dump  Pass#
@@ -159,13 +156,13 @@ This will create a zpool called ''zroot'' which will not be mounted. This zpool 
 EOF
 </pre>
 
-{{Item}} Once all of the ZFS filesystems have been created, type {{Span|exit}} in the shell and proceed with the installation as normal. When prompted to 'Choose the services you would like to be started at boot', I chose {{Span|sshd}}, {{Span|ntpd}}, {{Span|powerd}}, {{Span|dumpdev}}.
+Once all of the ZFS filesystems have been created, type '''exit''' in the shell and proceed with the installation as normal. When prompted to 'Choose the services you would like to be started at boot', I chose '''sshd''', '''ntpd''', '''powerd''', '''dumpdev'''.
 
-{{Item}} Once the installation is complete, choose {{Button|Exit}} from the main menu.
+Once the installation is complete, choose '''Exit''' from the main menu.
 
-{{Item}} The next dialogue will offer the option to 'open a shell in the new system to make any final manual modifications'. Select {{Button|Yes}}.
+The next dialogue will offer the option to 'open a shell in the new system to make any final manual modifications'. Select '''Yes'''.
 
-{{Item}} Configure ZFS:
+Configure ZFS:
 <pre> 
 # mount -t devfs devfs /dev
 # echo 'zfs_enable="YES"' >> /etc/rc.conf
@@ -173,23 +170,23 @@ EOF
 # echo "sysctl vfs.zfs.min_auto_ashift=12" >> /etc/sysctl.conf
 </pre>
 
-{{Item}} Set read only on /var/empty, which is supposed to be empty at all times:
+Set read only on /var/empty, which is supposed to be empty at all times:
 <pre>
 # zfs set readonly=on zroot/var/empty
 </pre>
 
-{{Item}} To finish the installation, exit the shell, remove the USB stick and choose the {{Button|Reboot}} option from the next dialogue.
+To finish the installation, exit the shell, remove the USB stick and choose the '''Reboot''' option from the next dialogue.
 
 == Creating ZFS filesystems on the SAS HDDs ==
 
 The next step was to create ZFS filesystems on the 61 4TB SAS hard drives, among which 16 are controlled by a [http://www.lsi.com/products/host-bus-adapters/pages/lsi-sas-9207-8i.aspx LSI SAS 9207-8i Host Bus Adapter] and 45 by a [http://www.lsi.com/products/host-bus-adapters/pages/lsi-sas-9207-8e.aspx LSI SAS 9207-8e Host Bus Adapter].
 
-{{Item}} List all drives:
+List all drives:
 <pre>
 # camcontrol devlist
 </pre>
 
-{{Item}} Create a zpool on on the 61 4TB SAS hard drives:
+Create a zpool on on the 61 4TB SAS hard drives:
 <pre>
 # zpool create -m none zang \
     raidz1 da1 da2 da3 da4 da5 da6 da7 da8 da9 da10 da11 da12 da13 da14 da15 \
@@ -198,13 +195,14 @@ The next step was to create ZFS filesystems on the 61 4TB SAS hard drives, among
     raidz1 da46 da47 da48 da49 da50 da51 da52 da53 da54 da55 da56 da57 da58 da59 da60 \
     spare da0
 </pre>
-'''Note'''
+
+'''Notes:'''
 # Here I created 4 ''raidz1'' VDEVs (virtual devices), each on 15 physical hard drives<ref>[https://pthree.org/2012/12/04/zfs-administration-part-i-vdevs/ ZFS Administration - VDEVs]</ref>
 # I then created a ''zpool'' that stripes the 4 ''raidz1'' VDEVs
 # I used a physical hard drive as ''hot spare''
 # This setup should strike reasonable balance between IOPS performance and usable space<ref>[http://blog.delphix.com/matt/2014/06/06/zfs-stripe-width/ ZFS RAIDZ stripe width]</ref>
 
-{{Item}} Create a ZFS filesystem:
+Create a ZFS filesystem:
 <pre>
 # zfs set checksum=fletcher4 zang
 # zfs set atime=off zang
@@ -214,7 +212,7 @@ The next step was to create ZFS filesystems on the 61 4TB SAS hard drives, among
 
 == Network Configuration ==
 
-{{Item}} Add the following stanza to {{Span|/etc/rc.conf}}:
+Add the following stanza to '''/etc/rc.conf''':
 <pre>
 hostname="coronis.ucsc.edu"
 ifconfig_ix0="inet 128.114.126.228 netmask 255.255.255.224"
@@ -223,7 +221,7 @@ ifconfig_igb0="inet 10.6.7.4 netmask 255.255.0.0"
 defaultrouter="128.114.126.238"
 </pre>
 
-{{Item}} Apply the settings to the networking system:
+Apply the settings to the networking system:
 <pre>
 # /etc/rc.d/netif restart && /etc/rc.d/routing restart
 </pre>
@@ -231,32 +229,32 @@ defaultrouter="128.114.126.238"
 == NFS ==
 === Configuring NFS Server ===
 
-{{Item}} To enable starting NFS server at boot time, add these options to /etc/rc.conf<ref>[http://www.freebsd.org/doc/handbook/network-nfs.html FreeBSD Handbook - Network File System (NFS)]</ref>:
+To enable starting NFS server at boot time, add these options to /etc/rc.conf<ref>[http://www.freebsd.org/doc/handbook/network-nfs.html FreeBSD Handbook - Network File System (NFS)]</ref>:
 <pre>
 rpcbind_enable="YES"
 nfs_server_enable="YES"
 nfs_server_flags="-u -t -n 256"
 </pre>
-Ambrosia will serve NFS in both UDP and TCP transports using 256 daemons ({{Span|nfsd -u -t -n 256}}).
+Ambrosia will serve NFS in both UDP and TCP transports using 256 daemons ('''nfsd -u -t -n 256''').
 
-{{Item}} Start the NFS server:
+Start the NFS server:
 <pre>
 # service nfsd start
 </pre>
 
 === Exporting the ZFS filesystems over NFS ===
 
-The goal was to export the ZFS filesystem, {{Span|/export/zang}}, over NFS to both of the private subnets in the Hyades cluster:
+The goal was to export the ZFS filesystem, '''/export/zang''', over NFS to both of the private subnets in the Hyades cluster:
 # to private GbE subnet 10.6.0.0/16, with ''root_squash''
 # to private 10GbE subnet 10.7.0.0/16, with ''no_root_squash''
 
-One can use the {{Span|zfs set sharenfs}} command to export ZFS filesystems over NFS. However, there is no ''clean'' way to export a ZFS filesystem to 2 subnets using the command. I use the following hack.
+One can use the '''zfs set sharenfs''' command to export ZFS filesystems over NFS. However, there is no ''clean'' way to export a ZFS filesystem to 2 subnets using the command. I use the following hack.
 
-{{Item}} Export the ZFS filesystems to the private 10GbE subnet:
+Export the ZFS filesystems to the private 10GbE subnet:
 <pre>
 # zfs set sharenfs="-maproot=root -network=10.7.0.0/16" zang/default
 </pre>
-which produced the following {{Span|/etc/zfs/exports}}:
+which produced the following '''/etc/zfs/exports''':
 <pre>
 # !!! DO NOT EDIT THIS FILE MANUALLY !!!
 
@@ -264,11 +262,11 @@ which produced the following {{Span|/etc/zfs/exports}}:
 </pre>
 The shares are instantaneously exported to the private 10GbE subnet, with ''no_root_squash'' (''-maproot=root''). There is no need to reload/restart ''mountd''.
 
-{{Item}} Manually create {{Span|/etc/exports}}:
+Manually create '''/etc/exports''':
 <pre>
 /export/zang	-maproot=nobody -network=10.6.0.0/16 
 </pre>
-The shares will be exported to the private GbE subnet, with ''root_squash'' (''-maproot=nobody''). However, to make the change to take effect immediately, we have to force ''mountd'' to reread {{Span|/etc/exports}}:
+The shares will be exported to the private GbE subnet, with ''root_squash'' (''-maproot=nobody''). However, to make the change to take effect immediately, we have to force ''mountd'' to reread '''/etc/exports''':
 <pre>
 # service mountd onereload
 </pre>
@@ -289,7 +287,7 @@ The combination of ZFS and NFS stresses the ZIL to the point that performance fa
 
 === Linux NFS clients ===
 
-On FreeBSD, the NFS file locking daemon, {{Span|rpc.lockd}}, provides monitored and unmonitored file and record locking services in an NFS environment. It typically operates in conjunction with {{Span|rpc.statd}}, to monitor the status of hosts requesting locks. Those 2 daemons are optional, and disabled by default. Note that a sane NFS server requires at least 3 services running: rpcbind, mountd and nfsd.
+On FreeBSD, the NFS file locking daemon, '''rpc.lockd''', provides monitored and unmonitored file and record locking services in an NFS environment. It typically operates in conjunction with '''rpc.statd''', to monitor the status of hosts requesting locks. Those 2 daemons are optional, and disabled by default. Note that a sane NFS server requires at least 3 services running: rpcbind, mountd and nfsd.
 
 We use the '''noatime,nosuid,nolock''' option to mount ''/export/zang'' on Linux:
 <pre>
@@ -307,12 +305,12 @@ Combined with the defaults, the above command results in the following mount opt
 
 We run the PF firewall on Coronis<ref>[https://www.freebsd.org/doc/handbook/firewalls-pf.html FreeBSD Handbook - PF]</ref>.
 
-{{Item}} To configure the system to start PF at boot time, add the following to {{Span|/etc/rc.conf}}: 
+To configure the system to start PF at boot time, add the following to '''/etc/rc.conf''': 
 <pre>
 pf_enable="YES"
 </pre>
 
-{{Item}} Create PF rulesets in {{Span|/etc/pf.conf}}:
+Create PF rulesets in '''/etc/pf.conf''':
 <pre>
 # Options
 ext_if = "ix0" # macro for external interface
@@ -350,19 +348,19 @@ pass in on $ext_if inet proto tcp to any port ssh \
 pass inet proto icmp icmp-type echoreq
 </pre>
 
-{{Item}} Start the firewall:
+Start the firewall:
 <pre>
 # service pf start
 </pre>
 
-{{Item}} Add the following lines to {{Span|/etc/crontab}}:
+Add the following lines to '''/etc/crontab''':
 <pre>
 #
 # Remove <bruteforce> table entries in PF that have not been referenced for a day
 10      1       *       *       *       root    pfctl -t bruteforce -T expire 86400
 </pre>
 
-{{Item}} Restart {{Span|crond}}:
+Restart '''crond''':
 <pre>
 # service cron start
 </pre>
@@ -370,7 +368,7 @@ pass inet proto icmp icmp-type echoreq
 == Maintenance ==
 === SSH ===
 
-{{Item}} To disable password authentication in SSH, use the following options to {{Span|/etc/ssh/sshd_config}}:
+To disable password authentication in SSH, use the following options to '''/etc/ssh/sshd_config''':
 <pre>
 PasswordAuthentication no
 ChallengeResponseAuthentication no
@@ -383,7 +381,7 @@ and restart ''sshd'':
 
 === freebsd-update ===
 
-{{Item}} Applying Security Patches<ref>[https://www.freebsd.org/doc/handbook/updating-upgrading-freebsdupdate.html FreeBSD Handbook - Updating and Upgrading FreeBSD]</ref>
+Applying Security Patches<ref>[https://www.freebsd.org/doc/handbook/updating-upgrading-freebsdupdate.html FreeBSD Handbook - Updating and Upgrading FreeBSD]</ref>
 <pre>
 # freebsd-update fetch
 # freebsd-update install
@@ -394,18 +392,18 @@ and restart ''sshd'':
 
 We upgraded Coronis to FreeBSD 10.2 in Nov 2015.
 
-{{Item}} Upgrade Coronis from FreeBSD 10.1 to FreeBSD 10.2:
+Upgrade Coronis from FreeBSD 10.1 to FreeBSD 10.2:
 <pre>
 # freebsd-update -r 10.2-RELEASE upgrade
 # freebsd-update install
 </pre>
 
-{{Item}} Reboot the machine:
+Reboot the machine:
 <pre>
 # shutdown -r now
 </pre>
 
-{{Item}} Restart ''freebsd-update'':
+Restart ''freebsd-update'':
 <pre>
 # freebsd-update install
 </pre>
