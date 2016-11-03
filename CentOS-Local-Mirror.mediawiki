@@ -1,1 +1,1 @@
-http://wiki.centos.org/HowTos/CreateLocalMirror
+We created a local mirror for CentOS 6 at [http://pleiades.ucsc.edu/centos/], by following the instructions at [http://wiki.centos.org/HowTos/CreateLocalMirror Creating Local Mirrors for Updates or Installs].

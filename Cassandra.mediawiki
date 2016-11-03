@@ -32,7 +32,7 @@ UN  127.0.0.1  101.02 MB  100.0%  d88de376-d087-4ac6-a8e2-2166ae0ad5bd  -9047867
 </pre>
 Unsurprisingly, there is only one node in the ''cluster''.
 
-We can use the Cassandra Query Language shell ('''cqlsh''') to communicate with Cassandra<ref>[https://docs.datastax.com/en/cql/3.1/cql/cql_reference/cqlsh.html cqlsh]<ref>: 
+We can use the Cassandra Query Language shell ('''cqlsh''') to communicate with Cassandra<ref>[https://docs.datastax.com/en/cql/3.1/cql/cql_reference/cqlsh.html cqlsh]</ref>: 
 <pre>
 # cqlsh 
 Connected to Test Cluster at localhost:9160.
