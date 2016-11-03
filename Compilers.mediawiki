@@ -1,4 +1,4 @@
+On Hyades, the following compiler suites are available:
 * [[Intel Compilers]]
 * [[PGI Compilers]]
 * [[GCC]] (GNU Compiler Collection)
-* [[LLVM]]
