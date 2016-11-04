@@ -35,7 +35,7 @@ The driver installation performed earlier, as described in [[CUDA on CentOS 7]],
 # ./NVIDIA-Linux-x86_64-340.32.run -x
 </pre>
 
-2. Create a directory '''/usr/src/<module>-<module-version>'''
+2. Create a directory /usr/src/''module''-''module-version''
 <pre>
 # mkdir /usr/src/nvidia-340.32
 </pre>
