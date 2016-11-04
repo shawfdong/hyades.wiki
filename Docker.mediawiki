@@ -2,20 +2,20 @@
 
 == Installing Docker on CentOS 7 ==
 
-We'll install Docket on my CentOS 7 box<ref>[https://docs.docker.com/installation/centos/ Installing Docker on CentOS]</ref>.
+We'll install and test Docket on my CentOS 7 box<ref>[https://docs.docker.com/installation/centos/ Installing Docker on CentOS]</ref>.
 
-{{Item}} Make sure firewalld is disabled and iptables is enabled:
+Make sure firewalld is disabled and iptables is enabled:
 <pre>
 # systemctl status firewalld
 # systemctl status iptables
 </pre>
 
-{{Item}} Install Docker:
+Install Docker:
 <pre>
 # yum -y install docker
 </pre>
 
-{{Item}} Enable and start the Docker daemon:
+Enable and start the Docker daemon:
 <pre>
 # systemctl status docker.service
 docker.service - Docker Application Container Engine
@@ -27,7 +27,7 @@ docker.service - Docker Application Container Engine
 # systemctl start docker.service
 </pre>
 
-{{Item}} Get the latest CentOS image:
+Get the latest CentOS image:
 <pre>
 # docker pull centos
 
@@ -38,7 +38,7 @@ docker.io/centos    latest              fd44297e2ddb        6 days ago          
 docker.io/centos    centos7             fd44297e2ddb        6 days ago          215.7 MB
 </pre>
 
-{{Item}} Test the CentOS image:
+Test the CentOS image:
 <pre>
 # docker run -i -t centos /bin/bash
 [root@6935ebd5e6c9 /]# ls
@@ -60,7 +60,7 @@ Linux 6935ebd5e6c9 3.10.0-229.1.2.el7.x86_64 #1 SMP Fri Mar 27 03:04:26 UTC 2015
        valid_lft forever preferred_lft forever
 </pre>
 
-Docker takes advantage of {{Span|namespaces}} to provide the isolated workspace called {{Span|container}}<ref>[https://docs.docker.com/introduction/understanding-docker/ Understanding Docker]</ref>. On the host:
+Docker takes advantage of '''namespaces''' to provide the isolated workspace called '''container'''<ref>[https://docs.docker.com/introduction/understanding-docker/ Understanding Docker]</ref>. On the host:
 <pre>
 # ip a
 ...
