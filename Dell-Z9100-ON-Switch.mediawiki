@@ -1,6 +1,6 @@
 The Dell Networking Z9100-ON is a 10/25/40/50/100GbE top-of rack (ToR) fixed switch purpose-built for applications in high-performance data center and computing environments<ref>[http://pleiades.ucsc.edu/doc/dell/network/Dell-Networking-Z9100-spec-sheet.pdf Dell Networking Z9100-ON Spec Sheet]</ref>. Dell Z9100-ON is based on the Broadcom Tomahawk ASIC ([https://www.broadcom.com/products/Switching/Data-Center/BCM56960-Series BCM56960])<ref>[http://www.theplatform.net/2015/04/23/dell-strikes-first-cuts-deep-with-tomahawk-switches/ Dell Strikes First, Cuts Deep With Tomahawk Switches]</ref>. It has 32x 100GbE (QSFP28) ports and 2x 10GbE (SFP+) ports. The total full duplex throughput of the switch is 6.4 Tbps.
 
-Dell Networking Z9100-ON seems to be running [[wikipedia:Dell_Networking_Operating_System|DNOS]] (Dell Networking Operating System ) 9.x, which is a further development of the [[wikipedia:FTOS|FTOS]] (Force10 Operating System).
+Dell Networking Z9100-ON seems to be running [https://en.wikipedia.org/wiki/Dell_Networking_Operating_System DNOS] (Dell Networking Operating System ) 9.x, which is a further development of the [https://en.wikipedia.org/wiki/FTOS FTOS] (Force10 Operating System).
 <pre>
 #show version
 Dell Real Time Operating System Software
@@ -71,7 +71,7 @@ Dell(conf-if-fo-1/30/1)#no shutdown
 Dell(conf-if-fo-1/30/1)#mtu 9416
 Dell(conf-if-fo-1/30/1)#end
 </pre>
-Note that the interface has changed from {{Span|hundredGigE 1/30}} to {{Span|fortyGigE 1/30/1}}; and the '''MTU''' (Max Frame Size) is set to 9416 for jumbo frame. 
+Note that the interface has changed from '''hundredGigE 1/30''' to '''fortyGigE 1/30/1'''; and the '''MTU''' (Max Frame Size) is set to 9416 for jumbo frame. 
 
 We can split a 100GbE (QSFP28) port to 4x 25GbE (SFP28) ports, using a QSFP28 to 4xSFP28 breakout cable, e.g.:
 <pre>
@@ -84,7 +84,7 @@ Warning: Enabling Quad mode on stack-unit 1 port 20. Please verify whether the c
 [confirm yes/no]:yes
 Quad mode is enabled on stack-unit 1 port 20
 </pre>
-then the interface {{Span|hundredGigE 1/20}} is turned to 4 interfaces: {{Span|twentyFiveGigE 1/20/1}} &ndash; {{Span|twentyFiveGigE 1/20/4}}.
+then the interface '''hundredGigE 1/20''' is turned to 4 interfaces: '''twentyFiveGigE 1/20/1''' &ndash; '''twentyFiveGigE 1/20/4'''.
 
 ==See Also ==
 * [http://pleiades.ucsc.edu/doc/dell/network/force10-s6000_Service_Manual.pdf Dell Configuration Guide for the S6000 System 9.7]
