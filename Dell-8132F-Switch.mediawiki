@@ -25,7 +25,7 @@ console#show running-config
 </pre>
 
 == '''VLAN''' ==
-[[Huawei_S6700_Switches#VLANs|VLAN 3076]] is the ''Management Plane'' of the [[Huawei Universal Distributed Storage]]. For a detailed guide on how to configure VLAN on Dell 8132F, see '''Chapter 37: VLAN Command''' of ''Dell PowerConnect 8024/8132/8164 Series Systems CLI Reference Guide''<ref>[http://pleiades.ucsc.edu/doc/dell/network/PowerConnect8100_Reference_Guide.pdf Dell PowerConnect 8024/8132/8164 Series Systems CLI Reference Guide]</ref>.
+[[Huawei-S6700-Switches#VLANs|VLAN 3076]] is the ''Management Plane'' of the [[Huawei Universal Distributed Storage]]. For a detailed guide on how to configure VLAN on Dell 8132F, see '''Chapter 37: VLAN Command''' of ''Dell PowerConnect 8024/8132/8164 Series Systems CLI Reference Guide''<ref>[http://pleiades.ucsc.edu/doc/dell/network/PowerConnect8100_Reference_Guide.pdf Dell PowerConnect 8024/8132/8164 Series Systems CLI Reference Guide]</ref>.
 <pre>
 console#configure
 console(config)#vlan 3076

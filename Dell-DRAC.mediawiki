@@ -1,7 +1,7 @@
-[[wikipedia:Dell_DRAC|DRAC]] (Dell Remote Access Controller) is an interface card on [[Dell PowerEdge]] servers which provides out-of-band management facilities. The DRAC interface is based on the [[IPMI]] (Intelligent Platform Management Interface) 2.0 standard. DRAC has its own processor, memory, network connection, and access to the system bus. DRAC provides more integration with the hardware and offers more features than a generic IPMI implementation.
+[https://en.wikipedia.org/wiki/Dell_DRAC DRAC] (Dell Remote Access Controller) is an interface card on [[Dell PowerEdge]] servers which provides out-of-band management facilities. The DRAC interface is based on the [[IPMI]] (Intelligent Platform Management Interface) 2.0 standard. DRAC has its own processor, memory, network connection, and access to the system bus. DRAC provides more integration with the hardware and offers more features than a generic IPMI implementation.
 
 == DRAC 5 ==
-DRAC 5 is an optional hardware controller for [[Dell_PowerEdge#Generation_9|Dell PowerEdge Generation 9]] servers<ref>[http://www.dell.com/downloads/global/power/ps3q06-20060118-McGary.pdf Exploring the DRAC 5]</ref>. However, [[Pleiades]] doesn't have a DRAC 5 integrated:
+DRAC 5 is an optional hardware controller for [[Dell-PowerEdge#Generation_9|Dell PowerEdge Generation 9]] servers<ref>[http://www.dell.com/downloads/global/power/ps3q06-20060118-McGary.pdf Exploring the DRAC 5]</ref>. However, [[Pleiades]] doesn't have a DRAC 5 integrated:
 <pre>
 # ipmitool fru
 ...
@@ -22,7 +22,7 @@ Manufacture Date : Sat Apr 28 05:00:00 2007
 </pre>
 
 == iDRAC 6 ==
-On [[Dell_PowerEdge#Generation_11|Dell PowerEdge Generation 11]] servers, the DRAC version is iDRAC 6 (the '''i''' stands for integrated). The iDRAC6 operates independently from the server’s CPU and operating system. iDRAC with [http://en.community.dell.com/techcenter/systems-management/w/wiki/lifecycle-controller Lifecycle Controller] technology, enables administrators to manage the iDRAC via command line and perform system firmware backups to embedded storage on the iDRAC<ref>[http://en.community.dell.com/techcenter/systems-management/w/wiki/4357.idrac6-home iDRAC6]</ref>.
+On [[Dell-PowerEdge#Generation_11|Dell PowerEdge Generation 11]] servers, the DRAC version is iDRAC 6 (the '''i''' stands for integrated). The iDRAC6 operates independently from the server’s CPU and operating system. iDRAC with [http://en.community.dell.com/techcenter/systems-management/w/wiki/lifecycle-controller Lifecycle Controller] technology, enables administrators to manage the iDRAC via command line and perform system firmware backups to embedded storage on the iDRAC<ref>[http://en.community.dell.com/techcenter/systems-management/w/wiki/4357.idrac6-home iDRAC6]</ref>.
 
 To install the iDRAC6 Command Interface (RACADM utility)<ref>[http://pleiades.ucsc.edu/doc/dell/openmanage/RACADM_Command_Line_Reference_Guide_for_iDRAC6.pdf RACADM Command Line Reference Guide for iDRAC6 1.95, iDRAC6 3.5, and CMC 3.2]</ref>:
 <pre>
@@ -30,7 +30,7 @@ To install the iDRAC6 Command Interface (RACADM utility)<ref>[http://pleiades.uc
 </pre>
 
 == iDRAC 7 ==
-iDRAC7 with [http://en.community.dell.com/techcenter/systems-management/w/wiki/lifecycle-controller Lifecycle Controller] 2 is an embedded device, running Linux and Busybox, on [[Dell_PowerEdge#Generation_12|Dell PowerEdge Generation 12]] servers<ref>[http://en.community.dell.com/techcenter/systems-management/w/wiki/7526.idrac7-home iDRAC7]</ref>. iDRAC7 with Lifecycle Controller technology allows administrators to monitor, manage, update, troubleshoot and remediate Dell servers from any location &mdash; without the use of agents. We have no license, and no need, for '''iDRAC Enterprise'''; we use exclusively the standard '''iDRAC express''' on all the [[Dell_PowerEdge#Generation_12|Dell PowerEdge Generation 12]] '''R''' servers in the Hyades cluster. In November 2015, we upgraded the firmware of iDRAC 7 to version {{Span|2.10.10.10}} on all [[Dell_PowerEdge#Generation_12|Dell PowerEdge Generation 12]] '''R''' servers in the Hyades cluster.
+iDRAC7 with [http://en.community.dell.com/techcenter/systems-management/w/wiki/lifecycle-controller Lifecycle Controller] 2 is an embedded device, running Linux and Busybox, on [[Dell_PowerEdge#Generation_12|Dell PowerEdge Generation 12]] servers<ref>[http://en.community.dell.com/techcenter/systems-management/w/wiki/7526.idrac7-home iDRAC7]</ref>. iDRAC7 with Lifecycle Controller technology allows administrators to monitor, manage, update, troubleshoot and remediate Dell servers from any location &mdash; without the use of agents. We have no license, and no need, for '''iDRAC Enterprise'''; we use exclusively the standard '''iDRAC express''' on all the [[Dell-PowerEdge#Generation_12|Dell PowerEdge Generation 12]] '''R''' servers in the Hyades cluster. In November 2015, we upgraded the firmware of iDRAC 7 to version '''2.10.10.10''' on all [[Dell-PowerEdge#Generation_12|Dell PowerEdge Generation 12]] '''R''' servers in the Hyades cluster.
 
 Here are the iDRAC7 defaults<ref>[http://www.dell.com/support/article/us/en/04/SLN114824/EN How to setup and manage your iDRAC7 and Lifecycle Controller for Dell PowerEdge 12G servers]</ref>:
 * Username = root
