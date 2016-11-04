@@ -1,22 +1,22 @@
-In this article, we document how we installed GridFTP client tools on [[hyades]], in order to facilitate large [[Data_Transfer|data transfer]] between Hyades and other Supercomputing centers.
+In this article, we document how we installed GridFTP client tools on [[hyades]], in order to facilitate large [[Data Transfer]] between Hyades and other Supercomputing centers.
 
 == Find out what packages to be installed ==
 
-{{Item}} On a test CentOS 6 system, set it up to use the Globus RPM repository<ref>[http://toolkit.globus.org/toolkit/docs/5.2/5.2.5/admin/install/#install-bininst Globus Toolkit - Installing from Native Linux Packages]</ref>: 
+On a test CentOS 6 system, set it up to use the Globus RPM repository<ref>[http://toolkit.globus.org/toolkit/docs/5.2/5.2.5/admin/install/#install-bininst Globus Toolkit - Installing from Native Linux Packages]</ref>: 
 <pre>
 # rpm -hUv http://www.globus.org/ftppub/gt5/5.2/5.2.5/installers/repo/Globus-5.2.stable-config.centos-6-1.noarch.rpm
 </pre>
 
-{{Item}} Install Globus client tools:
+Install Globus client tools:
 <pre>
 # yum install globus-data-management-client
 </pre>
 
-{{Span|globus-data-management-client}} is a meta package. This step will tell us all its dependencies: 
+'''globus-data-management-client''' is a meta package. This step will tell us all its dependencies: 
 <pre>
- ========================================================================================================================
+
  Package                                   Arch               Version                  Repository                  Size
-========================================================================================================================
+
 Installing:
  globus-data-management-client             x86_64             5.2.2-1gt                Globus-Updates             2.4 k
 Installing for dependencies:
@@ -49,23 +49,23 @@ Installing for dependencies:
 
 All the dependencies, with the exception of ''globus-data-management-client'' itself, are available in [https://fedoraproject.org/wiki/EPEL EPEL] repo, which we maintain a local mirror on [[Pleiades]].
 
-{{Item}} Similarly, we find out that the package ''myproxy'' depends upon ''myproxy-libs'', ''voms'' & ''voms-clients''.
+Similarly, we find out that the package ''myproxy'' depends upon ''myproxy-libs'', ''voms'' & ''voms-clients''.
 
-{{Item}} We can now safely remove those Globus packages from our test system.
+We can now safely remove those Globus packages from our test system.
 
 == Build a new Rocks distribution ==
 
-{{Item}} Copy those dependent RPM packages from our [http://pleiades.ucsc.edu/epel/6/ local EPEL repo] to {{Span|/export/rocks/install/contrib/6.1/x86_64/RPMS/}} on [[Hyades]]<ref>[http://central6.rocksclusters.org/roll-documentation/base/6.1/customization-adding-packages.html Rocks - Adding Packages to Compute Nodes]</ref>.
+Copy those dependent RPM packages from our [http://pleiades.ucsc.edu/epel/6/ local EPEL repo] to '''/export/rocks/install/contrib/6.1/x86_64/RPMS/''' on [[Hyades]]<ref>[http://central6.rocksclusters.org/roll-documentation/base/6.1/customization-adding-packages.html Rocks - Adding Packages to Compute Nodes]</ref>.
 
-{{Item}} Download the meta package ''globus-data-management-client'':
+Download the meta package ''globus-data-management-client'':
 <pre>
 # cd export/rocks/install/contrib/6.1/x86_64/RPMS/
 # wget http://www.globus.org/ftppub/gt5/5.2/stable/packages/rpm/centos/6/x86_64/globus-data-management-client-5.2.2-1.el6.x86_64.rpm
 </pre>
 
-{{Item}} Globus toolkit requires up-to-date openssl. Copy the latest openssl & openssl-devel packages from our [http://pleiades.ucsc.edu/centos/6/ local CentOS repo] to {{Span|/export/rocks/install/contrib/6.1/x86_64/RPMS/}} on [[Hyades]].
+Globus toolkit requires up-to-date openssl. Copy the latest openssl & openssl-devel packages from our [http://pleiades.ucsc.edu/centos/6/ local CentOS repo] to '''/export/rocks/install/contrib/6.1/x86_64/RPMS/''' on [[Hyades]].
 
-{{Item}} Build a new Rocks distribution:
+Build a new Rocks distribution:
 <pre>
 # cd /export/rocks/install
 # rocks create distro
