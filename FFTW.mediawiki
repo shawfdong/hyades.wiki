@@ -1,13 +1,13 @@
 == Build FFTW with MPI ==
 
-{{Item}} [http://www.fftw.org/download.html Download] the latest stable release of FFTW:
+[http://www.fftw.org/download.html Download] the latest stable release of FFTW:
 <pre>
 $ cd /scratch/
 $ wget http://www.fftw.org/fftw-3.3.4.tar.gz
 $ tar xvfz fftw-3.3.4.tar.gz
 </pre>
 
-{{Item}} Configure FFTW 3.3.4<ref>[http://www.fftw.org/doc/FFTW-MPI-Installation.html FFTW - FFTW MPI Installation]</ref><ref>[http://fftw.org/doc/Installation-on-Unix.html FFTW - Installation on Unix]</ref>:
+Configure FFTW 3.3.4<ref>[http://www.fftw.org/doc/FFTW-MPI-Installation.html FFTW - FFTW MPI Installation]</ref><ref>[http://fftw.org/doc/Installation-on-Unix.html FFTW - Installation on Unix]</ref>:
 <pre>
 $ export CC=icc
 $ export F77=ifort
@@ -16,23 +16,26 @@ $ ./configure --enable-mpi --enable-avx --prefix=/pfs/sw/parallel/impi_intel/fft
 </pre>
 '''Note''' I didn't enable the FFTW threads library. Please let me know if you need the FFTW threads library.
 
-{{Item}} Compile and install FFTW 3.3.4 with MPI:
+Compile and install FFTW 3.3.4 with MPI:
 <pre>
 $ make
 $ make install
 </pre>
 
 == Using FFTW with MPI ==
-FFTW 3.3.4 with MPI is installed at {{Span|/pfs/sw/parallel/impi_intel/fftw-3.3.4|color=blue}} on Hyades. To facilitate the usage of FFTW with MPI, I've created a [[module]] {{Span|fftw}} to set up environment for the FFTW library<ref>[https://gcc.gnu.org/onlinedocs/gcc-4.8.4/gcc/Environment-Variables.html Environment Variables Affecting GCC]</ref>. '''Note''' the environment variable {{Span|FPATH}} sets the path for include and module files for Intel Fortran Compiler.
+FFTW 3.3.4 with MPI is installed at '''/pfs/sw/parallel/impi_intel/fftw-3.3.4''' on Hyades. To facilitate the usage of FFTW with MPI, I've created a [[module]] '''fftw''' to set up environment for the FFTW library<ref>[https://gcc.gnu.org/onlinedocs/gcc-4.8.4/gcc/Environment-Variables.html Environment Variables Affecting GCC]</ref>.
 
-{{Item}} To display information about the module:
+'''Note''' the environment variable '''FPATH''' sets the path for include and module files for Intel Fortran Compiler.
+
+To display information about the module:
 <pre>
 $ module show fftw
 </pre>
 
-{{Item}} To load the module:
+To load the module:
 <pre>
 $ module load fftw
 </pre>
+
 == References ==
 <references />
