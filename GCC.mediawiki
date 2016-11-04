@@ -1,7 +1,6 @@
-== GCC 4.8.4 ==
-
+Note:
 <pre>
-configure: error: Building GCC requires GMP 4.2+, MPFR 2.4.0+ and MPC 0.8.0+.
+Building GCC requires GMP 4.2+, MPFR 2.4.0+ and MPC 0.8.0+.
 Try the --with-gmp, --with-mpfr and/or --with-mpc options to specify
 their locations.  Source code for these libraries can be found at
 their respective hosting sites as well as at
@@ -12,9 +11,7 @@ make sure that you have installed both the libraries and the header
 files.  They may be located in separate packages.
 </pre>
 
-
-https://gcc.gnu.org/mirrors.html
-
+== GCC 4.8.4 ==
 <pre>
 $ tar xvfj gcc-4.8.4.tar.bz2 
 $ cd gcc-4.8.4
