@@ -73,9 +73,9 @@ Here we collect and tabulate the default values of selected kernel parameters th
 
 == /boot/loader.conf ==
 
-The file [https://www.freebsd.org/cgi/man.cgi?query=loader.conf&sektion=5 loader.conf] contains descriptive information on bootstrapping the system. Through it one can specify the kernel to be booted, parameters to be passed to it, and additional modules to be loaded. The defaults are specified in {{Span|/boot/defaults/loader.conf}}.
+The file [https://www.freebsd.org/cgi/man.cgi?query=loader.conf&sektion=5 loader.conf] contains descriptive information on bootstrapping the system. Through it one can specify the kernel to be booted, parameters to be passed to it, and additional modules to be loaded. The defaults are specified in '''/boot/defaults/loader.conf'''.
 
-{{Item}} /boot/loader.conf for [[Ambrosia]] (running FreeBSD 9.3):
+/boot/loader.conf for [[Ambrosia]] (running FreeBSD 9.3):
 <pre>
 kern.ipc.nmbclusters=262144
 kern.ipc.nmbjumbop=262144
@@ -89,7 +89,7 @@ cc_htcp_load="YES"
 zfs_load="YES"
 </pre>
 
-{{Item}} /boot/loader.conf for [[Coronis]] (running FreeBSD 10.1):
+/boot/loader.conf for [[Coronis]] (running FreeBSD 10.1):
 <pre>
 # H-TCP optimized congestion control algorithm for high speed networks with high latency
 cc_htcp_load="YES"
@@ -98,15 +98,15 @@ zfs_load="YES"
 
 '''Note''':
 # The default values for parameters controlling the memory buffers '''mbufs''' and '''mbuf''' clusters in FreeBSD 9.x are too low and must be adjusted
-# One can run {{Span|netstat -m}} to show statistics on memory buffers
-# The default [[wikipedia:TCP_congestion-avoidance_algorithm|TCP congestion-avoidance algorithm]] in FreeBSD is TCP New Reno.
-# CUBIC and [[wikipedia:H-TCP|HTCP]] are better congestion control algorithms. We'll use HTCP, so we load the kernel module {{Span|cc_htcp.ko}} on system startup.
+# One can run '''netstat -m''' to show statistics on memory buffers
+# The default [https://en.wikipedia.org/wiki/TCP_congestion-avoidance_algorithm TCP congestion-avoidance algorithm] in FreeBSD is TCP New Reno.
+# CUBIC and [https://en.wikipedia.org/wiki/H-TCP HTCP] are better congestion control algorithms. We'll use HTCP, so we load the kernel module '''cc_htcp.ko''' on system startup.
 
 == /etc/sysctl.conf ==
 
 The file [https://www.freebsd.org/cgi/man.cgi?query=sysctl.conf&sektion=5 sysctl.conf] is read in when the system goes into multi-user mode to set default settings for the kernel. It is the primary tuning & optimization file for FreeBSD.
 
-{{Item}} /etc/sysctl.conf for [[Ambrosia]] (running FreeBSD 9.3):
+/etc/sysctl.conf for [[Ambrosia]] (running FreeBSD 9.3):
 <pre>
 # $FreeBSD: releng/9.3/etc/sysctl.conf 112200 2003-03-13 18:43:50Z mux $
 #
@@ -141,7 +141,7 @@ net.route.netisr_maxqlen=2048
 # net.bpf.optimize_writers=1
 </pre>
 
-{{Item}} /etc/sysctl.conf for [[Coronis]] (running FreeBSD 10.1):
+/etc/sysctl.conf for [[Coronis]] (running FreeBSD 10.1):
 <pre>
 # $FreeBSD: releng/10.1/etc/sysctl.conf 112200 2003-03-13 18:43:50Z mux $
 #
