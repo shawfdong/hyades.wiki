@@ -1,9 +1,12 @@
 [https://en.wikipedia.org/wiki/Basic_Linear_Algebra_Subprograms BLAS] (Basic Linear Algebra Subprograms) are a set of low-level subroutines that perform common linear algebra operations such as copying, vector scaling, vector dot products, linear combinations, and matrix multiplication. BLAS are used as a building block in higher-level math programming languages and libraries, including [[LAPACK]], NumPy and R.
 
 BLAS functionality is divided into three levels: 1, 2 and 3<ref>[http://www.netlib.org/blas/ BLAS (Basic Linear Algebra Subprograms)]</ref><ref>[http://www.netlib.org/lapack/lug/node145.html Quick Reference Guide to the BLAS]</ref>.
-; Level 1 : vector-vector operations that are linear ''(O(n))'' in data and linear ''(O(n))'' in work.
-; Level 2 : matrix-vector operations that are quadratic ''(O(n<sup>2</sup>))'' in data and quadratic ''(O(n<sup>2</sup>))'' in work.
-; Level 3 : operations that are quadratic ''(O(n<sup>2</sup>))'' in data and cubic ''(O(n<sup>3</sup>))'' in work.
+; Level 1 
+: vector-vector operations that are linear ''(O(n))'' in data and linear ''(O(n))'' in work.
+; Level 2 
+: matrix-vector operations that are quadratic ''(O(n<sup>2</sup>))'' in data and quadratic ''(O(n<sup>2</sup>))'' in work.
+; Level 3 
+: operations that are quadratic ''(O(n<sup>2</sup>))'' in data and cubic ''(O(n<sup>3</sup>))'' in work.
 
 Each BLAS and LAPACK routine comes in several versions, one for each precision (data type). The first letter of the subprogram name indicates the precision used:
 {|

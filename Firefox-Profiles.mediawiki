@@ -4,7 +4,7 @@ Here we describe how to create and manage profiles in Firefox.
 
 To create a new profile, we first start the Profile Manager of Firefox.
  
-{{Note|Before we start the Profile Manager, Firefox must be completely closed.}}
+'''Note:''' Before we start the Profile Manager, Firefox must be completely closed.
 
 On a Mac, run the following in a '''Terminal''' window:
 <pre>
@@ -18,11 +18,11 @@ On a 64-bit Windows machine, run the following in a '''CMD''' window:
 
 == Create a profile ==
 
-1. Click {{Button|Create Profile...}} in the Profile Manager, to start the Create Profile Wizard. 
+1. Click '''Create Profile...''' in the Profile Manager, to start the Create Profile Wizard. 
 
-2. Click {{Button|Next}} and enter the name of the profile (e.g., ''maia'').
+2. Click '''Next''' and enter the name of the profile (e.g., ''maia'').
 
-3. To create the new profile, click {{Button|Done}}.
+3. To create the new profile, click '''Done'''.
 
 4. Start the Profile Manager again, and make sure "Use the selected profile without asking at startup" is '''unchecked'''. In the future, Firefox will always launch the Profile Manager, and prompt us for the profile to use each time we start Firefox.
 
