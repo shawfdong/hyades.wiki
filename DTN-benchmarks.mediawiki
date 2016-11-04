@@ -33,7 +33,7 @@ Here we mostly benchmark the IO performance of ''/data''. The partition is almos
 
 == dd ==
 
-{{Check}} We start with the humble '''dd''':<ref>[https://romanrm.net/dd-benchmark How to use dd to benchmark your disk or CPU?]</ref>
+We start with the humble '''dd''':<ref>[https://romanrm.net/dd-benchmark How to use dd to benchmark your disk or CPU?]</ref>
 
 <pre>
 $ cd /data/shaw
@@ -50,7 +50,7 @@ The number here is a bit off the mark:
 # We get the same result after we drop caches<ref>[http://linux-mm.org/Drop_Caches Drop Caches]</ref> as well
 # Perhaps the inflated number is due to the non-volatile cache on the RAID controller?
 
-{{Check}} Next we run ''dd'' with the option ''conv=fdatasync'', which will cause ''dd'' to physically write output file data before finishing:
+Next we run ''dd'' with the option ''conv=fdatasync'', which will cause ''dd'' to physically write output file data before finishing:
 <pre>
 $ rm 10GB 
 $ dd if=/dev/zero of=10GB bs=1M count=10240 conv=fdatasync
@@ -60,7 +60,7 @@ $ dd if=/dev/zero of=10GB bs=1M count=10240 conv=fdatasync
 </pre>
 The number is lower, but still exceeds the rated speed of SAS 2.0!
 
-{{Check}} We also run ''dd'' with the option ''oflag=dsync'', which will cause ''dd'' to use synchronized I/O for data:
+We also run ''dd'' with the option ''oflag=dsync'', which will cause ''dd'' to use synchronized I/O for data:
 <pre>
 $ rm 10GB 
 $ dd if=/dev/zero of=10GB bs=1M count=10240 oflag=dsync
@@ -70,7 +70,7 @@ $ dd if=/dev/zero of=10GB bs=1M count=10240 oflag=dsync
 </pre>
 Now the number is below the rated speed of SAS 2.0. However, the number may be artificially too low, because in this mode ''dd'' syncs every megabyte (''bs'').
 
-{{Check}} Raising bs to 1GB may give a slightly more accurate number:
+Raising bs to 1GB may give a slightly more accurate number:
 <pre>
 # echo 3 > /proc/sys/vm/drop_caches
 $ dd if=/dev/zero of=10GB bs=1G count=10 oflag=dsync
@@ -188,7 +188,7 @@ A few quick notes:
 # The block sequential write speed is 1139579 KB/s = 1.09 GB/s, in line with the number given by ''dd'' with the option ''conv=fdatasync''.
 # The block sequential rewrite speed is 423197 KB/s = 413 GB/s, in line with the number given by ''dd'' with the option ''oflag=dsync''.
 # Sequential read and write speeds are about the same.
-# The partition delivers 632 [[wikipedia:IOPS|IOPS]] (''Random Seeks'' in the table). By comparison, a 10,000 SAS drive has ~140 IOPS; and an SSD has more than 5,000 IOPS.
+# The partition delivers 632 [https://en.wikipedia.org/wiki/IOPS IOPS] (''Random Seeks'' in the table). By comparison, a 10,000 SAS drive has ~140 IOPS; and an SSD has more than 5,000 IOPS.
 
 == IOzone ==
 
