@@ -61,7 +61,7 @@ If it works, you can make it permanent (to survive reboots), by running:
 </pre>
 
 == Globus ==
-It is only befitting to have [http://toolkit.globus.org/toolkit/ Globus Toolkit] installed on the ''Data Transfer Node''. The Globus endpoint name for dtn is {{Span|ucsc#dtn}}. For more details, see [[Globus on dtn]].
+It is only befitting to have [http://toolkit.globus.org/toolkit/ Globus Toolkit] installed on the ''Data Transfer Node''. The Globus endpoint name for dtn is '''ucsc#dtn'''. For more details, see [[Globus on dtn]].
 
 == References ==
 <references />
