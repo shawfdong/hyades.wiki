@@ -1,11 +1,11 @@
-[[wikipedia:Dynamic_Kernel_Module_Support|DKMS]] (Dynamic Kernel Module Support) is a software framework used to generate Linux kernel modules whose sources do not generally reside in the Linux kernel source tree. DKMS enables kernel device drivers to be automatically rebuilt when a new kernel is installed. RPM package for DKMS is available in the EPEL7 repo.
+[https://en.wikipedia.org/wiki/Dynamic_Kernel_Module_Support DKMS] (Dynamic Kernel Module Support) is a software framework used to generate Linux kernel modules whose sources do not generally reside in the Linux kernel source tree. DKMS enables kernel device drivers to be automatically rebuilt when a new kernel is installed. RPM package for DKMS is available in the EPEL7 repo.
 
-{{Check}} Download the newest version of ''epel-release'' for EL7 from https://fedoraproject.org/wiki/EPEL, and install it:
+Download the newest version of ''epel-release'' for EL7 from https://fedoraproject.org/wiki/EPEL, and install it:
 <pre>
 # rpm -ivh epel-release-7-0.2.noarch.rpm
 </pre>
 
-{{Check}} Install DKMS:
+Install DKMS:
 <pre>
 # yum -y install dkms
 </pre>
@@ -25,11 +25,11 @@ ExecStart=/bin/sh -c 'dkms autoinstall --verbose --kernelver $(uname -r)'
 WantedBy=multi-user.target
 </pre>
 
-{{Check}} Ensure that the ''kernel-devel'' package is installed.
+Ensure that the ''kernel-devel'' package is installed.
 
-{{Check}} The driver installation performed earlier, as described in [[CUDA on CentOS 7]], appears to have installed 2 kernel modules in /lib/modules/$(uname -r)/kernel/drivers/video/: '''nvidia.ko''' and '''nvidia-uvm.ko'''. The installer has also copied the source code of the modules to /usr/src/nvidia-340.32/; so we don't have to perform those chores ourselves!
+The driver installation performed earlier, as described in [[CUDA on CentOS 7]], appears to have installed 2 kernel modules in /lib/modules/$(uname -r)/kernel/drivers/video/: '''nvidia.ko''' and '''nvidia-uvm.ko'''. The installer has also copied the source code of the modules to /usr/src/nvidia-340.32/; so we don't have to perform those chores ourselves!
 
-{{Note|In case we do it from scratch|
+'''Note:''' In case we do it from scratch:
 1. Extract the contents of NVDIA driver installer:
 <pre>
 # ./NVIDIA-Linux-x86_64-340.32.run -x
@@ -44,7 +44,6 @@ WantedBy=multi-user.target
 <pre>
 # cp -r NVIDIA-Linux-x86_64-340.32/kernel/* /usr/src/nvidia-340.32/
 </pre>
-}}
 
 Even better, NVIDIA provides a '''dkms.conf''' file, so we don't have to write one ourselves!
 <pre>
@@ -63,7 +62,7 @@ MAKE[0]+="; make -C uvm module KERNEL_UNAME=${kernelver} KBUILD_EXTMOD=${dkms_tr
 CLEAN+="; make -C uvm clean"
 </pre>
 
-{{Check}} We do, however, need to add the modules to the DKMS tree:
+We do, however, need to add the modules to the DKMS tree:
 <pre>
 # dkms add -m nvidia -v 340.32
 </pre>

@@ -93,4 +93,3 @@ then the interface '''hundredGigE 1/20''' is turned to 4 interfaces: '''twentyFi
 == References ==
 <references />
 
-[[Category:Network]]
