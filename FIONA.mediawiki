@@ -37,7 +37,7 @@ Here are the hardware specifications for the FIONA box at UCSC.
 03:00.0 Ethernet controller: Mellanox Technologies MT27520 Family [ConnectX-3 Pro]
 05:00.0 Ethernet controller: Mellanox Technologies MT27520 Family [ConnectX-3 Pro]
 </pre>
-On Linux, the Mellanox ConnectX-3 Pro EN adapters use the {{Span|mlx4_en}} kernel module (Mellanox ConnectX HCA Ethernet driver), which depends on {{Span|mlx4_core}} (Mellanox ConnectX HCA low-level driver)<ref>[http://www.mellanox.com/related-docs/user_manuals/ConnectX-3_Pro_Ethernet_Single_and_Dual_QSFP+_Port_Adapter_Card_User_Manual.pdf ConnectX-3 Pro Ethernet Single and Dual QSFP+ Port Adapter Card User Manual]</ref>.
+On Linux, the Mellanox ConnectX-3 Pro EN adapters use the '''mlx4_en''' kernel module (Mellanox ConnectX HCA Ethernet driver), which depends on '''mlx4_core''' (Mellanox ConnectX HCA low-level driver)<ref>[http://www.mellanox.com/related-docs/user_manuals/ConnectX-3_Pro_Ethernet_Single_and_Dual_QSFP+_Port_Adapter_Card_User_Manual.pdf ConnectX-3 Pro Ethernet Single and Dual QSFP+ Port Adapter Card User Manual]</ref>.
 
 The UCSD folks maintain a shared [https://drive.google.com/folderview?id=0B6zARRqlkyjvfnJONUQ3RTY5MlNkTHR3UWlkQ3Q5ZlZmLW5ESjJjV2M2Q3kycy1jZU5zMkk&usp=sharing Google Drive folder] for the FIONA project.
 
