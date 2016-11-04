@@ -1,8 +1,8 @@
 [http://en.community.dell.com/techcenter/systems-management/w/wiki/1760.openmanage-server-administrator-omsa Dell OpenManage Server Administrator] (OMSA) is a software agent that provides a comprehensive, one-to-one systems management solution for Dell servers in two ways:
 * Web browser-based graphical user interface (GUI)
-* Command Line Interface (CLI) through the operating system ({{Span|omreport / omconfig}}).
+* Command Line Interface (CLI) through the operating system ('''omreport / omconfig''').
 
-OMSA, [[Dell_OpenManage_Deployment_Toolkit|DTK]] & [[IPMI]] tools offer somewhat overlapping functionalities. One should choose the best tool for each specific task.
+OMSA, [[Dell-OpenManage-Deployment-Toolkit|DTK]] & [[IPMI]] tools offer somewhat overlapping functionalities. One should choose the best tool for each specific task.
 
 OMSA can be downloaded from [http://en.community.dell.com/techcenter/systems-management/w/wiki/1760.openmanage-server-administrator-omsa#OM82Download OMSA v8.2 Download]; or it can be installed from the [http://linux.dell.com/repo/hardware/omsa.html Dell Linux Repository] (see [[XFS#Dell_OpenManage|Dell OpenManage]]).
 
