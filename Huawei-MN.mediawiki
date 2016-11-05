@@ -15,7 +15,7 @@
 
 The 4x Gigabit Network Interfaces are '''eth0''' &ndash; '''eth3'''; and the 2x 10-Gigabit Network Interface are '''eth4''' & '''eth5'''.
 
-{{Item}} The 2x GbE NICs, eth0 & eth1, are bonded together into a ''channel bonding interface'' '''bondinstall''':
+The 2x GbE NICs, eth0 & eth1, are bonded together into a ''channel bonding interface'' '''bondinstall''':
 <pre>
 # cat /etc/sysconfig/network/ifcfg-bondinstall 
 BONDING_MASTER='yes'
@@ -30,7 +30,7 @@ USERCONTROL='no'
 </pre>
 which was only used during the initial installation of MN using INU4Win; but otherwise serves no purpose in UDS's operation.
 
-{{Item}} The 2x 10GbE NICs, eth4 & eth5, are bonded together into '''bond0''':
+The 2x 10GbE NICs, eth4 & eth5, are bonded together into '''bond0''':
 <pre>
 # cat /etc/sysconfig/network/ifcfg-bond0       
 BONDING_MASTER='yes'
@@ -44,7 +44,7 @@ STARTMODE='auto'
 USERCONTROL='no'
 </pre>
 
-{{Item}} A VLAN interface '''vlan3076''' is then created on bond0:
+A VLAN interface '''vlan3076''' is then created on bond0:
 <pre>
 # cat /etc/sysconfig/network/ifcfg-vlan3076 
 BOOTPROTO='static'
@@ -53,7 +53,7 @@ STARTMODE='auto'
 USERCONTROL='no'
 </pre>
 
-{{Item}} A bridge interface '''br2''' is then created on vlan3076:
+A bridge interface '''br2''' is then created on vlan3076:
 <pre>
 # cat /etc/sysconfig/network/ifcfg-br2 
 BOOTPROTO='static'
@@ -84,18 +84,18 @@ USERCONTROL='no'
 
 == Other Services ==
 
-{{Item}} Apache HTTP server, which serves the '''HealthCheck''' report and the documentation for the '''HealthCheck''' tool (in /UDS/Tools/healthcheck/report) :
+Apache HTTP server, which serves the '''HealthCheck''' report and the documentation for the '''HealthCheck''' tool (in /UDS/Tools/healthcheck/report) :
 <pre>
 http://mn/hcheck/
 </pre>
 
-{{Item}} vsftpd (very secure FTP daemon), presumably for installation of nodes via FTP
+vsftpd (very secure FTP daemon), presumably for installation of nodes via FTP
 
-{{Item}} [[wikipedia:BitTorrent_tracker|BitTorrent tracker]], presumably to speed up the installation of the nodes
+[https://en.wikipedia.org/wiki/BitTorrent_tracker BitTorrent tracker], presumably to speed up the installation of the nodes
 
-{{Item}} [http://ganglia.sourceforge.net/ Ganglia] Monitoring Daemon (gmond)
+[http://ganglia.sourceforge.net/ Ganglia] Monitoring Daemon (gmond)
 
-{{Item}} WatchDog (in /opt/galax/gcs/watchdog):
+WatchDog (in /opt/galax/gcs/watchdog):
 <pre>
 java -Ddecryptjar.path=/opt/galax/gcs/watchdog -Dclass.name=com.huawei.galax.gcs.watchdog.Main \
   -classpath /usr/java/jdk1.6.0_24/jre/bin:/opt/galax/gcs/watchdog/lib/Galax-config.jar:/opt/galax/gcs/watchdog/lib/commons-lang-2.6.jar:/opt/galax/gcs/watchdog/lib/dom4j-1.6.1.jar:/opt/galax/gcs/watchdog/lib/galax-decrypt.jar:/opt/galax/gcs/watchdog/lib/init.jar:/opt/galax/gcs/watchdog/lib/jaxen-1.1.1.jar:/opt/galax/gcs/watchdog/lib/jfig-1.5.2.jar:/opt/galax/gcs/watchdog/lib/log4j-1.2.15.jar:/opt/galax/gcs/watchdog/lib/postgresql-8.3-605.jdbc4.jar:/opt/galax/gcs/watchdog/lib/slf4j-api-1.6.1.jar:/opt/galax/gcs/watchdog/lib/slf4j-log4j12-1.6.1-selffix.jar \
@@ -110,9 +110,9 @@ and by both ''/etc/rc.d/rc3.d/S13watchdog'' and ''cron''.
 
 Cron also starts the following services (see ''/etc/crontab''):
 
-{{Item}} OMS agent (in /usr/galax/oms), which appears to be a  Ganglia plugin.
+OMS agent (in /usr/galax/oms), which appears to be a  Ganglia plugin.
 
-{{Item}} [http://zookeeper.apache.org/ ZooKeeper] (in /opt/sod/zookeeper):
+[http://zookeeper.apache.org/ ZooKeeper] (in /opt/sod/zookeeper):
 <pre>
 java -Dzookeeper.log.dir=/opt/sod/zookeeper \
   -Dzookeeper.root.logger=INFO,ROLLINGFILE,SYSLOG \
