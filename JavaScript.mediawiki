@@ -1,8 +1,8 @@
 JavaScript is not a classical language, but a prototypal language. In Javascript, there is no class; objects inherit directly from other objects. Here we use the [http://nodejs.org/api/repl.html REPL (Read-Eval-Print-Loop)] of [http://nodejs.org/ node.js] to help us understand some of JavaScript's confusing features.
 
-{{Check}} Except simple types, all values, including functions, are ''objects''. Objects in JavaScript are mutable keyed collections; simple types are immutable.
+Except simple types, all values, including functions, are ''objects''. Objects in JavaScript are mutable keyed collections; simple types are immutable.
 
-{{Check}} '''Object''' is a function ''object'' whose name is ''Object''. What a mouthful! It is a ''constructor'', intended be used with the '''new''' prefix. By convention, constructors are kept in variables with a capitalized name.
+'''Object''' is a function ''object'' whose name is ''Object''. What a mouthful! It is a ''constructor'', intended be used with the '''new''' prefix. By convention, constructors are kept in variables with a capitalized name.
 <pre>
 > Object
 [Function: Object]
@@ -10,7 +10,7 @@ JavaScript is not a classical language, but a prototypal language. In Javascript
 'function'
 </pre>
 
-{{Check}} Every object is linked to a prototype object from which it can inherit properties. All objects created from object literals are linked to '''Object.prototype''', an object that comes standard with JavaScript. '''Object.prototype''' is an empty object to start with.
+Every object is linked to a prototype object from which it can inherit properties. All objects created from object literals are linked to '''Object.prototype''', an object that comes standard with JavaScript. '''Object.prototype''' is an empty object to start with.
 <pre>
 > Object.prototype
 {}
@@ -38,7 +38,7 @@ undefined
 'bar'
 </pre>
 
-{{Check}} '''Function''' is a ''function'' object whose name is ''Function''. It is a ''constructor'' as well.
+'''Function''' is a ''function'' object whose name is ''Function''. It is a ''constructor'' as well.
 <pre>
 > Function
 [Function: Function]
@@ -46,7 +46,7 @@ undefined
 'function'
 </pre>
 
-{{Check}} Function objects are linked to '''Function.prototype''', which is itself linked to '''Object.prototype'''. '''Function.prototype''' is a ''function'' whose name is ''Empty''.
+Function objects are linked to '''Function.prototype''', which is itself linked to '''Object.prototype'''. '''Function.prototype''' is a ''function'' whose name is ''Empty''.
 <pre>
 > Function.prototype
 [Function: Empty]
@@ -70,7 +70,7 @@ undefined
 'qux'
 </pre>
 
-{{Check}} Every function object is also created with a '''prototype''' property. Its value is an object with a '''constructor''' property whose value is the function. This is distinct from the hidden link to '''Function.prototype'''.
+Every function object is also created with a '''prototype''' property. Its value is an object with a '''constructor''' property whose value is the function. This is distinct from the hidden link to '''Function.prototype'''.
 <pre>
 > empty_function.prototype
 {}
@@ -98,7 +98,7 @@ true
 [Function: String]
 </pre>
 
-{{Check}} Add a '''create''' method to the '''Object''' function:
+Add a '''create''' method to the '''Object''' function:
 <syntaxhighlight lang="javascript">
 if (typeof Object.create !== 'function') {
      Object.create = function (o) {
@@ -109,7 +109,7 @@ if (typeof Object.create !== 'function') {
 }
 </syntaxhighlight>
 
-{{Check}} Add a '''method''' method to the '''Function.prototype''':
+Add a '''method''' method to the '''Function.prototype''':
 <syntaxhighlight lang="javascript">
 Function.prototype.method = function (name, func) {
     if (!this.prototype[name]) {
@@ -132,7 +132,7 @@ Function.prototype.method = function (name, func) {
 1
 </pre>
 
-{{Check}} Pseudoclassical pattern: JavaScript is conflicted about its prototypal nature. Its prototype mechanism is obscured by some complicated syntactic business that looks vaguely classical. Instead of having objects inherit directly from other objects, an unnecessary level of indirection is inserted such that objects are produced by constructor functions.
+Pseudoclassical pattern: JavaScript is conflicted about its prototypal nature. Its prototype mechanism is obscured by some complicated syntactic business that looks vaguely classical. Instead of having objects inherit directly from other objects, an unnecessary level of indirection is inserted such that objects are produced by constructor functions.
 
 <syntaxhighlight lang="javascript">
 var Mammal = function (name) {
@@ -185,7 +185,7 @@ undefined
 undefined
 </pre>
 
-{{Warn|Note that it is the constructor function, not the object itself, that has the property prototype.}} However,
+'''Note''' that it is the constructor function, not the object itself, that has the property prototype. However,
 <pre>
 > myMammal.__proto__
 { get_name: [Function], says: [Function] }
@@ -201,7 +201,7 @@ undefined
   get_name: [Function] }
 </pre>
 
-{{Check}} Equality
+Equality
 <pre>
 > 5 == '5'
 true

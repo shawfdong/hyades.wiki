@@ -78,7 +78,6 @@ To change to dedicated:
 # ipmitool raw 0x30 0x24 2
 </pre>
 
-
 We don't need the ''ipmi'' service running any more. Let's stop it:
 <pre>
 # service ipmi stop
