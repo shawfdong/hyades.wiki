@@ -1,18 +1,18 @@
-The [[wikipedia:Intelligent_Platform_Management_Interface|Intelligent Platform Management Interface (IPMI)]] is a set of computer interface specifications for an autonomous computer subsystem that provides management and monitoring capabilities independently of the host system's CPU, firmware (BIOS or UEFI) and operating system. IPMI defines a set of interfaces used by system administrators for out-of-band management of computer systems and monitoring of their operation.
+The [https://en.wikipedia.org/wiki/Intelligent_Platform_Management_Interface Intelligent Platform Management Interface (IPMI)] is a set of computer interface specifications for an autonomous computer subsystem that provides management and monitoring capabilities independently of the host system's CPU, firmware (BIOS or UEFI) and operating system. IPMI defines a set of interfaces used by system administrators for out-of-band management of computer systems and monitoring of their operation.
 
-{{Check}} Start the ''ipmi'' service:
+Start the ''ipmi'' service:
 <pre>
 # service ipmi start
 </pre>
 
-{{Check}} ''ipmitool'' is a utility for controlling IPMI-enabled devices:
+''ipmitool'' is a utility for controlling IPMI-enabled devices:
 <pre>
 # man ipmitool
 # ipmitool help
 # ipmitool delloem help
 </pre>
 
-{{Check}} Configure LAN interface:
+Configure LAN interface:
 <pre>
 # ipmitool lan set help
 # ipmitool lan set 1 ipaddr 10.x.x.x
@@ -22,19 +22,19 @@ The [[wikipedia:Intelligent_Platform_Management_Interface|Intelligent Platform M
 # ipmitool lan set 1 snmp xxxxxxxx
 </pre>
 
-{{Check}} Configure user:
+Configure user:
 <pre>
 # ipmitool user help
 # ipmitool user set password 2 xxxxxxxx
 </pre>
 
-{{Check}} Set the LCD mode and user-defined string:
+Set the LCD mode and user-defined string:
 <pre>
 # ipmitool delloem lcd help
 # ipmitool delloem lcd set mode userdefined $(hostname -s)
 </pre>
 
-{{Check}} Set the NIC selection mode for IPMI:
+Set the NIC selection mode for IPMI:
 <pre>
 # ipmitool delloem lan help
 # ipmitool delloem lan get
@@ -60,7 +60,8 @@ To change the NIC selection mode to ''dedicated'':
 # ipmitool delloem lan set dedicated
 </pre>
 
-{{Note|ipmitool raw|
+'''Note''' ipmitool raw:
+
 To check if the current DRAC is shared or dedicated.
 <pre>
 # ipmitool raw 0x30 0x25
@@ -76,22 +77,22 @@ To change to dedicated:
 <pre>
 # ipmitool raw 0x30 0x24 2
 </pre>
-}}
 
-{{Check}} We don't need the ''ipmi'' service running any more. Let's stop it:
+
+We don't need the ''ipmi'' service running any more. Let's stop it:
 <pre>
 # service ipmi stop
 </pre>
 
-{{Check}} Now we can control the system remotely, via the IPMI-over-LAN interface. For example:
+Now we can control the system remotely, via the IPMI-over-LAN interface. For example:
 <pre>
 # ipmitool -I lanplus -U root -E -H 10.x.x.x power status
 # ipmitool -I lanplus -U root -E -H 10.x.x.x sel list
 </pre>
 
-On every [[wikipedia:Dell_DRAC|Dell Remote Access Controller (DRAC)]], the default ADMINISTRATOR username is '''root''', and its default password is '''calvin'''. On every Supermicro Baseboard Management Controller (BMC), the default ADMINISTRATOR username is '''ADMIN''', and its default password is '''ADMIN'''.
+On every [https://en.wikipedia.org/wiki/Dell_DRAC Dell Remote Access Controller (DRAC)], the default ADMINISTRATOR username is '''root''', and its default password is '''calvin'''. On every Supermicro Baseboard Management Controller (BMC), the default ADMINISTRATOR username is '''ADMIN''', and its default password is '''ADMIN'''.
 
-{{Check}} To change the ADMINISTRATOR password on a Supermicro remotely via the IPMI-over-LAN interface:
+To change the ADMINISTRATOR password on a Supermicro remotely via the IPMI-over-LAN interface:
 <pre>
 # ipmitool -I lanplus -U ADMIN -H 10.x.x.x user list 1 
 Password: 
@@ -106,12 +107,12 @@ ID  Name	     Callin  Link Auth	IPMI Msg   Channel Priv Limit
 </pre>
 
 == IPMI on FreeBSD ==
-{{Check}} Install ''ipmitool'':
+Install ''ipmitool'':
 <pre>
 # pkg install ipmitool
 </pre>
 
-{{Check}} Load the ''ipmi'' kernel module:
+Load the ''ipmi'' kernel module:
 <pre>
 # kldload ipmi
 
@@ -127,12 +128,12 @@ Id Refs Address            Size     Name
  8    1 0xffffffff81e51000 ba8      smbus.ko
 </pre>
 
-{{Check}} Configure LAN interface:
+Configure LAN interface:
 <pre>
 # ipmitool lan set 1 ipaddr 10.x.x.x
 </pre>
 
-{{Check}} Unload the ''ipmi'' kernel module:
+Unload the ''ipmi'' kernel module:
 <pre>
 # kldunload ipmi
 </pre>

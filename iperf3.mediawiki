@@ -92,7 +92,7 @@ Next we enabled [[Jumbo Frame]] on the Linux hosts and the Dell 8132 10GbE switc
 CPU Utilization: local/sender 52.2% (0.4%u/51.8%s), remote/receiver 48.5% (0.7%u/47.8%s)
 </pre>
 
-'''Note''' VLAN & Direct Connection
+'''Note''' on VLAN vs. Direct Connection:
 
 Neither of the following had any noticeable impact on TCP bandwidth:
 * Assigning the switch ports to a VLAN;
@@ -108,7 +108,8 @@ On the FreeBSD host (ambrosia), we tuned kernel parameters for TCP/IP as describ
 CPU Utilization: local/sender 0.0% (0.2%u/58.1%s), remote/receiver 38.7% (0.8%u/38.0%s)
 </pre>
 
-'''Note''' TCP Segmentation Offload (TSO)
+'''Note''' on TCP Segmentation Offload (TSO):
+
 Due to [http://lists.freebsd.org/pipermail/freebsd-net/2014-February/037967.html a device driver bug for the Intel 10GbE adapter] in FreeBSD, we may have to turn tso off:
 <pre>
 # ifconfig ix1 -tso
