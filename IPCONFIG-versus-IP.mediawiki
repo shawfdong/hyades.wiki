@@ -10,9 +10,7 @@ BUGS
        only the first 8 bytes of Infiniband address are displayed.
 </pre>
 
-ip works with Linux 2.2. It is modern and united beyond including the functions of the tools route and arp .
-
-Here are some of probably the most used ifconfig - / route calls and their ip counterparts:
+Here are some of the most widely used '''ifconfig''' / '''route''' calls and their '''ip''' counterparts:
 
 {| class="wikitable"
 ! Task !! ifconfig / route !! ip
@@ -32,9 +30,7 @@ Here are some of probably the most used ifconfig - / route calls and their ip co
 | Set default route || route add default gw [IP] eth0 || ip route add default via [IP]
 |}
 
-ip can of course still a lot more - at times to name a few examples:
+'''ip''' can of course do still a lot more, to name a few examples:
 * Enable / Disable MTU and promiscuous mode
 * Configure multicasting and VLANs
 * Manage ARP tables
-
-[[Category:Network]]
