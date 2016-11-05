@@ -1,10 +1,10 @@
 == Preliminaries ==
-{{Item}} Add user {{Span|dong}} to group {{Span|hadoop}}:
+Add user '''dong''' to group '''hadoop''':
 <pre>
 [root@hyades ~]# usermod -G hadoop dong
 </pre>
 
-{{Item}} Start Hadoop daemons on the [[GPU nodes]]:
+Start Hadoop daemons on the GPU nodes:
 <pre>
 [root@gpu-1 ~]# su - hduser
 [hduser@gpu-1 ~]$ start-dfs.sh
@@ -12,13 +12,13 @@
 [hduser@gpu-1 ~]$ mr-jobhistory-daemon.sh start historyserver
 </pre>
 
-{{Item}} Create a directory {{Span|/user}} in HDFS:
+Create a directory '''/user''' in HDFS:
 <pre>
 [hduser@gpu-1 ~]$ hdfs dfs -mkdir /user                        
 [hduser@gpu-1 ~]$ hdfs dfs -chmod 1777 /user
 </pre>
 
-{{Item}} Create user {{Span|dong}}'s home directory in HDFS:
+Create user '''dong''''s home directory in HDFS:
 <pre>
 [dong@gpu-1 ~]$ module load hadoop
 [dong@gpu-1 ~]$ hdfs dfs -mkdir -p /user/dong
@@ -38,19 +38,19 @@ The following commands are equivalent:
 == Hadoop MapReduce ==
 Hadoop MapReduce is a software framework for easily writing applications which process vast amounts of data (multi-terabyte data-sets) in-parallel on large clusters (thousands of nodes) of commodity hardware in a reliable, fault-tolerant manner. A MapReduce ''job'' usually splits the input data-set into independent chunks which are processed by the map tasks in a completely parallel manner. The framework sorts the outputs of the maps, which are then input to the reduce tasks. Typically both the input and the output of the job are stored in a file-system. The framework takes care of scheduling tasks, monitoring them and re-executes the failed tasks<ref>[http://hadoop.apache.org/docs/r2.5.2/hadoop-mapreduce-client/hadoop-mapreduce-client-core/MapReduceTutorial.html MapReduce Tutorial]</ref>.
 
-Here we demonstrate how to run Hadoop MapReduce applications on the 8 [[GPU nodes]] Hadoop cluster.
+Here we demonstrate how to run Hadoop MapReduce applications on the 8 GPU nodes Hadoop cluster.
 
-{{Item}} Make sure the {{Span|hadoop}} module is loaded:
+Make sure the '''hadoop''' module is loaded:
 <pre>
 [dong@gpu-1 ~]$ module load hadoop
 </pre>
-which, among other things, defines the environment variable {{Span|HADOOP_CLASSPATH}}:
+which, among other things, defines the environment variable '''HADOOP_CLASSPATH''':
 <pre>
 HADOOP_CLASSPATH=/usr/java/latest/lib/tools.jar
 </pre>
 which is required to compile Java Hadoop programs.
 
-{{Item}} Create the input directory in HDFS:
+Create the input directory in HDFS:
 <pre>
 $ hdfs dfs -mkdir -p wordcount/input
 </pre>
@@ -61,17 +61,17 @@ For this guide, we'll use Herman Melville's classic novel [http://www.gutenberg.
 $ wget http://www.gutenberg.org/cache/epub/2701/pg2701.txt
 $ hdfs dfs -put pg2701.txt wordcount/input/MobyDick.txt
 </pre>
-'''NOTE''' the copy stored in HDFS is renamed to {{Span|MobyDick.txt}}.
+'''NOTE''' the copy stored in HDFS is renamed to '''MobyDick.txt'''.
 
 === WordCount v1.0 ===
 
-{{Item}} Compile WordCount v1.0:
+Compile WordCount v1.0:
 <pre>
 $ hadoop com.sun.tools.javac.Main WordCount.java 
 $ jar cf wc.jar WordCount*.class
 </pre>
 
-{{Item}} Run the application:
+Run the application:
 <pre>
 $ hadoop jar wc.jar WordCount wordcount/input wordcount/output
 </pre>
@@ -84,7 +84,7 @@ $ hadoop jar wc.jar WordCount wordcount/input/MobyDick.txt wordcount/output
 === WordCount v2.0 ===
 WordCount v2.0 is a more complete version which uses many features provided by the MapReduce framework. However, there is a bug in the code<ref>[https://issues.apache.org/jira/secure/attachment/12665076/MAPREDUCE-6038.1.patch MAPREDUCE-6038.1.patch]</ref>.
 
-{{Item}} Replace line 45 of {{Span|WordCount2.java}}:
+Replace line 45 of '''WordCount2.java''':
 <pre>
       if (conf.getBoolean("wordcount.skip.patterns", true)) {
 </pre>
@@ -93,13 +93,13 @@ with
       if (conf.getBoolean("wordcount.skip.patterns", false)) {
 </pre>
 
-{{Item}} Compile WordCount v2.0:
+Compile WordCount v2.0:
 <pre>
 $ hadoop com.sun.tools.javac.Main WordCount2.java 
 $ jar cf wc2.jar WordCount2*.class
 </pre>
 
-{{Item}} Run the application:
+Run the application:
 <pre>
 $ hadoop jar wc2.jar WordCount2 wordcount/input wordcount/output2
 </pre>
@@ -156,12 +156,12 @@ Use $HADOOP_PREFIX/bin/hadoop jar hadoop-streaming.jar -info
 
 [http://www.glennklockwood.com/ Dr. Glenn K. Lockwood] has written an excellent article demonstrating how to write Hadoop applications in Python with Hadoop Streaming<ref>[http://www.glennklockwood.com/di/hadoop-streaming.php Writing Hadoop Applications in Python with Hadoop Streaming]</ref>. Here we'll use his WordCount programs in Python as examples.
 
-{{Item}} To test the mapper and reducer serially:
+To test the mapper and reducer serially:
 <pre>
 $ cat pg2701.txt | ./mapper.py | sort | ./reducer.py > output.txt
 </pre>
 
-{{Item}} To launch the Hadoop job:
+To launch the Hadoop job:
 <pre>
 $ hadoop \
     jar ${HADOOP_HOME}/share/hadoop/tools/lib/hadoop-streaming-${HADOOP_VERSION}.jar \
