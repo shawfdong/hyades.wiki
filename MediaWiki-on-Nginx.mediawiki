@@ -1,11 +1,11 @@
-Here we document the configurations for our web server pleiades.ucsc.edu. The objectives are:
+Here we document the configurations for our web server [pleiades.ucsc.edu]. The objectives are:
 
 # to serve static contents via http
-# to serve the [[Hyades:About|Hyades]] wiki, running MediaWiki, via https
+# to serve the Hyades wiki, running MediaWiki, via https
 # to redirect http://pleiades.ucsc.edu/hyades/ to https://pleiades.ucsc.edu/hyades/
 # to redirect both http://pleiades.ucsc.edu/ and https://pleiades.ucsc.edu/ to https://pleiades.ucsc.edu/hyades/Shawfeng_Dong
 
-[[File:Right3.png|24px]] [[Nginx]] is my web server of choice. Here is the configuration for the http server ('''/etc/nginx/conf.d/default.conf'''):
+[[Nginx]] is my web server of choice. Here is the configuration for the http server ('''/etc/nginx/conf.d/default.conf'''):
 <pre>
 server {
     listen       80;
@@ -66,7 +66,7 @@ server {
 }
 </pre>
 
-[[File:Right3.png|24px]] Here is the configuration for the https server ('''/etc/nginx/conf.d/ssl.conf'''):
+Here is the configuration for the https server ('''/etc/nginx/conf.d/ssl.conf'''):
 <pre>
 server {
     listen       443 ssl;
@@ -144,7 +144,7 @@ server {
 }
 </pre>
 
-[[File:Right3.png|24px]] Here nginx acts as a reverse proxy server, passing requests to the FastCGI server PHP-FPM. PHP-FPM can listen either on a TCP/IP socket or on a UNIX socket &ndash; the latter is slightly faster. To switch from the default TCP/IP socket to UNIX socket, replace the following line in '''/etc/php-fpm.d/www.conf''':
+Here nginx acts as a reverse proxy server, passing requests to the FastCGI server PHP-FPM. PHP-FPM can listen either on a TCP/IP socket or on a UNIX socket &ndash; the latter is slightly faster. To switch from the default TCP/IP socket to UNIX socket, replace the following line in '''/etc/php-fpm.d/www.conf''':
 <pre>
 listen = 127.0.0.1:9000
 </pre>
@@ -153,8 +153,8 @@ with
 listen = /var/lib/php-fpm/php-fpm.sock
 </pre>
 
-[[File:Right3.png|24px]] Lastly we redirect both http://pleiades.ucsc.edu/ and https://pleiades.ucsc.edu/ to https://pleiades.ucsc.edu/hyades/Shawfeng_Dong, using the following '''index.html''':
-<syntaxhighlight lang="html5">
+Lastly we redirect both http://pleiades.ucsc.edu/ and https://pleiades.ucsc.edu/ to https://pleiades.ucsc.edu/hyades/Shawfeng_Dong, using the following '''index.html''':
+<pre>
 <!DOCTYPE HTML>
 <html lang="en-US">
   <head>
@@ -171,9 +171,8 @@ listen = /var/lib/php-fpm/php-fpm.sock
     https://pleiades.ucsc.edu/hyades/Shawfeng_Dong</a>.
   </body>
 </html>
-</syntaxhighlight>
+</pre>
 
 == See Also ==
 * [[MediaWiki Customization]]
 
-[[Category:Wiki]]

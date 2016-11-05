@@ -1,20 +1,15 @@
-* Remove Privacy policy link, set the content of [[MediaWiki:Privacy]] to a single hyphen (-).
-* [[MediaWiki:Mainpage]]
-* [[MediaWiki:Mainpage-description]]
-* [[MediaWiki:Sidebar]]
-* [[MediaWiki:Common.css]]
-
 == Cron job to delete old revisions ==
-{{Span|/etc/cron.weekly/wiki-del-old-revs:}}
-<syntaxhighlight lang="bash">
+'''/etc/cron.weekly/wiki-del-old-revs:'''
+<pre>
 #!/bin/bash
 
 cd /var/www/ssl/hyades/
 /usr/bin/php maintenance/deleteOldRevisions.php --delete &> /dev/null
 /usr/bin/php maintenance/deleteArchivedRevisions.php --delete &> /dev/null
-</syntaxhighlight>
+</pre>
+
 == LocalSettings.php ==
-<syntaxhighlight lang="php">
+<pre>
 <?php
 if ( !defined( 'MEDIAWIKI' ) ) {
 	exit;
@@ -101,7 +96,7 @@ require_once "$IP/skins/CologneBlue/CologneBlue.php";
 require_once "$IP/skins/Modern/Modern.php";
 require_once "$IP/skins/MonoBook/MonoBook.php";
 require_once "$IP/skins/Vector/Vector.php";
-</syntaxhighlight>
+</pre>
 
 == References ==
 * [http://www.mediawiki.org/wiki/Manual:Maintenance_scripts Manual:Maintenance scripts]
@@ -110,5 +105,3 @@ require_once "$IP/skins/Vector/Vector.php";
 * [http://www.mediawiki.org/wiki/Extension:ParserFunctions Extension:ParserFunctions]
 * [http://www.mediawiki.org/wiki/Extension:Cite Extension:Cite]
 * [http://www.mediawiki.org/wiki/Extension:WikiEditor Extension:WikiEditor]
-
-[[Category:Wiki]]
