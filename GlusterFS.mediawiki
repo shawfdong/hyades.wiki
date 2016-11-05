@@ -16,7 +16,7 @@ Upper Address Bound: 192.168.56.254
 
 == GlusterFS repos ==
 
-We use CentOS 6 on both the server and client VMs.
+We run CentOS 6 on both the server and client VMs.
 
 Install the [https://fedoraproject.org/wiki/EPEL EPEL] repo<ref>[https://www.howtoforge.com/high-availability-storage-with-glusterfs-3.2.x-on-centos-6.3-automatic-file-replication-mirror-across-two-storage-servers High-Availability Storage With GlusterFS 3.2.x On CentOS 6.3 - Automatic File Replication (Mirror) Across Two Storage Servers]</ref><ref>[http://www.tecmint.com/introduction-to-glusterfs-file-system-and-installation-on-rhelcentos-and-fedora/ Introduction to GlusterFS (File System) and Installation on RHEL/CentOS and Fedora]</ref>::
 <pre>
@@ -248,3 +248,6 @@ You can even simultaneously mount the same GlusterFS using the native protocol:
 <pre>
 [root@c6-0 ~]# mount -t glusterfs c6-4:/gfs /gfs
 </pre>
+
+== References ==
+<references />
