@@ -1,4 +1,4 @@
-800-945-3355 
+Dell Support: 800-945-3355 
 
 === astro-1-23 ===
 
@@ -20,6 +20,7 @@ Case #: 915461920
 
 === astro-2-7 ===
 ST: JS68PW1
+
 LED: VLT0204 system board fail-safe voltage is outside of range. Contact support.
 
 Case #: 915395029
@@ -48,11 +49,7 @@ Aug 23 03:22:02 astro-5-11 kernel:
 Aug 23 03:22:02 astro-5-11 kernel: EDAC MC1: CE row 1, channel 0, label "CPU_SrcID#1_Channel#1_DIMM#0": 1 Unknown error(s): memory read on FATAL area : cpu=1 Err=0001:0093 (ch=3), addr = 0xeb71b4ec0 => socket=1, Channel=1(mask=2), rank=1
 </pre>
 
-
-
 === astro-6-15 ===
-unknown host astro-6-15
-
 ST: JX8DZV1
 
 PS blinking amber
@@ -60,11 +57,11 @@ PS blinking amber
 Case #: 915394618
 
 === astro-6-24 ===
-Error: Unable to establish LAN session
-
 ST: JX6LYV1
 
-stuck at BIOS "Scanning for devices"!!!
+Error: Unable to establish LAN session
+
+stuck at BIOS "Scanning for devices"!
 
 === MISC ===
 em1 left LED amber: astro-2-17, astro-3-13, astro-4-12, astro-4-[18, 19, 20], astro-4-30, astro-5-12, astro-6-24
