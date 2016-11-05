@@ -1,5 +1,1 @@
-<pre>
-# modprobe lnet
-# lctl network up
-# lctl ping 10.8.8.1@o2ib
-</pre>
+[http://lustre.org/documentation/ Lustre Documentation]
