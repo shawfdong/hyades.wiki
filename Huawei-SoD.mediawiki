@@ -8,7 +8,7 @@ Linux sod0 2.6.34.6-WR4.0.0.0_standard #1 Tue Aug 21 11:23:39 CST 2012 armv5tel 
 
 == Storage ==
 
-There is a 512MB [[wikipedia:Flash_memory#NAND_flash|NAND flash]] in each SoD node, divided into 6 partitions:
+There is a 512MB [https://en.wikipedia.org/wiki/Flash_memory#NAND_flash NAND flash] in each SoD node, divided into 6 partitions:
 <pre>
 # cat /proc/mtd 
 dev:    size   erasesize  name
@@ -23,7 +23,7 @@ mtd6: 00600000 00020000 "config"
 # mtd_debug info /dev/mtd0
 </pre>
 
-The entries are mostly self-explanatory<ref>[http://free-electrons.com/blog/managing-flash-storage-with-linux/ Managing flash storage with Linux]</ref>. For example, ''mtd0'' is the Bootloader partition for [[wikipedia:Das_U-Boot|U-Boot]]<ref>[http://www.denx.de/wiki/U-Boot Das U-Boot -- the Universal Boot Loader]</ref>; '''mtd5''' holds a Unsorted Block Images (UBI) file system and is mounted at /usr.
+The entries are mostly self-explanatory<ref>[http://free-electrons.com/blog/managing-flash-storage-with-linux/ Managing flash storage with Linux]</ref>. For example, ''mtd0'' is the Bootloader partition for [https://en.wikipedia.org/wiki/Das_U-Boot U-Boot]<ref>[http://www.denx.de/wiki/U-Boot Das U-Boot -- the Universal Boot Loader]</ref>; '''mtd5''' holds a Unsorted Block Images (UBI) file system and is mounted at /usr.
   
 <pre>
 # df -h
@@ -42,7 +42,7 @@ ubi5:usr              421M  238M  184M  57% /usr
   
 == Network Configuration ==
 
-There are 2 Gigabit Ethernet MACs with [[wikipedia:Media_Independent_Interface|Media Independent Interface (MII)]] ports. The 2 NICs are are bonded together into a ''channel bonding interface'' '''bond0'''. A VLAN interface '''bond0.4092''' and a sub interface (alias) '''bond0.4092:0''' are then created on bond0.
+There are 2 Gigabit Ethernet MACs with [https://en.wikipedia.org/wiki/Media_Independent_Interface Media Independent Interface (MII)] ports. The 2 NICs are are bonded together into a ''channel bonding interface'' '''bond0'''. A VLAN interface '''bond0.4092''' and a sub interface (alias) '''bond0.4092:0''' are then created on bond0.
 
 {| class="wikitable"
 |-
@@ -90,16 +90,16 @@ where '''$rack''' is the rack # of the SoD node ('''0 &ndash; 2'''); '''$rack-ra
 
 == Services ==
 
-{{Item}} [https://matt.ucc.asn.au/dropbear/dropbear.html Dropbear] SSH server
+[https://matt.ucc.asn.au/dropbear/dropbear.html Dropbear] SSH server
 
-{{Item}} sod-agent (in /usr/sod/sod-agent/)
+sod-agent (in /usr/sod/sod-agent/)
 <pre>
 java -Dlog4j.configuration=config/log4j.xml -Duser.timezone=UTC \
   -cp :/usr/sod/sod-agent/lib/commons-codec-1.3.jar:/usr/sod/sod-agent/lib/commons-collections-3.2.1.jar:/usr/sod/sod-agent/lib/commons-dbcp-1.2.2.jar:/usr/sod/sod-agent/lib/commons-io-2.1.jar:/usr/sod/sod-agent/lib/commons-lang-2.6.jar:/usr/sod/sod-agent/lib/commons-pool-1.5.2.jar:/usr/sod/sod-agent/lib/google-collect-1.0.jar:/usr/sod/sod-agent/lib/jackson-core-asl-1.4.0.jar:/usr/sod/sod-agent/lib/jdom-1.1.jar:/usr/sod/sod-agent/lib/jna.jar:/usr/sod/sod-agent/lib/log4j-1.2.15.jar:/usr/sod/sod-agent/lib/pb_agent.jar:/usr/sod/sod-agent/lib/pb_server.jar:/usr/sod/sod-agent/lib/perf4j.jar:/usr/sod/sod-agent/lib/protobuf_sod.jar:/usr/sod/sod-agent/lib/sod-agent-1.00.jar:/usr/sod/sod-agent/lib/sod-lib.jar:/usr/sod/sod-agent/lib/tokyocabinet.jar \
   com.huawei.sod.agent.server.AgentServer config/config.xml
 </pre>
 
-{{Item}} sod-server (in /opt/sod/sod-server/)
+sod-server (in /opt/sod/sod-server/)
 <pre>
 java -Dlog4j.configuration=config/log4j.xml -Xmx384M -Xms384M \
   -server -XX:MaxDirectMemorySize=256M -Dsod.jmxport=9300  -Duser.timezone=UTC \
@@ -107,7 +107,7 @@ java -Dlog4j.configuration=config/log4j.xml -Xmx384M -Xms384M \
   voldemort.server.VoldemortServer /opt/sod/sod-node
 </pre>
 
-{{Item}} om-agent (in /usr/galax/oms/)
+om-agent (in /usr/galax/oms/)
 
 == References ==
 <references />
