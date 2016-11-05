@@ -10,7 +10,7 @@ module load python
 </pre>
 
 Here is a sample "Hello world" program written using mpi4py
-<syntaxhighlight lang="python">
+<pre>
 #!/usr/bin/env python
 
 from mpi4py import MPI
@@ -23,7 +23,7 @@ name = MPI.Get_processor_name()
 
 # print "Hello, world! I am process %d of %d running on %s" % (rank, size, name)
 sys.stdout.write("Hello, world! I am process %d of %d running on %s\n" % (rank, size, name))
-</syntaxhighlight>
+</pre>
 
 Note that print seems to be nonatomic.
 
@@ -33,7 +33,7 @@ chmod +x mpi_hello.py
 </pre>
 
 Create a PBS script named mpi4py.pbs, with the following content:
-<syntaxhighlight lang="bash">
+<pre>
 #!/bin/bash
 
 #PBS -N mpi4py
@@ -43,9 +43,9 @@ Create a PBS script named mpi4py.pbs, with the following content:
 module load yt
 cd $PBS_O_WORKDIR
 mpirun -genv I_MPI_FABRICS shm:ofa -n 64 ./mpi_hello.py
-</syntaxhighlight>
+</pre>
 
-{{AnnotationBegin|mpi4py.pbs}}
+Annotations of '''mpi4py.pbs''':
 * '''#PBS -N mpi4py''': the job name is ''mpi4py''
 * '''#PBS -l nodes=4:ppn=16''': the job will run on 4 nodes (64 cores) in the default '''normal''' queue
 * if we want to submit the job to the '''hyper''' queue instead, replace '''#PBS -l nodes=4:ppn=16''' with the following 2 lines:
@@ -54,7 +54,6 @@ mpirun -genv I_MPI_FABRICS shm:ofa -n 64 ./mpi_hello.py
 * '''module load yt''': load one of the modules that provides mpi4py
 * '''cd $PBS_O_WORKDIR''': required; PBS starts the scripts from the home directory on the executing computing node
 * '''-env I_MPI_FABRICS shm:ofa''': we use shared memory for intra-node communication and OFED verbs for inter-node communication
-{{AnnotationEnd}} 
 
 We are now ready to submit the job:
 <pre>
