@@ -126,7 +126,7 @@ $ gcc -o clapackpgm.x clapackpgm.c blaio.c -lclapack -lf2c -lf2cblas -lm
 
 [https://en.wikipedia.org/wiki/Automatically_Tuned_Linear_Algebra_Software ATLAS] (Automatically Tuned Linear Algebra Software) is an open source efficient and full implementation of BLAS APIs for C and Fortran 77. It also implements a a few routines from [[LAPACK]]; for the rest, it uses the Netlib implementation. While its performance often trails that of specialized libraries written for one specific hardware platform, e.g., [[Intel MKL]], it is a large improvement over the reference Netlib BLAS.
 
-The ATLAS installation include libraries for BLAS, CBLAS, LAPACK and ATLAS's clapack<ref>[http://math-atlas.sourceforge.net/atlas_install/node10.html ATLAS's clapack API]</ref> (not to be confused with Netlib [[#CLAPACK|CLAPACK]]). 
+The ATLAS installation include libraries for BLAS, CBLAS, LAPACK and ATLAS's clapack<ref>[http://math-atlas.sourceforge.net/atlas_install/node10.html ATLAS's clapack API]</ref> (not to be confused with Netlib [[LAPACK#CLAPACK|CLAPACK]]). 
 
 == OpenBLAS ==
 ''Main article:'' [[OpenBLAS]]

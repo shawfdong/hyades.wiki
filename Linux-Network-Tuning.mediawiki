@@ -46,12 +46,11 @@ net.ipv4.tcp_mtu_probing=1
 
 The above lines are appended to '''/etc/sysctl.conf''' to be persistent.
 
-{{Note|sysctl|
-To modify a kernel parameter at runtime, we run, e.g.:
+'''Note''' to modify a kernel parameter at runtime, we run, e.g.:
 <pre>
 sysctl -w net.ipv4.tcp_rmem="4096 87380 67108864"
 </pre>
-{{Warn|Note that white spaces are significant!}}
+Note that white spaces are significant!
 
 Or we can collect those parameters in a file and modify them in a batch. For example:
 <pre>
@@ -73,7 +72,6 @@ net.ipv4.tcp_mtu_probing=1
 
 # sysctl -p /tmp/tunetcp.conf
 </pre>
-}}
 
 == txqueuelen ==
 
@@ -85,8 +83,7 @@ Increase Transmit Queue Length for 10G NICs with:
 
 To make the change permanent, also append the above 2 lines to '''/etc/rc.d/rc.local'''.
 
-{{Note|Alternatives|
-ifconfig is obsolete. The replacement is '''ip''':<ref>[http://blog.christian-stankowic.de/?m=201308&lang=en Persistent txqueuelen network parameter using udev]</ref>
+'''Note''' ifconfig is obsolete. The replacement is '''ip''':<ref>[http://blog.christian-stankowic.de/?m=201308&lang=en Persistent txqueuelen network parameter using udev]</ref>
 <pre>
 /sbin/ip link set em1 txqueuelen 10000
 /sbin/ip link set em1 txqueuelen 10000
@@ -104,9 +101,8 @@ To apply the change on the fly, run:
 <pre>
 /sbin/udevadm trigger
 </pre>
-}}
+
 
 == References ==
 <references />
 
-[[Category:Network]]
