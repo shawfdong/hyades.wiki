@@ -16,19 +16,19 @@ We've installed a few LAPACK implementations on Hyades.
 == Netlib LAPACK ==
 
 === Fortran LAPACK ===
-Netlib LAPACK 3.5.0 is installed at {{Span|/pfs/sw/serial/gcc/lapack-3.5.0}} on Hyades, following the procedures described in [[BLAS#Netlib_BLAS|Netlib BLAS]].
+Netlib LAPACK 3.5.0 is installed at '''/pfs/sw/serial/gcc/lapack-3.5.0''' on Hyades, following the procedures described in [[BLAS#Netlib_BLAS|Netlib BLAS]].
 
-To facilitate the usage of the Netlib libraries, I've created a module {{Span|lapack/s_gcc_netlib_3.5.0}} to set up their environment. If you load the module, you can use more concise commands to link with the Netlib libraries.
+To facilitate the usage of the Netlib libraries, I've created a module '''lapack/s_gcc_netlib_3.5.0''' to set up their environment. If you load the module, you can use more concise commands to link with the Netlib libraries.
 <pre>
 $ module load lapack/s_gcc_netlib_3.5.0
 </pre>
 
-{{Item}} To compile a Fortran program<ref>[http://www.nag.com/lapack-ex/lapack-ex.html Example Programs for the LAPACK Drivers]</ref> and link with Netlib LAPACK, using {{Span|gfortran}}:
+To compile a Fortran program<ref>[http://www.nag.com/lapack-ex/lapack-ex.html Example Programs for the LAPACK Drivers]</ref> and link with Netlib LAPACK, using '''gfortran''':
 <pre>
 $ gfortran -o lapackpgm.x lapackpgm.f -llapack -lblas
 </pre>
 
-{{Item}} To compile a Fortran program and link with LAPACK, using the {{Span|Intel Fortran Compiler}}:
+To compile a Fortran program and link with LAPACK, using the '''Intel Fortran Compiler''':
 <pre>
 $ ifort -o lapackpgm.x lapackpgm.f -llapack -lblas -lgfortran
 </pre>
@@ -36,9 +36,9 @@ $ ifort -o lapackpgm.x lapackpgm.f -llapack -lblas -lgfortran
 === LAPACKE ===
 [http://www.netlib.org/lapack/lapacke.html LAPACKE] is a C interface to LAPACK. The interface is two-level. The high-level interface handles all workspace memory allocation internally, while the middle-level interface requires the user to provide workspace arrays as in the original FORTRAN interface. Both interfaces provide support for both column-major and row-major matrices<ref>[http://www.netlib.org/lapack/lapacke.html LAPACKE User Guide]</ref>.
 
-The naming scheme for the high-level interface is to take the Fortran LAPACK routine name, make it lower case, and add the prefix {{Span|LAPACKE_}}. For example, the LAPACK subroutine {{Span|DGETRF}} becomes {{Span|LAPACKE_dgetrf}}.
+The naming scheme for the high-level interface is to take the Fortran LAPACK routine name, make it lower case, and add the prefix '''LAPACKE_'''. For example, the LAPACK subroutine '''DGETRF''' becomes '''LAPACKE_dgetrf'''.
 
-The naming scheme for the middle-level interface is to take the Fortran LAPACK routine name, make it lower case, then add the prefix {{Span|LAPACKE_}} and the suffix {{Span|_work}}. For example, the LAPACK subroutine {{Span|DGETRF}} becomes {{Span|LAPACKE_dgetrf_work}}.
+The naming scheme for the middle-level interface is to take the Fortran LAPACK routine name, make it lower case, then add the prefix '''LAPACKE_''' and the suffix '''_work'''. For example, the LAPACK subroutine '''DGETRF''' becomes '''LAPACKE_dgetrf_work'''.
 
 LAPACKE is included in the Netlib LAPACK 3.50 package. To compile and install it:
 <pre>
@@ -48,7 +48,7 @@ $ cp liblapacke.a /pfs/sw/serial/gcc/lapack-3.5.0/lib
 $ cp lapacke/include/* /pfs/sw/serial/gcc/lapack-3.5.0/include/
 </pre>
 
-{{Item}} To compile the example LAPACKE program {{Span|example_DGESV_rowmajor.c}} in the LAPACK 3.5.0 release:
+To compile the example LAPACKE program '''example_DGESV_rowmajor.c''' in the LAPACK 3.5.0 release:
 <pre>
 $ module load lapack/s_gcc_netlib_3.5.0
 $ gcc -o example_DGESV_rowmajor.x \
@@ -65,7 +65,7 @@ example_DGESV_rowmajor.c lapacke_example_aux.c \
 === CLAPACK ===
 The [http://www.netlib.org/clapack/ CLAPACK] library was built using a Fortran to C conversion utility called '''f2c'''. The entire Fortran LAPACK library (including BLAS) is run through f2c to obtain C code, and then modified to improve readability<ref>[http://www.netlib.org/clapack/faq.html CLAPACK Frequently Asked Questions (FAQ)]</ref>.
 
-{{Item}} Download the tar ball for CLAPACK 3.2.1:
+Download the tar ball for CLAPACK 3.2.1:
 <pre>
 $ cd /scratch
 $ wget http://www.netlib.org/clapack/clapack.tgz
@@ -73,8 +73,8 @@ $ tar xfz clapack.tgz
 $ cd CLAPACK-3.2.1
 </pre>
 
-{{Item}} Create the file {{Span|make.inc}} (based on the provided {{Span|make.in.example}}):
-<syntaxhighlight lang="make">
+Create the file '''make.inc''' (based on the provided '''make.in.example'''):
+<pre>
 SHELL = /bin/sh
 CC        = gcc -DNO_BLAS_WRAP
 CFLAGS    = -O3 -march=native -fPIC -I$(TOPDIR)/INCLUDE
@@ -93,14 +93,14 @@ XBLASLIB     =
 LAPACKLIB    = libclapack.a
 F2CLIB       = ../../F2CLIBS/libf2c.a
 TMGLIB       = libtmg.a
-</syntaxhighlight>
+</pre>
 
-{{Item}} Compile CLAPACK:
+Compile CLAPACK:
 <pre>
 $ make
 </pre>
 
-{{Item}} Install CLAPACK:
+Install CLAPACK:
 <pre>
 $ cp libf2cblas.a libclapack.a /pfs/sw/serial/gcc/lapack-3.5.0/lib/
 $ cd INCLUDE
@@ -109,11 +109,11 @@ $ cd ../BLAS/WRAP/
 $ cp fblaswr.h /pfs/sw/serial/gcc/lapack-3.5.0/include/f2cblas.h
 </pre>
 '''Note''':
-# The naming scheme for CLAPACK and f2c'ed BLAS is to take the Fortran routine name, make it lower case, and add the suffix {{Span|_}}. For example, the LAPACK subroutine {{Span|DGETRF}} becomes {{Span|dgetrf_}}.
-# Here I didn't use any wrapping of BLAS. So the BLAS function names are of the form {{Span|sdot_}}, ''not'' {{Span|f2c_sdot}}.
-# The f2c'ed BLAS, although written in C, is a different beast than [[BLAS#Netlib_CBLAS|CBLAS]]. The CBLAS function names are of the form {{Span|cblas_sdot}}.
+# The naming scheme for CLAPACK and f2c'ed BLAS is to take the Fortran routine name, make it lower case, and add the suffix '''_'''. For example, the LAPACK subroutine '''DGETRF''' becomes '''dgetrf_'''.
+# Here I didn't use any wrapping of BLAS. So the BLAS function names are of the form '''sdot_''', ''not'' '''f2c_sdot'''.
+# The f2c'ed BLAS, although written in C, is a different beast than [[BLAS#Netlib_CBLAS|CBLAS]]. The CBLAS function names are of the form '''cblas_sdot'''.
 
-{{Item}} To compile the example program in [http://www.netlib.org/clapack/faq.html#1.9 CLAPACK FAQ]:
+To compile the example program in [http://www.netlib.org/clapack/faq.html#1.9 CLAPACK FAQ]:
 <pre>
 $ module load lapack/s_gcc_netlib_3.5.0
 $ gcc -o clapackpgm.x clapackpgm.c blaio.c -lclapack -lf2c -lf2cblas -lm
@@ -122,25 +122,24 @@ $ gcc -o clapackpgm.x clapackpgm.c blaio.c -lclapack -lf2c -lf2cblas -lm
 '''Note''' instead of using CLAPACK and f2c'ed BLAS, you can [[BLAS#Calling_Fortran_BLAS_from_C|call the Fortran routines in BLAS and LAPACK directly from your C programs]].
 
 == ATLAS ==
-{{Main|ATLAS}}
+''Main article:'' [[ATLAS]]
 
-[[wikipedia:Automatically_Tuned_Linear_Algebra_Software|ATLAS]] (Automatically Tuned Linear Algebra Software) is an open source efficient and full implementation of BLAS APIs for C and Fortran 77. It also implements a a few routines from [[LAPACK]]; for the rest, it uses the Netlib implementation. While its performance often trails that of specialized libraries written for one specific hardware platform, e.g., [[Intel MKL]], it is a large improvement over the reference Netlib BLAS.
+[https://en.wikipedia.org/wiki/Automatically_Tuned_Linear_Algebra_Software ATLAS] (Automatically Tuned Linear Algebra Software) is an open source efficient and full implementation of BLAS APIs for C and Fortran 77. It also implements a a few routines from [[LAPACK]]; for the rest, it uses the Netlib implementation. While its performance often trails that of specialized libraries written for one specific hardware platform, e.g., [[Intel MKL]], it is a large improvement over the reference Netlib BLAS.
 
 The ATLAS installation include libraries for BLAS, CBLAS, LAPACK and ATLAS's clapack<ref>[http://math-atlas.sourceforge.net/atlas_install/node10.html ATLAS's clapack API]</ref> (not to be confused with Netlib [[#CLAPACK|CLAPACK]]). 
 
 == OpenBLAS ==
-{{Main|OpenBLAS}}
+''Main article:'' [[OpenBLAS]]
 
-[http://www.openblas.net/ OpenBLAS] is an optimized [[BLAS]] library based on [https://www.tacc.utexas.edu/research-development/tacc-software/gotoblas2 GotoBLAS2]. [[wikipedia:GotoBLAS|GotoBLAS]], GotoBLAS2 and OpenBLAS are related implementations of the BLAS API with many hand-crafted optimizations for specific processor types. OpenBLAS adds optimized implementations of linear algebra kernels for several processor architectures, including Intel Sandy Bridge, which is the processor of choice for the Hyades cluster. It claims to achieve performance comparable to the [[Intel MKL]].
+[http://www.openblas.net/ OpenBLAS] is an optimized [[BLAS]] library based on [https://www.tacc.utexas.edu/research-development/tacc-software/gotoblas2 GotoBLAS2]. [https://en.wikipedia.org/wiki/GotoBLAS GotoBLAS], GotoBLAS2 and OpenBLAS are related implementations of the BLAS API with many hand-crafted optimizations for specific processor types. OpenBLAS adds optimized implementations of linear algebra kernels for several processor architectures, including Intel Sandy Bridge, which is the processor of choice for the Hyades cluster. It claims to achieve performance comparable to the [[Intel MKL]].
 
-The OpenBLAS library {{Span|libopenblas.a}} contain object codes for all routines in BLAS, CBLAS, LAPACK, and LAPACKE.
+The OpenBLAS library '''libopenblas.a''' contain object codes for all routines in BLAS, CBLAS, LAPACK, and LAPACKE.
 
 == Intel MKL ==
-{{Main|Intel MKL}}
+''Main article:'' [[Intel MKL]]
 
 Intel MKL (Math Kernel Library) is a library of optimized math routines for science, engineering, and financial applications. Core math functions include BLAS, LAPACK, ScaLAPACK, sparse solvers, fast Fourier transforms, and vector math. The routines in MKL are hand-optimized specifically for Intel processors.
 
 == References ==
 <references />
 
-[[Category:Library]]
