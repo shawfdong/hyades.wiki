@@ -2,7 +2,7 @@ There are 6 Huawei Quidway S6700 switches in the [[Huawei Universal Distributed 
 
 == Collective_LSW6700 ==
 
-The IP address of Collective_LSW6700 is 172.16.0.254. Use [[SSH_on_Huawei_Switch|SSH]] to access the switch:
+The IP address of Collective_LSW6700 is 172.16.0.254. Use [[SSH-on-Huawei-Switch|SSH]] to access the switch:
 <pre>
 # ssh client001@172.16.0.254
 </pre>
@@ -32,7 +32,7 @@ Destination/Mask    Proto   Pre  Cost      Flags NextHop         Interface
 
 === VLANs ===
 
-6 [[wikipedia:Virtual_LAN|Virtual LANs (VLANs)]] are created on Collective_LSW6700, each corresponding to a subnet of the [[Huawei Universal Distributed Storage]]. 
+6 [https://en.wikipedia.org/wiki/Virtual_LAN Virtual LANs (VLANs)] are created on Collective_LSW6700, each corresponding to a subnet of the [[Huawei Universal Distributed Storage]]. 
 <pre>
 > display ip interface brief
 </pre>
@@ -46,7 +46,7 @@ Destination/Mask    Proto   Pre  Cost      Flags NextHop         Interface
 | 3077 || 172.16.7.254 || 172.16.7.0 || 255.255.255.0 || BMC
 |-
 | 3078 || 128.114.126.252 || 128.114.126.224 || 255.255.255.224
-| [[Hyades_Networks#Public_Subnet|public subnet of Hyades]]
+| [[Hyades-Networks#Public_Subnet|public subnet of Hyades]]
 |-
 | 3080 || 172.16.0.254 || 172.16.0.0 || 255.255.255.0 || cabinet 1 of Storage Plane
 |-
@@ -57,35 +57,32 @@ Destination/Mask    Proto   Pre  Cost      Flags NextHop         Interface
 
 === Link Aggregation ===
 
-[[wikipedia:Link_aggregation|Link Aggregation]] is combining/aggregating multiple network connections in parallel in order to increase throughput beyond what a single connection could sustain, and to provide redundancy in case one of the links should fail. Huawei's link aggregation scheme is called '''Eth-Trunk''', which supports the vendor-independent standard Link Aggregation Control Protocol (LACP).
+[https://en.wikipedia.org/wiki/Link_aggregation Link Aggregation] is combining/aggregating multiple network connections in parallel in order to increase throughput beyond what a single connection could sustain, and to provide redundancy in case one of the links should fail. Huawei's link aggregation scheme is called '''Eth-Trunk''', which supports the vendor-independent standard Link Aggregation Control Protocol (LACP).
 
 {| class="wikitable"
 |-
 ! Eth-Trunk !! peer !! ports !! VLANs
 |-
-| Eth-Trunk0 || [[#Cabinet01_LSW6700|Cabinet01_LSW6700]] || 1, 2 || 3076, 3077, 3078, 3080, 3081, 3082
+| Eth-Trunk0 || [[Huawei-S6700-Switches#Cabinet01_LSW6700|Cabinet01_LSW6700]] || 1, 2 || 3076, 3077, 3078, 3080, 3081, 3082
 |-
-| Eth-Trunk1 || [[#Cabinet02_LSW6700|Cabinet02_LSW6700]] || 37, 38 || 3076, 3077, 3078, 3080, 3081, 3082
+| Eth-Trunk1 || [[Huawei-S6700-Switches#Cabinet02_LSW6700|Cabinet02_LSW6700]] || 37, 38 || 3076, 3077, 3078, 3080, 3081, 3082
 |-
-| Eth-Trunk2 || [[#Cabinet03_LSW6700|Cabinet03_LSW6700]] || 47, 48 || 3076, 3077, 3078, 3080, 3081, 3082
+| Eth-Trunk2 || [[Huawei-S6700-Switches#Cabinet03_LSW6700|Cabinet03_LSW6700]] || 47, 48 || 3076, 3077, 3078, 3080, 3081, 3082
 |-
 | Eth-Trunk6 || [[Dell 8132F Switch]] || 25, 26, 27, 28 || 3078
 |-
 | Eth-Trunk8 || [[Dell 8132F Switch]] || 35 || 3076
 |-
-| Eth-Trunk10 || [[Huawei_S3700_Switches#Cabinet01_LSW3700|Cabinet01_LSW3700]] || 7 || 3076, 3077, 3078, 3080
+| Eth-Trunk10 || [[Huawei-S3700-Switches#Cabinet01_LSW3700|Cabinet01_LSW3700]] || 7 || 3076, 3077, 3078, 3080
 |-
-| Eth-Trunk11 || [[Huawei_S3700_Switches#Cabinet02_LSW3700|Cabinet02_LSW3700]] || 9 || 3077, 3081
+| Eth-Trunk11 || [[Huawei-S3700-Switches#Cabinet02_LSW3700|Cabinet02_LSW3700]] || 9 || 3077, 3081
 |-
-| Eth-Trunk12 || [[Huawei_S3700_Switches#Cabinet03_LSW3700|Cabinet03_LSW3700]] || 11 || 3077, 3082
+| Eth-Trunk12 || [[Huawei-S3700-Switches#Cabinet03_LSW3700|Cabinet03_LSW3700]] || 11 || 3077, 3082
 |}
 
 Note that Eth-Trunk 8, 10, 11 & 12 seem unnecessary, as there is only ''one'' link in each Eth-Trunk. We'll fix it later.
  
-<div class="mw-collapsible mw-collapsed">
-
 === Switch Configuration ===
-<div class="mw-collapsible-content">
 <pre>
 #
 sysname Collective01_LSW6700
@@ -245,20 +242,18 @@ user-interface vty 16 20
 #                                         
 return                                    
 </pre>
-</div>
-</div>
 
 == Cabinet01_LSW6700 ==
 
-The [[Huawei_Universal_Distributed_Storage#IP_Addresses|IP address of Cabinet01_LSW6700]] is 172.16.0.1. Use [[SSH_on_Huawei_Switch|SSH]] to access the switch:
+The [[Huawei-Universal-Distributed-Storage#IP_Addresses|IP address of Cabinet01_LSW6700]] is 172.16.0.1. Use [[SSH-on-Huawei-Switch|SSH]] to access the switch:
 <pre>
 ssh client001@172.16.0.1
 </pre>
 
-Cabinet01_LSW6700 is a switch stack, comprised of two S6700 switches on [[Huawei_UDS_Deployment_Diagrams#Rack-1_Deployment|cabinet 1]]. Ports 5 to 8 on both switches are used as physical member ports of the stack.
+Cabinet01_LSW6700 is a switch stack, comprised of two S6700 switches on [[Huawei-UDS-Deployment-Diagrams#Rack-1_Deployment|cabinet 1]]. Ports 5 to 8 on both switches are used as physical member ports of the stack.
 
-{{Note|Stack|
-Any 10GE port can be a Stack Port on S6700. Each switch can use a maximum of eight service ports as physical member ports. Four ports with contiguous IDs must be configured together, and the last ID of the service ports must be a multiple of 4. For example, ports 1 to 4, or 5 to 8 can be configured as physical member ports together, but ports 2 to 5 cannot.}}
+'''Note''' 
+Any 10GE port can be a '''Stack''' Port on S6700. Each switch can use a maximum of eight service ports as physical member ports. Four ports with contiguous IDs must be configured together, and the last ID of the service ports must be a multiple of 4. For example, ports 1 to 4, or 5 to 8 can be configured as physical member ports together, but ports 2 to 5 cannot.
 
 === Link Aggregation ===
 
@@ -266,19 +261,16 @@ Any 10GE port can be a Stack Port on S6700. Each switch can use a maximum of eig
 |-
 ! Eth-Trunk !! peer !! ports !! VLANs
 |-
-| Eth-Trunk0 || [[#Collective_LSW6700|Collective_LSW6700]] || 0/0/47, 0/0/48 || 3076, 3077, 3078, 3080, 3081, 3082
+| Eth-Trunk0 || [[Huawei-S6700-Switches#Collective_LSW6700|Collective_LSW6700]] || 0/0/47, 0/0/48 || 3076, 3077, 3078, 3080, 3081, 3082
 |-
-| Eth-Trunk2 || [[Huawei_MN|MN]] || 0/0/37, 1/0/37 || 3076, 3080
+| Eth-Trunk2 || [[Huawei-MN|MN]] || 0/0/37, 1/0/37 || 3076, 3080
 |-
-| Eth-Trunk3 || [[Huawei_OMS|OMS01]] || 0/0/38, 1/0/38 || 3076, 3080
+| Eth-Trunk3 || [[Huawei-OMS|OMS01]] || 0/0/38, 1/0/38 || 3076, 3080
 |-
-| Eth-Trunk4 || [[Huawei_OMS|OMS02]] || 0/0/39, 1/0/39 || 3076, 3080
+| Eth-Trunk4 || [[Huawei-OMS|OMS02]] || 0/0/39, 1/0/39 || 3076, 3080
 |}
 
-<div class="mw-collapsible mw-collapsed">
-
 === Switch Configuration ===
-<div class="mw-collapsible-content">
 <pre>
 #
 sysname Cabinet01_LSW6700
@@ -507,12 +499,10 @@ user-interface vty 16 20
 #
 return
 </pre>
-</div>
-</div>
 
 == Cabinet02_LSW6700 ==
 
-The [[Huawei_Universal_Distributed_Storage#IP_Addresses|IP address of Cabinet02_LSW6700]] is 172.16.1.1. Cabinet02_LSW6700 is a single S6700 switch on [[Huawei_UDS_Deployment_Diagrams#Rack-2_Deployment|cabinet 2]]. Use [[SSH_on_Huawei_Switch|SSH]] to access the switch:
+The [[Huawei-Universal-Distributed_Storage#IP_Addresses|IP address of Cabinet02_LSW6700]] is 172.16.1.1. Cabinet02_LSW6700 is a single S6700 switch on [[Huawei-UDS-Deployment-Diagrams#Rack-2_Deployment|cabinet 2]]. Use [[SSH-on-Huawei-Switch|SSH]] to access the switch:
 <pre>
 ssh client001@172.16.1.1
 </pre>
@@ -523,20 +513,18 @@ ssh client001@172.16.1.1
 |-
 ! Eth-Trunk !! peer !! ports !! VLANs
 |-
-| Eth-Trunk0 || [[#Collective_LSW6700|Collective_LSW6700]] || 0/0/47, 0/0/48 || 3076, 3077, 3078, 3080, 3081, 3082
+| Eth-Trunk0 || [[Huawei-S6700-Switches#Collective_LSW6700|Collective_LSW6700]] || 0/0/47, 0/0/48 || 3076, 3077, 3078, 3080, 3081, 3082
 |-
-| Eth-Trunk5 || [[Huawei_OSC|OSC01]] || 0/0/37 || 3076, 3078, 3081
+| Eth-Trunk5 || [[Huawei-OSC|OSC01]] || 0/0/37 || 3076, 3078, 3081
 |-
-| Eth-Trunk6 || [[Huawei_OSC|OSC02]] || 0/0/38 || 3076, 3078, 3081
+| Eth-Trunk6 || [[Huawei-OSC|OSC02]] || 0/0/38 || 3076, 3078, 3081
 |-
-| Eth-Trunk7 || [[Huawei_OSC|OSC03]] || 0/0/39 || 3076, 3078, 3081
+| Eth-Trunk7 || [[Huawei-OSC|OSC03]] || 0/0/39 || 3076, 3078, 3081
 |}
 
 Note that there is only one link in each of Eth-Trunk 5, 6 & 7. We'll fix it later.
 
-<div class="mw-collapsible mw-collapsed">
 === Switch Configuration ===
-<div class="mw-collapsible-content">
 <pre>
 #
 sysname Cabinet02_LSW6700
@@ -704,17 +692,15 @@ user-interface vty 16 20
 #
 return
 </pre>
-</div>
-</div>
 
 == Cabinet03_LSW6700 ==
 
-The [[Huawei_Universal_Distributed_Storage#IP_Addresses|IP address of Cabinet03_LSW6700]] is 172.16.2.1. Use [[SSH_on_Huawei_Switch|SSH]] to access the switch:
+The [[Huawei-Universal-Distributed-Storage#IP_Addresses|IP address of Cabinet03_LSW6700]] is 172.16.2.1. Use [[SSH-on-Huawei-Switch|SSH]] to access the switch:
 <pre>
 ssh client001@172.16.2.1
 </pre>
 
-Cabinet03_LSW6700 is a switch stack, comprised of two S6700 switches on [[Huawei_UDS_Deployment_Diagrams#Rack-3_Deployment|cabinet 3]]. Ports 5 to 8 on both switches are used as physical member ports of the stack.
+Cabinet03_LSW6700 is a switch stack, comprised of two S6700 switches on [[Huawei-UDS-Deployment-Diagrams#Rack-3_Deployment|cabinet 3]]. Ports 5 to 8 on both switches are used as physical member ports of the stack.
 
 === Link Aggregation ===
 
@@ -722,19 +708,16 @@ Cabinet03_LSW6700 is a switch stack, comprised of two S6700 switches on [[Huawei
 |-
 ! Eth-Trunk !! peer !! ports !! VLANs
 |-
-| Eth-Trunk0 || [[#Collective_LSW6700|Collective_LSW6700]] || 0/0/47, 0/0/48 || 3076, 3077, 3078, 3080, 3081, 3082
+| Eth-Trunk0 || [[Huawei-S6700-Switches#Collective_LSW6700|Collective_LSW6700]] || 0/0/47, 0/0/48 || 3076, 3077, 3078, 3080, 3081, 3082
 |-
-| Eth-Trunk8 || [[Huawei_OSC|OSC04]] || 0/0/37, 1/0/37 || 3076, 3078, 3082
+| Eth-Trunk8 || [[Huawei-OSC|OSC04]] || 0/0/37, 1/0/37 || 3076, 3078, 3082
 |-
-| Eth-Trunk9 || [[Huawei_OSC|OSC05]] || 0/0/38, 1/0/38 || 3076, 3078, 3082
+| Eth-Trunk9 || [[Huawei-OSC|OSC05]] || 0/0/38, 1/0/38 || 3076, 3078, 3082
 |-
-| Eth-Trunk10 || [[Huawei_OSC|OSC06]] || 0/0/39, 1/0/39 || 3076, 3078, 3082
+| Eth-Trunk10 || [[Huawei-OSC|OSC06]] || 0/0/39, 1/0/39 || 3076, 3078, 3082
 |}
 
-<div class="mw-collapsible mw-collapsed">
-
 === Switch Configuration ===
-<div class="mw-collapsible-content">
 <pre>
 #
 sysname Cabinet03_LSW6700
@@ -977,10 +960,6 @@ user-interface vty 16 20
 #
 return
 </pre>
-</div>
-</div>
-
-== Criticism ==
 
 == See Also ==
 * [[Huawei S3700 Switches]]
@@ -993,4 +972,3 @@ return
 * [http://pleiades.ucsc.edu/doc/huawei/S6700_Typical_Configuration_Examples.pdf S6700 Typical Configuration Examples]
 * [http://pleiades.ucsc.edu/doc/huawei/S6700_Configuration_Guide_Ethernet.pdf S6700 Configuration Guide - Ethernet]
 
-[[Category:Network]]
