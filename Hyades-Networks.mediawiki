@@ -94,7 +94,7 @@ For private IP addresses, we adopt the numbering scheme of '''${subnet}'''.'''${
 |-
 ! Type !! Description !! IP Address
 |-
-| [[Dell_6248_Switch|GbE]] || 7x Dell 6248 GbE switches, stacked in a Ring topology || 10.6.0.1
+| [[Dell-6248-Switch|GbE]] || 7x Dell 6248 GbE switches, stacked in a Ring topology || 10.6.0.1
 |-
-| [[Dell_8132F_Switch|10GbE]] || 1x Dell 8132F 10GbE switch || 10.6.0.2
+| [[Dell-8132F-Switch|10GbE]] || 1x Dell 8132F 10GbE switch || 10.6.0.2
 |}
