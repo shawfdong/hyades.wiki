@@ -56,7 +56,7 @@ Change the ownership of /usr/local/flexlm:
 
 Create a launchd plist file ('''/Library/LaunchDaemons/com.intel.lmgrd.plist'''), with the following content:
 
-<syntaxhighlight lang="xml">
+<pre>
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
@@ -84,9 +84,9 @@ Create a launchd plist file ('''/Library/LaunchDaemons/com.intel.lmgrd.plist''')
 	<true/>
 </dict>
 </plist>
-</syntaxhighlight>
+</pre>
 
-{{Message|The key '''RunAtLoad''' will cause FLEXlm License Manager to be started when the server boots up; and the key '''KeepAlive''' will have the License Manager automatically restarted if it is killed or crashes. For further details, consult the manual page for launchd.plist.}}
+The key '''RunAtLoad''' will cause FLEXlm License Manager to be started when the server boots up; and the key '''KeepAlive''' will have the License Manager automatically restarted if it is killed or crashes. For further details, consult the manual page for launchd.plist.
 
 Now we can stop the FLEXlm License Manager we manually started earlier:
 <pre>
