@@ -1,4 +1,4 @@
-As of version 1.6.0, [[nginx]] supports [[wikipedia:Basic_access_authentication|HTTP Basic Authentication]], but not yet officially support [[wikipedia:Digest_access_authentication|HTTP Digest Authentication]]. Here we document how to set up 
+As of version 1.6.0, [[nginx]] supports [https://en.wikipedia.org/wiki/Basic_access_authentication HTTP Basic Authentication], but not yet officially support [https://en.wikipedia.org/wiki/Digest_access_authentication HTTP Digest Authentication]. Here we document how to set up 
 HTTP Basic Authentication with nginx.<ref>[http://nginx.org/en/docs/http/ngx_http_auth_basic_module.html Module ngx_http_auth_basic_module]</ref>
 
 == Create a Password File ==
@@ -34,7 +34,7 @@ name2:{SSHA}nViGkJ4iymabBNLxWuuTJ1AIN5krP85p:slappasswd
 
 == Configure nginx ==
 
-Add the following lines to the configuration file of nginx (e.g., [[MoinMoin_on_Nginx#nginx| /etc/nginx/conf.d/maia.conf]]):
+Add the following lines to the configuration file of nginx (e.g., [[MoinMoin-on-Nginx#nginx|/etc/nginx/conf.d/maia.conf]]):
 <pre>
     auth_basic   "Basic Authentication Required";
     auth_basic_user_file   htpasswd;
