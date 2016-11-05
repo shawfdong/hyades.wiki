@@ -2,5 +2,6 @@
 # /opt/intel/ism/uninstall.sh
 </pre>
 
-* https://software.intel.com/en-us/forums/topic/506959
-* https://software.intel.com/en-us/articles/software-improvement-program
+== References ==
+* [https://software.intel.com/en-us/forums/intel-c-compiler/topic/506959 intelremotemond runaway]
+* [https://software.intel.com/en-us/articles/software-improvement-program Intel Software Improvement Program]
