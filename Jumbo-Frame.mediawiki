@@ -1,5 +1,4 @@
-Dell 8132F
-
+On [[Dell 8132F Switch]]:
 <pre>
 console#configure
 console(config)#interface Te1/0/13
@@ -7,46 +6,3 @@ console(config-if-Te1/0/13)#no switchport access vlan
 console(config-if-Te1/0/13)#mtu 9216
 console(config-if-Te1/0/13)#end
 </pre>
-
-
-== Intel NICs ==
-
-1. man 4 ixgbe
-
-2. man 4 igb
-
-3. http://downloadmirror.intel.com/17509/eng/README.txt
-
-4. http://downloadmirror.intel.com/14688/eng/README.txt
-
-5. Adaptive Interrupt Moderation
-
-http://kb.pert.geant.net/PERTKB/InterruptCoalescence
-
-6. polling in Linux & FreeBSD
-* https://www.freebsd.org/cgi/man.cgi?query=polling
-* http://www.cyberciti.biz/faq/freebsd-device-polling-network-polling-tutorial/
-
-7. FreeBSD 9.3 source
-<pre>
-# cd /usr/src
-# svn co http://svn0.us-west.freebsd.org//base/releng/9.3 .
-</pre>
-
-FreeBSD Quickstart Guide for Linux Users:
-* https://www.freebsd.org/doc/en/articles/linux-users/article.html
-
-8. ToDo: bonding the 2 igb interfaces on Ambrosia & Coronis:
-* http://backdrift.org/lacp-configure-network-bonding-linux
-* http://en.community.dell.com/support-forums/network-switches/f/866/t/19512060
-* http://wiki.centos.org/TipsAndTricks/BondingInterfaces
-* http://linux.cloudibee.com/2008/02/network-bonding-part-ii-modes-of-bonding/
-* https://www.kernel.org/doc/Documentation/networking/bonding.txt
-
-
-9. MSI / MSI-X
-* http://en.wikipedia.org/wiki/Message_Signaled_Interrupts
-
-
-10. pkg
-* https://wiki.freebsd.org/PkgPrimer

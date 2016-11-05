@@ -99,7 +99,7 @@ true
 </pre>
 
 Add a '''create''' method to the '''Object''' function:
-<syntaxhighlight lang="javascript">
+<pre>
 if (typeof Object.create !== 'function') {
      Object.create = function (o) {
          var F = function () {};
@@ -107,17 +107,17 @@ if (typeof Object.create !== 'function') {
          return new F();
      };
 }
-</syntaxhighlight>
+</pre>
 
 Add a '''method''' method to the '''Function.prototype''':
-<syntaxhighlight lang="javascript">
+<pre>
 Function.prototype.method = function (name, func) {
     if (!this.prototype[name]) {
         this.prototype[name] = func;
         return this;
     }
 };
-</syntaxhighlight>
+</pre>
 
 <pre>
 > Number.method('integer', function (  ) {
@@ -134,7 +134,7 @@ Function.prototype.method = function (name, func) {
 
 Pseudoclassical pattern: JavaScript is conflicted about its prototypal nature. Its prototype mechanism is obscured by some complicated syntactic business that looks vaguely classical. Instead of having objects inherit directly from other objects, an unnecessary level of indirection is inserted such that objects are produced by constructor functions.
 
-<syntaxhighlight lang="javascript">
+<pre>
 var Mammal = function (name) {
     this.name = name;
 };
@@ -146,9 +146,9 @@ Mammal.prototype.get_name = function (  ) {
 Mammal.prototype.says = function (  ) {
     return this.saying || '';
 };
-</syntaxhighlight>
+</pre>
 
-<syntaxhighlight lang="javascript">
+<pre>
 var Cat = function (name) {
     this.name = name;
     this.saying = 'meow';
@@ -170,7 +170,7 @@ Cat.prototype.purr = function (n) {
 Cat.prototype.get_name = function (  ) {
     return this.says(  ) + ' ' + this.name + ' ' + this.says(  );
 };
-</syntaxhighlight>
+</pre>
 
 <pre>
 > var myMammal = new Mammal('Herb the Mammal');
