@@ -1,6 +1,6 @@
 == UCSC ==
 
-{{Item}} '''/etc/krb5.conf''' (note ''allow_weak_crypto''):
+'''/etc/krb5.conf''' (note ''allow_weak_crypto''):
 <pre>
 [logging]
  default = FILE:/var/log/krb5libs.log
@@ -29,7 +29,7 @@
  ucsc.edu = CATS.UCSC.EDU
 </pre>
 
-{{Item}} Update PAM:
+Update PAM:
 <pre>
 authconfig --enablekrb5 --update
 </pre>
@@ -40,7 +40,7 @@ which will update ''system-auth-ac'', ''password-auth-ac'', ''fingerprint-auth-a
 
 SoE appears to use LDAP for identity, and use both LDAP and Kerberos for authentication. 
 
-{{Item}} '''/etc/nsswitch.conf''':
+'''/etc/nsswitch.conf''':
 <pre>
 passwd:     files ldap
 shadow:     files ldap
@@ -58,7 +58,7 @@ automount:  files ldap
 aliases:    files nisplus
 </pre>
 
-{{Item}} '''/etc/krb5.conf''':
+'''/etc/krb5.conf''':
 <pre>
 [logging]
  default = FILE:/var/log/krb5libs.log
@@ -98,7 +98,7 @@ SOE.UCSC.EDU = {
  }
 </pre>
 
-{{Item}} '''/etc/openldap/ldap.conf''':
+'''/etc/openldap/ldap.conf''':
 <pre>
 #cfmotor
 host ldap-99.soe.ucsc.edu
@@ -115,7 +115,7 @@ tls_cacertdir /etc/openldap/cacerts
 pam_password_prohibit_message Please visit https://support.soe.ucsc.edu/change-password to change your password.
 </pre>
 
-{{Item}} '''/etc/pam.d/system-auth''':
+'''/etc/pam.d/system-auth''':
 <pre>
 auth        required      pam_env.so
 auth        sufficient    pam_unix.so nullok try_first_pass
