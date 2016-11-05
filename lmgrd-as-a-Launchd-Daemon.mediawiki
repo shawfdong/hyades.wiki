@@ -103,4 +103,3 @@ We can run the following command to verify that the FLEXlm License Manager is in
 $ /usr/local/flexlm/lmstat -c /usr/local/flexlm/server.lic
 </pre>
 
-[[Category:OS_X]]
