@@ -1,18 +1,18 @@
-[[wikipedia:Hypre|Hypre]] (High Performance Preconditioners), developed at the [http://computation.llnl.gov/casc/ Center for Applied Scientific Computing (CASC)] at [https://www.llnl.gov/ Lawrence Livermore National Laboratory], is a library for solving large, sparse linear systems of equations on massively parallel computers<ref>[http://acts.nersc.gov/hypre/ acts.nersc.gov - Hypre]</ref>. The main strength of Hypre is availability of high performance parallel [[wikipedia:Multigrid_method|multigrid]] [[wikipedia:Preconditioner|preconditioners]] for both structured and unstructured grid problems.
+[https://en.wikipedia.org/wiki/Hypre|Hypre] (High Performance Preconditioners), developed at the [http://computation.llnl.gov/casc/ Center for Applied Scientific Computing (CASC)] at [https://www.llnl.gov/ Lawrence Livermore National Laboratory], is a library for solving large, sparse linear systems of equations on massively parallel computers<ref>[http://acts.nersc.gov/hypre/ acts.nersc.gov - Hypre]</ref>. The main strength of Hypre is availability of high performance parallel [https://en.wikipedia.org/wiki/Multigrid_method multigrid] [https://en.wikipedia.org/wiki/Preconditioner preconditioners] for both structured and unstructured grid problems.
 
 == Building Hypre 2.10.0b ==
 
 We'll build Hypre 2.10.0b with [[Intel MPI]] and [[Intel MKL]] using Intel compilers.
 
-{{Item}} Download the latest [http://computation.llnl.gov/project/linear_solvers/software.php Hypre release] (2.10.0b) and save the tar ball at ''/scratch'' on [[Hyades]].:
+Download the latest [http://computation.llnl.gov/project/linear_solvers/software.php Hypre release] (2.10.0b) and save the tar ball at ''/scratch'' on [[Hyades]].:
 
-{{Item}} Unpack the tar ball:
+Unpack the tar ball:
 <pre>
 $ cd /scratch
 $ tar xvfz hypre-2.10.0b.tar.gz
 </pre>
 
-{{Item}} Configure, compile, and install the Hypre library<ref>[http://wiki.hpc.ufl.edu/doc/Hypre wiki.hpc.ufl.edu - Hypre]</ref>
+Configure, compile, and install the Hypre library<ref>[http://wiki.hpc.ufl.edu/doc/Hypre wiki.hpc.ufl.edu - Hypre]</ref>
 <pre>
 $ cd hypre-2.10.0b/src
 $ export CC=mpiicc
@@ -32,19 +32,19 @@ $ make install
 
 == Using Hypre ==
 
-Hypre 2.10.0b is installed at {{Span|/pfs/sw/parallel/impi_intel/hypre-2.10.0b|color=blue}}. To facilitate the usage of Hypre, I've created a [[module]] {{Span|hypre}} to set up environment for the synonymous library<ref>[https://gcc.gnu.org/onlinedocs/gcc-4.8.4/gcc/Environment-Variables.html Environment Variables Affecting GCC]</ref>.
+Hypre 2.10.0b is installed at '''/pfs/sw/parallel/impi_intel/hypre-2.10.0b|color=blue'''. To facilitate the usage of Hypre, I've created a [[module]] '''hypre''' to set up environment for the synonymous library<ref>[https://gcc.gnu.org/onlinedocs/gcc-4.8.4/gcc/Environment-Variables.html Environment Variables Affecting GCC]</ref>.
 
-{{Item}} To display information about the module:
+To display information about the module:
 <pre>
 $ module show hypre
 </pre>
 
-{{Item}} To load the module:
+To load the module:
 <pre>
 $ module load hypre
 </pre>
 
-=== Documentation ===
+== Documentation ==
 * [http://computation.llnl.gov/project/linear_solvers/download/hypre-2.10.0b_usr_manual.pdf Hypre 2.10.0b User's Manual]
 * [http://computation.llnl.gov/project/linear_solvers/download/hypre-2.10.0b_ref_manual.pdf Hypre 2.10.0b Reference Manual]
 
