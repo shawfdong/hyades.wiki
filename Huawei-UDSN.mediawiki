@@ -1,18 +1,18 @@
-Unified Distributed Storage Nodes (UDSN) are 2U enclosures of [[Huawei_SoD|SoD]] nodes of the the [[Huawei Universal Distributed Storage]]. Each UDSN holds two (2x) independent UM680 blade servers, which are installed in slot 1 and slot 2 located in the front of the chassis; and each UM680 blade carries a [[#Switches|Gigabit Ethernet switch]] and eight (8x) SoD nodes.
+Unified Distributed Storage Nodes (UDSN) are 2U enclosures of [[Huawei-SoD|SoD]] nodes of the the [[Huawei Universal Distributed Storage]]. Each UDSN holds two (2x) independent UM680 blade servers, which are installed in slot 1 and slot 2 located in the front of the chassis; and each UM680 blade carries a [[Huawei-UDSN#Switches|Gigabit Ethernet switch]] and eight (8x) SoD nodes.
 
-The [[wikipedia:Intelligent_Platform_Management_Interface#Baseboard_management_controller|Baseboard Management Controller (BMC)]] on UDSN can be accessed via SSH or telnet, e.g.:
+The [https://en.wikipedia.org/wiki/Intelligent_Platform_Management_Interface#Baseboard_management_controller Baseboard Management Controller (BMC)] on UDSN can be accessed via SSH or telnet, e.g.:
 <pre>
 # ssh UDSN_0101
 # telnet -l root UDSN_0101
 </pre>
 
-{{Item}} The BMCs, ''STM-spear300'', appear to be made by [http://www.st.com/web/en/home.html STMicroelectronics]. And they run [http://www.windriver.com/ Wind River] Linux release 3.0.
+The BMCs, ''STM-spear300'', appear to be made by [http://www.st.com/web/en/home.html STMicroelectronics]. And they run [http://www.windriver.com/ Wind River] Linux release 3.0.
 
-{{Item}} The CPU on each BMC appears to be a [http://www.arm.com/products/processors/classic/arm9/arm926.php ARM926EJ-S processor] at 166MHz.
+The CPU on each BMC appears to be a [http://www.arm.com/products/processors/classic/arm9/arm926.php ARM926EJ-S processor] at 166MHz.
 
-{{Item}} There is 128MB memory on each BMC.
+There is 128MB memory on each BMC.
 
-{{Item}} There is 64MB of [[wikipedia:Flash_memory#NOR_flash|NOR flash]] on each BMC. 
+There is 64MB of [https://en.wikipedia.org/wiki/Flash_memory#NOR_flash NOR flash] on each BMC. 
 <pre>
 # cat /proc/mtd 
 dev:    size   erasesize  name
@@ -33,7 +33,7 @@ and /dev/mtdblock5, a JFFS2 (Journaling Flash File System version 2), is mounted
 
 == Network Configuration ==
 
-Besides an [[Huawei_Universal_Distributed_Storage#IP_Addresses|IP address in the Storage Plane]], every BMC on UDSN has the following same set of IP addresses:
+Besides an [[Huawei-Universal-Distributed-Storage#IP_Addresses|IP address in the Storage Plane]], every BMC on UDSN has the following same set of IP addresses:
 {| class="wikitable"
 |-
 ! Interface !! IP Address !! Netmask !! VLAN
@@ -49,10 +49,10 @@ Besides an [[Huawei_Universal_Distributed_Storage#IP_Addresses|IP address in the
 | eth2 || 192.168.6.17 || 255.255.255.0 ||
 |}
 
-eth0 is connected to the [[#Switches|switch]] of the UM680 blade in slot 1; and eth1 in slot 2. Other than that, I am not sure what purpose those network configurations serve.
+eth0 is connected to the [[Huawei-UDSN#Switches|switch]] of the UM680 blade in slot 1; and eth1 in slot 2. Other than that, I am not sure what purpose those network configurations serve.
 
 == Switches ==
-There are two (2x) Huawei Quidway S5300 gigabit switches inside ''each'' UDSN enclosure, one on each UM680 blade. The IP addresses of the 2 switches are {{Span|192.168.0.18}} & {{Span|192.168.1.18}}, respectively. The switches can be accessed from the BMC on a UDSN, via telnet:
+There are two (2x) Huawei Quidway S5300 gigabit switches inside ''each'' UDSN enclosure, one on each UM680 blade. The IP addresses of the 2 switches are '''192.168.0.18''' & '''192.168.1.18''', respectively. The switches can be accessed from the BMC on a UDSN, via telnet:
 <pre>
 root@BMC:/#telnet 192.168.0.18
 </pre>
@@ -140,10 +140,9 @@ Baseboard Management Controller (BMC) is the main controller of an IPMI sub-syst
 <pre>
 #ipmctool 
 
-==============================================================================
  			 Ipmctool v1.04
  	 WARRNING: this tool only for developing purpose!
-==============================================================================
+
  0	 Fpga graceful load.		 e.g. ipmctool 0 <filename>
  1	 Check i2c device reading.	 e.g. ipmctool 1
  2	 Read fans duty.		 e.g. ipmctool 2
@@ -171,12 +170,9 @@ Baseboard Management Controller (BMC) is the main controller of an IPMI sub-syst
  24	 Read eeprom to file.		 e.g. ipmctool 24 [filename]
  25	 Erase & read eeprom to file.	 e.g. ipmctool 25
  26	 Read from raid.		 e.g. ipmctool 26 
-==============================================================================
+
 Uasge:ipmctool <option> <param...>
 </pre>
 
 == References ==
 <references />
-
-[[Category:Storage]]
-[[Category:Network]]

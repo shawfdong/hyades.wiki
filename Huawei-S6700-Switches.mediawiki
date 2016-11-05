@@ -502,7 +502,7 @@ return
 
 == Cabinet02_LSW6700 ==
 
-The [[Huawei-Universal-Distributed_Storage#IP_Addresses|IP address of Cabinet02_LSW6700]] is 172.16.1.1. Cabinet02_LSW6700 is a single S6700 switch on [[Huawei-UDS-Deployment-Diagrams#Rack-2_Deployment|cabinet 2]]. Use [[SSH-on-Huawei-Switch|SSH]] to access the switch:
+The [[Huawei-Universal-Distributed-Storage#IP_Addresses|IP address of Cabinet02_LSW6700]] is 172.16.1.1. Cabinet02_LSW6700 is a single S6700 switch on [[Huawei-UDS-Deployment-Diagrams#Rack-2_Deployment|cabinet 2]]. Use [[SSH-on-Huawei-Switch|SSH]] to access the switch:
 <pre>
 ssh client001@172.16.1.1
 </pre>

@@ -2,15 +2,13 @@ Deployment Diagrams for the [[Huawei Universal Distributed Storage]].
 
 == Rack-1 Deployment ==
 
-[[File:Huawei_Rack-1_Deployment.png|800px|link=https://pleiades.ucsc.edu/hyades/images/c/c9/Huawei_Rack-1_Deployment.png|Huawei Rack-3 Deployment]]
+[[https://github.com/shawfdong/hyades/blob/master/images/Huawei_Rack-1_Deployment.png|Huawei Rack-1 Deployment]]
 
 == Rack-2 Deployment ==
 
-[[File:Huawei_Rack-2_Deployment.png|800px|link=https://pleiades.ucsc.edu/hyades/images/3/38/Huawei_Rack-2_Deployment.png|Huawei Rack-2 Deployment]]
+[[https://github.com/shawfdong/hyades/blob/master/images/Huawei_Rack-2_Deployment.png|Huawei Rack-2 Deployment]]
 
 == Rack-3 Deployment ==
 
-[[File:Huawei_Rack-3_Deployment.png|800px|link=https://pleiades.ucsc.edu/hyades/images/4/46/Huawei_Rack-3_Deployment.png|Huawei Rack-3 Deployment]]
+[[https://github.com/shawfdong/hyades/blob/master/images/Huawei_Rack-3_Deployment.png|Huawei Rack-3 Deployment]]
 
-[[Category:Network]]
-[[Category:Storage]]
