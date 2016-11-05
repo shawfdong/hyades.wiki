@@ -1,61 +1,57 @@
-We'll use VirtualBox VMs to test GlusterFS.
+[https://www.gluster.org/ GlusterFS] is a scale-out network-attached storage file system. It aggregates various storage servers over Ethernet or Infiniband RDMA interconnect into one large parallel network file system. By default, files are stored whole, but striping of files across multiple remote volumes is also supported. The final volume may then be mounted by the client host using its own native protocol via the FUSE mechanism, using NFS v3 protocol using a built-in server translator, or accessed via gfapi client library. Native-protocol mounts may then be re-exported e.g. via the kernel NFSv4 server, SAMBA, or the object-based OpenStack Storage (Swift) protocol using the "UFO" (Unified File and Object) translator.
 
-1. NAT Network
+We'll test GlusterFS, by creating a virtual cluster using [https://www.virtualbox.org/ VirtualBox] on my HP xw8600 Workstation. 
 
-10.0.2.0/24
+== Networking ==
 
-Oddly, all VMs have the same IP address: 10.0.2.15 !!!
-
-
-2. VirtualBox Host-Only Network:
-
-192.168.56.0/24
-
-DHCP Server:
-
+We use a '''VirtualBox Host-Only Network''' for the cluster<ref>[https://www.virtualbox.org/manual/ch06.html VirtualBox - Virtual networking]</ref>. The subnet is '''192.168.56.0/24''', and the DHCP Server is configure as the following:
+<pre>
 Server Address: 192.168.56.100
 Server Mask: 255.255.255.0
 Lower Address Bound: 192.168.56.101
 Upper Address Bound: 192.168.56.254
+</pre>
 
+'''Note''' VirtualBox '''NAT Network''' won't work, because all VMs will be assigned the same IP address (e.g., 10.0.2.15)!
 
-GlusterFS:
+== GlusterFS repos ==
 
-1. Storage SIG Yum Repos
+We use CentOS 6 on both the server and client VMs.
 
-* https://wiki.centos.org/SpecialInterestGroup/Storage/gluster-Quickstart
-
-2. EPEL:
-
-* http://www.tecmint.com/introduction-to-glusterfs-file-system-and-installation-on-rhelcentos-and-fedora/
-* https://www.howtoforge.com/high-availability-storage-with-glusterfs-3.2.x-on-centos-6.3-automatic-file-replication-mirror-across-two-storage-servers
-
-Let's use EPEL.
-
+Install the [https://fedoraproject.org/wiki/EPEL EPEL] repo<ref>[https://www.howtoforge.com/high-availability-storage-with-glusterfs-3.2.x-on-centos-6.3-automatic-file-replication-mirror-across-two-storage-servers High-Availability Storage With GlusterFS 3.2.x On CentOS 6.3 - Automatic File Replication (Mirror) Across Two Storage Servers]</ref><ref>[http://www.tecmint.com/introduction-to-glusterfs-file-system-and-installation-on-rhelcentos-and-fedora/ Introduction to GlusterFS (File System) and Installation on RHEL/CentOS and Fedora]</ref>::
 <pre>
 # yum install epel-release
 </pre>
 
-But EPEL no longer provides glusterfs-server. Use:
+But EPEL no longer provides ''glusterfs-server''. Let's install the ''glusterfs-epel'' repo:
 <pre>
 # wget -P /etc/yum.repos.d http://download.gluster.org/pub/gluster/glusterfs/LATEST/EPEL.repo/glusterfs-epel.repo
+</pre>
+
+== GlusterFS servers ==
+
+There are 4 servers in the virtaul cluster.
+
+Install the ''glusterfs-server'' package on one VM:
+<pre>
 # yum install glusterfs-server
 # chkconfig glusterfsd on
+</pre>
 
+Shutdown the VM:
+<pre>
 # halt -p
 </pre>
 
-Clone VM: Clone type: Full Clone. Check "Reinitialize the MAC address of all network cards".
+Make 3 clones of the VM. For each clone, select the '''Full Clone''' type, and check "Reinitialize the MAC address of all network cards".
 
-Modify:
-# /etc/udev/rules.d/70-persistent-net.rules
-# /etc/sysconfig/network HOSTNAME=c6-1.local
-# /etc/sysconfig/network-scripts/ifcfg-eth0
-# /etc/sysconfig/network-scripts/ifcfg-eth1
-</pre>
+Modify the following files on each VM:
+* /etc/udev/rules.d/70-persistent-net.rules
+* /etc/sysconfig/network
+* /etc/sysconfig/network-scripts/ifcfg-eth0
+* /etc/sysconfig/network-scripts/ifcfg-eth1
 
-
-/etc/hosts:
+And add the following lines to '''/etc/hosts''':
 <pre>
 192.168.56.11 c6-1.local c6-1
 192.168.56.12 c6-2.local c6-2
@@ -63,6 +59,7 @@ Modify:
 192.168.56.14 c6-4.local c6-4
 </pre>
 
+Add a 8GB second drive to each server:
 <pre>
 # fdisk /dev/sdb
 
@@ -97,6 +94,7 @@ Calling ioctl() to re-read partition table.
 Syncing disks.
 </pre>
 
+Create an XFS file system on the second drive:
 <pre>
 # mkfs.xfs -i size=512 /dev/sdb1
 meta-data=/dev/sdb1              isize=512    agcount=4, agsize=524119 blks
@@ -107,30 +105,27 @@ naming   =version 2              bsize=4096   ascii-ci=0
 log      =internal log           bsize=4096   blocks=2560, version=2
          =                       sectsz=512   sunit=0 blks, lazy-count=1
 realtime =none                   extsz=4096   blocks=0, rtextents=0
-</pre>
 
-<pre>
 # xfs_admin -L brick /dev/sdb1
 writing all SBs
 new label = "brick"
-</pre>
 
-<pre>
 # mkdir /brick
 </pre>
 
-/etc/fstab:
+Add the following line to '''/etc/fstab''':
 <pre>
 /dev/sdb1               /brick                  xfs     defaults        1 2
 </pre>
 
-Let's disable iptables:
+Let's disable ''iptables'':
 <pre>
 # chkconfig iptables off
-# reboot
 </pre>
 
+Reboot all the servers.
 
+=== Adding Servers to Trusted Storage Pool ===
 <pre>
 [root@c6-1 ~]# gluster peer probe c6-2
 peer probe: success.
@@ -138,7 +133,11 @@ peer probe: success.
 peer probe: success.
 [root@c6-1 ~]# gluster peer probe c6-4
 peer probe: success.
+</pre>
 
+=== Verifying the peer status ===
+On ''c6-1'':
+<pre>
 [root@c6-1 ~]# gluster peer status
 Number of Peers: 3
 
@@ -155,6 +154,7 @@ Uuid: 4fe2f9df-36d3-4bcb-870c-372c3dc8aaf7
 State: Peer in Cluster (Connected)
 </pre>
 
+On ''c6-2'':
 <pre>
 [root@c6-3 ~]# gluster peer status
 Number of Peers: 3
@@ -172,16 +172,18 @@ Uuid: 4fe2f9df-36d3-4bcb-870c-372c3dc8aaf7
 State: Peer in Cluster (Connected)
 </pre>
 
+=== Creating a Replicated Volume ===
 <pre>
 # gluster volume create gfs replica 2 c6-1:/brick c6-2:/brick c6-3:/brick c6-4:/brick
 volume create: gfs: failed: The brick c6-1:/brick is a mount point. Please create a sub-directory under the mount point and use that as the brick directory. Or use 'force' at the end of the command if you want to override this behavior.
 </pre>
 
+Let's create a sub-directory under the mount point on each server:
 <pre>
-[root@c6-1 ~]# mkdir /brick/gfs
-[root@c6-4 ~]# mkdir /brick/gfs
+# mkdir /brick/gfs
 </pre>
 
+Try to create a replicated volume again:
 <pre>
 [root@c6-1 ~]# gluster volume create gfs replica 2 c6-1:/brick/gfs c6-2:/brick/gfs c6-3:/brick/gfs c6-4:/brick/gfs
 volume create: gfs: success: please start the volume to access data
@@ -206,8 +208,9 @@ Options Reconfigured:
 performance.readdir-ahead: on
 </pre>
 
+== GlusterFS clients ==
 
-GlusterFS client:
+=== Native GlusterFS client ===
 <pre>
 # yum install epel-release
 
@@ -226,42 +229,22 @@ Filesystem            Size  Used Avail Use% Mounted on
 tmpfs                 1.9G     0  1.9G   0% /dev/shm
 /dev/sda1             477M   57M  395M  13% /boot
 c6-1:/gfs              16G   65M   16G   1% /gfs
-
 </pre>
 
-NFS client:
+=== NFS client ===
+Install '''nfs-utils''':
 <pre>
-# yum install nfs-utils
-
-[root@c6-0 ~]# mount -t nfs c6-4:/gfs /nfs
-mount.nfs: rpc.statd is not running but is required for remote locking.
-mount.nfs: Either use '-o nolock' to keep locks local, or start statd.
-mount.nfs: an incorrect mount option was specified
-
-[root@c6-0 ~]# mount -t nfs -o nolock c6-4:/gfs /nfs
+[root@c6-0 ~]# yum install nfs-utils
 </pre>
 
-However,
+Make sure '''nfslock''' is started; then mount the GlusterFS using NFS v3 protocol:
 <pre>
-[root@c6-4 ~]# chkconfig --list | grep nfs
-nfs             0:off   1:off   2:off   3:off   4:off   5:off   6:off
-nfslock         0:off   1:off   2:off   3:on    4:on    5:on    6:off
-
-[root@c6-4 ~]# ps aux | grep stat
-rpcuser   1520  0.0  0.1  26488  4444 ?        Ss   14:55   0:00 /sbin/rpc.statd
-</pre>
-
-
-Reboot to make sure nfslock is started on the client:
-<pre>
-# chkconfig --list | grep nfs
-nfs             0:off   1:off   2:off   3:off   4:off   5:off   6:off
-nfslock         0:off   1:off   2:off   3:on    4:on    5:on    6:off
-
 [root@c6-0 ~]# /etc/init.d/nfslock status
 rpc.statd (pid  1220) is running...
 [root@c6-0 ~]# mount -t nfs -o tcp c6-2:/gfs /nfs
-[root@c6-0 ~]# mount -t glusterfs c6-4:/gfs /gfs
 </pre>
 
-It works now!
+You can even simultaneously mount the same GlusterFS using the native protocol:
+<pre>
+[root@c6-0 ~]# mount -t glusterfs c6-4:/gfs /gfs
+</pre>
