@@ -4,7 +4,7 @@ There are six '''Object Storage service Controllers (OSC)''' in the [[Huawei Uni
 
 The 4x Gigabit Network Interfaces, '''eth0''' &ndash; '''eth3''', are unused on each OMS. 
 
-{{Item}} The 2x 10GbE NICs, eth4 & eth5, are bonded together into a ''channel bonding interface'' '''bond5'''. The IP addresses of bond5 are 172.16.1.11 &ndash; 13 & 172.16.2.11 &ndash; 13, on OSC01 &ndash; OSC06 respectively:
+The 2x 10GbE NICs, eth4 & eth5, are bonded together into a ''channel bonding interface'' '''bond5'''. The IP addresses of bond5 are 172.16.1.11 &ndash; 13 & 172.16.2.11 &ndash; 13, on OSC01 &ndash; OSC06 respectively:
 <pre>
 OSC01:~ # cat /etc/sysconfig/network/ifcfg-bond5 
 BONDING_MASTER='yes'
@@ -29,7 +29,7 @@ BOOTPROTO='none'
 ETHTOOL_OPTIONS='-K eth5 lro off'
 </pre>
 
-{{Item}} Two VLAN interfaces, '''vlan3076'''  & '''vlan3078''', are then created on bond5:
+Two VLAN interfaces, '''vlan3076'''  & '''vlan3078''', are then created on bond5:
 <pre>
 # cat /etc/sysconfig/network/ifcfg-vlan3076
 BOOTPROTO='static'
@@ -44,7 +44,7 @@ STARTMODE='auto'
 USERCONTROL='no'
 </pre>
 
-{{Item}} A bridge interface '''br1''' is created on vlan3078. The IP addresses of br1 are 128.114.126.244 &ndash; 249, on OSC01 &ndash; OSC06 respectively:
+A bridge interface '''br1''' is created on vlan3078. The IP addresses of br1 are 128.114.126.244 &ndash; 249, on OSC01 &ndash; OSC06 respectively:
 <pre>
 OSC01:~ # cat /etc/sysconfig/network/ifcfg-br1     
 BOOTPROTO='static'
@@ -58,7 +58,7 @@ STARTMODE='auto'
 USERCONTROL='no'
 </pre>
 
-{{Item}} A bridge interface '''br2''' is created on vlan3076. The IP addresses of br2 are 172.16.6.5 &ndash; 10, on OSC01 &ndash; OSC06 respectively:
+A bridge interface '''br2''' is created on vlan3076. The IP addresses of br2 are 172.16.6.5 &ndash; 10, on OSC01 &ndash; OSC06 respectively:
 <pre>
 OSC01:~ # cat /etc/sysconfig/network/ifcfg-br2
 BOOTPROTO='static'
