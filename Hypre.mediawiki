@@ -2,7 +2,7 @@
 
 == Building Hypre 2.10.0b ==
 
-We'll build Hypre 2.10.0b with [[Intel MPI]] and [[Intel MKL]] using Intel compilers.
+We'll build Hypre 2.10.0b with Intel MPI and [[Intel MKL]] using Intel compilers.
 
 Download the latest [http://computation.llnl.gov/project/linear_solvers/software.php Hypre release] (2.10.0b) and save the tar ball at ''/scratch'' on [[Hyades]].:
 
