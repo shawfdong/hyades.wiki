@@ -36,8 +36,8 @@ To add a boot entry in GRUB legacy, it is a simple affair of editing the text fi
 
 So there is an extra level of indirection! Now we need to create a custom script to add the Windows entry in the grub2 menu. 
 
-{{Check}} Create a file '''/etc/grub.d/15_windows''', with the following content:
-<syntaxhighlight lang="bash">
+Create a file '''/etc/grub.d/15_windows''', with the following content:
+<pre>
 #! /bin/sh
 set -e
 echo "Adding Windows 7" >&2
@@ -47,14 +47,14 @@ set root=(hd0,1)
 chainloader +1
 }
 EOF
-</syntaxhighlight>
+</pre>
 
-{{Check}} Make the script executable:
+Make the script executable:
 <pre>
 # chmod +x /etc/grub.d/15_windows
 </pre>
 
-{{Check}} Update the grub2 configuration file:
+Update the grub2 configuration file:
 <pre>
 # grub2-mkconfig -o /boot/grub2/grub.cfg
 </pre>
