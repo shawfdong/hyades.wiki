@@ -98,5 +98,3 @@ For private IP addresses, we adopt the numbering scheme of '''${subnet}'''.'''${
 |-
 | [[Dell_8132F_Switch|10GbE]] || 1x Dell 8132F 10GbE switch || 10.6.0.2
 |}
- 
-[[Category:Network]]

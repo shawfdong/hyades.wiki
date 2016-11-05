@@ -97,7 +97,7 @@ NULL0                       up    up(s)       0%     0%          0          0
 Vlanif1                     up    down        --     --          0          0
 Vlanif4094                  up    up          --     --          0          0
 </pre>
-The 10GbE ports are connected to the [[Huawei S6700 Switches]]; and the GbE ports are connected to the [[Huawei_SoD|SoD]] nodes. '''Note''' that each switch is connected to all 16 SoD nodes in a UDSN enclosure, providing redundant paths to every SoD node. 
+The 10GbE ports are connected to the [[Huawei S6700 Switches]]; and the GbE ports are connected to the [[Huawei-SoD|SoD]] nodes. '''Note''' that each switch is connected to all 16 SoD nodes in a UDSN enclosure, providing redundant paths to every SoD node. 
 
 == Services ==
 <pre>

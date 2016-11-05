@@ -1,4 +1,4 @@
-'''Hyades''' is the Master Node of the [[Hyades:About|synonymous Supercomputer]] at UCSC. It is a [[Dell PowerEdge]] R820 server, equipped with four (4x) 8-core Intel Sandy Bridge [http://ark.intel.com/products/64607/Intel-Xeon-Processor-E5-4620-16M-Cache-2_20-GHz-7_20-GTs-Intel-QPI Xeon E5-4620] processors at 2.20GHz, and 128 GB memory.
+'''Hyades''' is the Master Node of the Hyades cluster. It is a [[Dell PowerEdge]] R820 server, equipped with four (4x) 8-core Intel Sandy Bridge [http://ark.intel.com/products/64607/Intel-Xeon-Processor-E5-4620-16M-Cache-2_20-GHz-7_20-GTs-Intel-QPI Xeon E5-4620] processors at 2.20GHz, and 128 GB memory.
 
 == Storage ==
 
@@ -78,14 +78,14 @@ There are 4 on-board Broadcom Ethernet interfaces:
 01:00.2 Ethernet controller: Broadcom Corporation NetXtreme II BCM57800 1/10 Gigabit Ethernet (rev 10)
 01:00.3 Ethernet controller: Broadcom Corporation NetXtreme II BCM57800 1/10 Gigabit Ethernet (rev 10)
 </pre>
-The first 2 ({{Span|em1}} & {{Span|em2}}) are 10GbE interfaces; and remaining 2 ({{Span|em3}} & {{Span|em4}}) are GbE interfaces.
+The first 2 ('''em1''' & '''em2''') are 10GbE interfaces; and remaining 2 ('''em3''' & '''em4''') are GbE interfaces.
 
 There is a [http://www.mellanox.com/page/products_dyn?product_family=62 Mellanox ConnectX-2 VPI single-port adapter]:
 <pre>
 # lspci | grep Mellanox
 41:00.0 InfiniBand: Mellanox Technologies MT26428 [ConnectX VPI PCIe 2.0 5GT/s - IB QDR / 10GigE] (rev b0)
 </pre>
-which can be configured either as QDR InfiniBand or 10 GbE. Since the interface is InfiniBand by default, there is no need to modify {{Span|/etc/rdma/mlx4.conf}}, which can be left blank (see also [[Pleiades]]).
+which can be configured either as QDR InfiniBand or 10 GbE. Since the interface is InfiniBand by default, there is no need to modify '''/etc/rdma/mlx4.conf''', which can be left blank (see also [[Pleiades]]).
 
 The IP addresses of the network interfaces are (see also [[Hyades Networks]]):
 {| class="wikitable"
@@ -105,4 +105,3 @@ The IP addresses of the network interfaces are (see also [[Hyades Networks]]):
 | ipmi0 || 10.9.8.1 || IPMI || 10.9.0.0 || 255.255.0.0
 |}
 
-[[Category:Hardware]]
