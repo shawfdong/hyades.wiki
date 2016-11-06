@@ -1,14 +1,14 @@
-[[Aesyle]] is our testbed for [[wikipedia:Xeon_Phi|MIC (Many Integrated Core)]] computing. The node is equipped with two (2x) ''Sandy Bridge'' [http://ark.intel.com/products/64586/Intel-Xeon-Processor-E5-2630L-15M-Cache-2_00-GHz-7_20-GTs-Intel-QPI Xeon E5-2630L processors] at 2.0 GHz, two (2x) ''Knights Corner'' [http://ark.intel.com/products/71992/Intel-Xeon-Phi-Coprocessor-5110P-8GB-1_053-GHz-60-core Xeon Phi Coprocessors 5110P], as well as 64 GB memory and one 500GB hard drive.
+[[Aesyle]] is our testbed for [https://en.wikipedia.org/wiki/Xeon_Phi MIC (Many Integrated Core)] computing. The node is equipped with two (2x) ''Sandy Bridge'' [http://ark.intel.com/products/64586/Intel-Xeon-Processor-E5-2630L-15M-Cache-2_00-GHz-7_20-GTs-Intel-QPI Xeon E5-2630L processors] at 2.0 GHz, two (2x) ''Knights Corner'' [http://ark.intel.com/products/71992/Intel-Xeon-Phi-Coprocessor-5110P-8GB-1_053-GHz-60-core Xeon Phi Coprocessors 5110P], as well as 64 GB memory and one 500GB hard drive.
 
 It is instructive to compare the double precision peak performance of Xeon E5-2630L vs. that of Xeon Phi 5110P:
-* Xeon E5-2630L: {{Span|96 GFLOPS}} = 2.0 (GHz) x 6 (cores) x 256/64 ([[wikipedia:Advanced_Vector_Extensions|AVX]]) x 2 ([[wikipedia:Multiply–accumulate_operation|FMA]])
-* Xeon Phi 5110P: {{Span|1.01 TFLOPS}} = 1.053 (GHz) x 60 (cores) x 512/64 ([[wikipedia:Advanced_Vector_Extensions|AVX]]) x 2 ([[wikipedia:Multiply–accumulate_operation|FMA]])
+* Xeon E5-2630L: '''96 GFLOPS''' = 2.0 (GHz) x 6 (cores) x 256/64 ([https://en.wikipedia.org/wiki/Advanced_Vector_Extensions AVX]) x 2 ([https://en.wikipedia.org/wiki/Multiply–accumulate_operation FMA])
+* Xeon Phi 5110P: '''1.01 TFLOPS''' = 1.053 (GHz) x 60 (cores) x 512/64 ([https://en.wikipedia.org/wiki/Advanced_Vector_Extensions AVX]) x 2 ([https://en.wikipedia.org/wiki/Multiply–accumulate_operation FMA])
 
 so Xeon Phi 5110P is about 10 times as fast as Xeon E5-2630L. You should keep this ratio in mind when you load-balance between Xeon cores and Xeon Phi cores.
 
 == Accessing Aesyle ==
 
-The node has a public IP address as well as a few private ones. The public hostname is {{Span|aesyle.ucsc.edu}} (IP: 128.114.126.227). As long as you have a valid account on [[Hyades]], you can [[SSH]] to Aesyle, using the same username,
+The node has a public IP address as well as a few private ones. The public hostname is '''aesyle.ucsc.edu''' (IP: 128.114.126.227). As long as you have a valid account on [[Hyades]], you can [[SSH]] to Aesyle, using the same username,
 password or SSH key as those for Hyades:
 <pre>
 $ ssh -l username aesyle.ucsc.edu
@@ -29,16 +29,16 @@ In order to enable connection to and from the Xeon Phi coprocessors by using [[S
 
 == Computing Environment ==
 
-Aesyle's environment is almost identical to those of other nodes in the Hyades cluster. The NFS shares are served from the FreeBSD file server via the private 10GbE [[Hyades_Networks|network]] and mounted at {{Span|/home}} and {{Span|/trove}}, respectively. The Lustre file system is mounted at {{Span|/pfs}}. 3 modules are loaded by default on Aesyle, providing basic environment for MIC computing:
+Aesyle's environment is almost identical to those of other nodes in the Hyades cluster. The NFS shares are served from the FreeBSD file server via the private 10GbE [[Hyades-Networks|network]] and mounted at '''/home''' and '''/trove''', respectively. The Lustre file system is mounted at '''/pfs'''. 3 modules are loaded by default on Aesyle, providing basic environment for MIC computing:
 <pre>
 [aesyle]$ module list
 Currently Loaded Modulefiles:
   1) intel_mpi/4.1.3          2) intel_compilers/14.0.1   3) intel_mic
 </pre>
 
-Each of Xeon Phi coprocessors runs an embedded Linux OS in memory. When the coprocessor starts up, its boot-loader loads a root file system and Linux kernel that are stored on the host system. I've customized the root file system such that {{Span|/home} and {{Span|/pfs}} are mounted on the coprocessors too, in order to provide a consistent user environment on both the host and the coprocessors.
+Each of Xeon Phi coprocessors runs an embedded Linux OS in memory. When the coprocessor starts up, its boot-loader loads a root file system and Linux kernel that are stored on the host system. I've customized the root file system such that '''/home} and '''/pfs''' are mounted on the coprocessors too, in order to provide a consistent user environment on both the host and the coprocessors.
 
-The 2 Xeon Phi coprocessors are named {{Span|mic0}} and {{Span|mic1}}, respectively. Once you are on aesyle, you can log onto them using [[SSH]]:
+The 2 Xeon Phi coprocessors are named '''mic0''' and '''mic1''', respectively. Once you are on aesyle, you can log onto them using [[SSH]]:
 <pre>
 [aesyle]$ ssh mic0
 </pre>
@@ -47,7 +47,7 @@ or
 [aesyle]$ ssh mic1
 </pre>
 
-Once you are in, you'll see a mostly familiar Linux environment. Feel free to explore its every nook and cranny. '''NOTE''' the embedded Linux utilizes [[wikipedia:BusyBox|BusyBox]] to provide a number of UNIX tools. The usage of these tools may differ slightly when compared to the usage of similar tools on the host Linux.
+Once you are in, you'll see a mostly familiar Linux environment. Feel free to explore its every nook and cranny. '''NOTE''' the embedded Linux utilizes [https://en.wikipedia.org/wiki/BusyBox BusyBox] to provide a number of UNIX tools. The usage of these tools may differ slightly when compared to the usage of similar tools on the host Linux.
 
 It is worth noting that the embedded Linux sees a total of 240 cores/processors in each Xeon Phi 5110P, although there are only 60 physical cores in each coprocessor:
 <pre>
@@ -55,15 +55,15 @@ It is worth noting that the embedded Linux sees a total of 240 cores/processors 
 240
 </pre>
 
-The Xeon Phi coprocessors utilizes hardware multithreading on each physical core &ndash; 4 threads per core &ndash; as a key to mask the latencies inherent in an in-order microarchitecture. This should not be confused with [[wikipedia:Hyper-threading|Hyper-Threading]] on Intel Xeon processors that exists primarily to more fully feed a dynamic execution engine. For Xeon Phi, the number of threads per core utilized is a tunable parameter in an application and should be set based on experience running the application.
+The Xeon Phi coprocessors utilizes hardware multithreading on each physical core &ndash; 4 threads per core &ndash; as a key to mask the latencies inherent in an in-order microarchitecture. This should not be confused with [https://en.wikipedia.org/wiki/Hyper-threading Hyper-Threading] on Intel Xeon processors that exists primarily to more fully feed a dynamic execution engine. For Xeon Phi, the number of threads per core utilized is a tunable parameter in an application and should be set based on experience running the application.
 
 == MIC Execution Modes ==
 
-There are 3 {{Span|execution modes}} of running applications on the Xeon Phi coprocessors: native, symmetric & offload<ref>[https://software.intel.com/en-us/articles/intel-xeon-phi-programming-environment Intel Xeon Phi Programming Environment]</ref>.
+There are 3 '''execution modes''' of running applications on the Xeon Phi coprocessors: native, symmetric & offload<ref>[https://software.intel.com/en-us/articles/intel-xeon-phi-programming-environment Intel Xeon Phi Programming Environment]</ref>.
 
 === Native Mode ===
 
-In {{Span|native mode}}, applications run directly on Xeon Phi coprocessors<ref>[https://software.intel.com/en-us/articles/building-a-native-application-for-intel-xeon-phi-coprocessors Building a Native Application for Intel Xeon Phi Coprocessor]</ref>. Here are some examples on how to build a native application that runs directly on an Intel Xeon Phi coprocessor and its embedded Linux operating system.
+In '''native mode''', applications run directly on Xeon Phi coprocessors<ref>[https://software.intel.com/en-us/articles/building-a-native-application-for-intel-xeon-phi-coprocessors Building a Native Application for Intel Xeon Phi Coprocessor]</ref>. Here are some examples on how to build a native application that runs directly on an Intel Xeon Phi coprocessor and its embedded Linux operating system.
 
 ==== Serial Programs ====
 To cross-compile [http://pleiades.ucsc.edu/codes/hello.c hello.c], a serial "Hello world" program written in C, using the Intel C compiler, run:
@@ -72,9 +72,9 @@ To cross-compile [http://pleiades.ucsc.edu/codes/hello.c hello.c], a serial "Hel
 [aesyle]$ icc -mmic hello.c -o hello.icc.k1om
 </pre>
 '''NOTE'''
-* {{Span|-mmic}} enables cross-compiling of applications for the MIC Knights Corner microarchitecture.
-* The default optimization level for the Intel compilers is {{Span|-O2}}.
-* The binary, {{Span|hello.icc.k1om}}, can run ''only'' on Xeon Phi coprocessors.
+* '''-mmic''' enables cross-compiling of applications for the MIC Knights Corner microarchitecture.
+* The default optimization level for the Intel compilers is '''-O2'''.
+* The binary, '''hello.icc.k1om''', can run ''only'' on Xeon Phi coprocessors.
 
 Since the Lustre file system is directly mounted on the Xeon Phi coprocessors, you can run the MIC binary natively with:
 <pre>
@@ -90,14 +90,14 @@ Hello, world!
 [mic1]$ exit
 </pre>
 
-{{Item}} If you prefer [https://gcc.gnu.org/ GCC], Intel MPSS comes with a few customized GCC utilities for building native MIC applications on the x86_64 host, located in {{Span|/usr/linux-k1om-4.7/bin/}}. For example, to cross-compile [http://pleiades.ucsc.edu/codes/hello.c hello.c] using gcc, run:
+If you prefer [https://gcc.gnu.org/ GCC], Intel MPSS comes with a few customized GCC utilities for building native MIC applications on the x86_64 host, located in '''/usr/linux-k1om-4.7/bin/'''. For example, to cross-compile [http://pleiades.ucsc.edu/codes/hello.c hello.c] using gcc, run:
 <pre>
 [aesyle]$ /usr/linux-k1om-4.7/bin/x86_64-k1om-linux-gcc hello.c -o hello.gcc.k1om
 </pre>
 '''NOTE'''
-* {{Span|<nowiki>-march=k1om</nowiki>}} is the default option.
-* When running {{Span|/usr/linux-k1om-4.7/bin/x86_64-k1om-linux-readelf -h}} against a MIC [[wikipedia:Executable_and_Linkable_Format|ELF]] binary, it shows the machine type (instruction set architecture) as {{Span|Intel K1OM}} (0xB5). For a list of legal values for e_machine (architecture), check ''/opt/mpss/3.4.1/sysroots/k1om-mpss-linux/usr/include/elf.h''.
-* By comparison, the machine type of an x86-64 [[wikipedia:Executable_and_Linkable_Format|ELF]] binary is {{Span|Advanced Micro Devices X86-64}} (0x3E).
+* '''-march=k1om''' is the default option.
+* When running '''/usr/linux-k1om-4.7/bin/x86_64-k1om-linux-readelf -h''' against a MIC [https://en.wikipedia.org/wiki/Executable_and_Linkable_Format ELF] binary, it shows the machine type (instruction set architecture) as '''Intel K1OM''' (0xB5). For a list of legal values for e_machine (architecture), check ''/opt/mpss/3.4.1/sysroots/k1om-mpss-linux/usr/include/elf.h''.
+* By comparison, the machine type of an x86-64 [https://en.wikipedia.org/wiki/Executable_and_Linkable_Format ELF] binary is '''Advanced Micro Devices X86-64''' (0x3E).
 
 ==== OpenMP Programs ====
 To cross-compile [http://pleiades.ucsc.edu/codes/omp_hello.c omp_hello.c], an OpenMP "Hello world" program written in C, using the Intel C compiler, run:
@@ -105,8 +105,8 @@ To cross-compile [http://pleiades.ucsc.edu/codes/omp_hello.c omp_hello.c], an Op
 [aesyle]$ icc -mmic -openmp omp_hello.c -o omp_hello.k1om
 </pre>
 where
-* {{Span|-mmic}} enables cross-compiling of applications for the MIC Knights Corner microarchitecture.
-* {{Span|-openmp}} enables the parallelizer to generate multi-threaded code based on OpenMP* directives.
+* '''-mmic''' enables cross-compiling of applications for the MIC Knights Corner microarchitecture.
+* '''-openmp''' enables the parallelizer to generate multi-threaded code based on OpenMP* directives.
 
 You can run the OpenMP program natively on the coprocessor with:
 <pre>
@@ -121,7 +121,7 @@ or you can first log onto the coprocessor, then run the OpenMP program:
 </pre>
 
 ==== MPI Programs ====
-{{Item}} To cross-compile [http://pleiades.ucsc.edu/codes/mpi_hello.c mpi_hello.c], an MPI "Hello world" program written in C, using Intel C compiler and Intel MPI, run:
+To cross-compile [http://pleiades.ucsc.edu/codes/mpi_hello.c mpi_hello.c], an MPI "Hello world" program written in C, using Intel C compiler and Intel MPI, run:
 <pre>
 [aesyle]$ mpiicc -mmic mpi_hello.c -o mpi_hello.k1om
 </pre>
@@ -140,7 +140,7 @@ or you can first log onto the coprocessor, then run the MPI program:
 
 === Symmetric Mode ===
 
-In {{Span|symmetric mode}}, applications run on both the host processors and the coprocessors at the same time.
+In '''symmetric mode''', applications run on both the host processors and the coprocessors at the same time.
 
 Compile the MPI code ([http://pleiades.ucsc.edu/codes/mpi_hostname.c mpi_hostname.c]) for both the x86-64 architecture and the MIC Knights Corner architecture:
 <pre>
@@ -149,7 +149,7 @@ Compile the MPI code ([http://pleiades.ucsc.edu/codes/mpi_hostname.c mpi_hostnam
 [aesyle]$ mpiicc -mmic mpi_hostname.c -o mpi_hostname.k1om
 </pre>
 
-{{Item}} Run the MPI program on all the processor and coprocessor cores<ref>[https://software.intel.com/en-us/articles/using-the-intel-mpi-library-on-intel-xeon-phi-coprocessor-systems Using the Intel MPI Library on Intel Xeon Phi Coprocessor Systems]</ref>:
+Run the MPI program on all the processor and coprocessor cores<ref>[https://software.intel.com/en-us/articles/using-the-intel-mpi-library-on-intel-xeon-phi-coprocessor-systems Using the Intel MPI Library on Intel Xeon Phi Coprocessor Systems]</ref>:
 <pre>
 [aesyle]$ mpirun -n 12 -host aesyle /pfs/dong/mpi_hostname.x86-64 : \
   -n 60 -host mic0 /pfs/dong/mpi_hostname.k1om : \
@@ -157,11 +157,11 @@ Compile the MPI code ([http://pleiades.ucsc.edu/codes/mpi_hostname.c mpi_hostnam
 </pre>
 '''NOTE'''
 # Here we start a total of 132 MPI ranks (processes), with 12 on the host, 60 on mic0 and 60 on mic1.
-# The host runs the x64 executable {{Span|mpi_hostname.x86-64}} and the coprocessors run the MIC executable {{Span|mpi_hostname.k1om}}.
-# By default, Intel MPI use InfiniBand if available. We can also use the TCP network fabrics  {{Span|-genv I_MPI_FABRICS shm:tcp}}.
+# The host runs the x64 executable '''mpi_hostname.x86-64''' and the coprocessors run the MIC executable '''mpi_hostname.k1om'''.
+# By default, Intel MPI use InfiniBand if available. We can also use the TCP network fabrics  '''-genv I_MPI_FABRICS shm:tcp'''.
 # It is unnecessary to manually copy the executable and its dependencies (Intel libraries and MPI tools, etc) to the coprocessors. The environment has been properly configured on [[Aesyle]] to assure everything just works!
 
-{{Item}} A shorthand way of doing this in symmetric mode is to use {{Span|–machinefile}} option of the {{Span|mpirun}} command in coordination with the {{Span|I_MPI_MIC_POSTFIX}} environment variable. 
+A shorthand way of doing this in symmetric mode is to use '''–machinefile''' option of the '''mpirun''' command in coordination with the '''I_MPI_MIC_POSTFIX''' environment variable. 
 <pre>
 [aesyle]$ cd /pfs/dong/
 [aesyle]$ ln -s mpi_hostname.x86-64 mpi_hostname
@@ -180,24 +180,24 @@ Now we can run the MPI application in symmetric mode, with a far simpler command
 [aesyle]$ mpirun -machinefile machines /pfs/dong/mpi_hostname
 </pre>
 '''NOTE'''
-# The host runs {{Span|/pfs/dong/mpi_hostname}}, which is a symbolic link to the x64 executable {{Span|/pfs/dong/mpi_hostname.x86-64}}.
-# The {{Span|I_MPI_MIC_POSTFIX}} environment variable instructs ''mpirun'' to add the {{Span|.k1om}} postfix to the executable name when running on the coprocessors; so the coprocessors run the MIC executable {{Span|/pfs/dong/mpi_hostname.k1om}}.
+# The host runs '''/pfs/dong/mpi_hostname''', which is a symbolic link to the x64 executable '''/pfs/dong/mpi_hostname.x86-64'''.
+# The '''I_MPI_MIC_POSTFIX''' environment variable instructs ''mpirun'' to add the '''.k1om''' postfix to the executable name when running on the coprocessors; so the coprocessors run the MIC executable '''/pfs/dong/mpi_hostname.k1om'''.
 # This shorthand way may not be easier than alternatives on Aesyle; but it is the preferred way of running applications in symmetric mode in a cluster environment with tons of Xeon Phi coprocessors.
 
 === Offload mode ===
 
-In {{Span|offload mode}}, an application starts execution on the host; as the computation proceeds it offloads part or all of the computation from its processes or threads to the coprocessors. This is the common execution model in other coprocessor/accelerator operating environments, like CUDA, OpenCL and OpenACC. 
+In '''offload mode''', an application starts execution on the host; as the computation proceeds it offloads part or all of the computation from its processes or threads to the coprocessors. This is the common execution model in other coprocessor/accelerator operating environments, like CUDA, OpenCL and OpenACC. 
 
 ==== OpenMP 4.0 ====
 
-OpenMP 4.0<ref>[http://pleiades.ucsc.edu/doc/openmp/OpenMP4.0.0.pdf OpenMP 4.0 Application Program Interface]</ref>, released in July 2013, adds support for accelerators, by introducing a few {{Span|target}} directives. Intel compilers support some, but not all, new features in OpenMP 4.0<ref>[https://software.intel.com/en-us/articles/openmp-40-features-in-intel-fortran-composer-xe-2013 OpenMP 4.0 Features in Intel Fortran Composer XE 2013]</ref>. I've written a sample "Hello world" program ([http://pleiades.ucsc.edu/codes/omp4_hello.c omp4_hello.c]), to demonstrate some of the OpenMP4.0 features.
+OpenMP 4.0<ref>[http://pleiades.ucsc.edu/doc/openmp/OpenMP4.0.0.pdf OpenMP 4.0 Application Program Interface]</ref>, released in July 2013, adds support for accelerators, by introducing a few '''target''' directives. Intel compilers support some, but not all, new features in OpenMP 4.0<ref>[https://software.intel.com/en-us/articles/openmp-40-features-in-intel-fortran-composer-xe-2013 OpenMP 4.0 Features in Intel Fortran Composer XE 2013]</ref>. I've written a sample "Hello world" program ([http://pleiades.ucsc.edu/codes/omp4_hello.c omp4_hello.c]), to demonstrate some of the OpenMP4.0 features.
 
-{{Item}} Compile the code with Intel C compiler:
+Compile the code with Intel C compiler:
 <pre>
 [aesyle]$ icc -openmp omp4_hello.c -o omp4_hello.x
 </pre>
 
-{{Item}} By default, the program will utilize all host processor cores and coprocessor hardware threads, i.e., it will start 6 threads on each Xeon E5-2630L processor, and 236 threads on each Xeon Phi 5110P coprocessor (''not'' 240 threads, because the last core is reserved for running the offload daemon ''coi_daemon''). For brevity, let's start only 2 threads on the hosts, and 2 threads on each coprocessor.
+By default, the program will utilize all host processor cores and coprocessor hardware threads, i.e., it will start 6 threads on each Xeon E5-2630L processor, and 236 threads on each Xeon Phi 5110P coprocessor (''not'' 240 threads, because the last core is reserved for running the offload daemon ''coi_daemon''). For brevity, let's start only 2 threads on the hosts, and 2 threads on each coprocessor.
 <pre>
 [aesyle]$ export OMP_NUM_THREADS=2
 [aesyle]$ export MIC_OMP_NUM_THREADS=2
@@ -219,14 +219,14 @@ Number of threads = 2 on mic1
 
 ==== Intel-specific Pragmas ====
 
-Intel compilers provide several proprietary pragmas, {{Span|offload}} and others with the prefix {{Span|offload_}}  to explicitly direct data movement and code execution<ref>[https://software.intel.com/en-us/articles/fortran-vs-c-offload-directives-and-functions Fortran vs. C offload directives and functions]</ref>. I've written a sample "Hello world" program ([http://pleiades.ucsc.edu/codes/offload_hello.c offload_hello.c]) that is equivalent to the OpenMP 4.0 program above ([http://pleiades.ucsc.edu/codes/omp4_hello.c omp4_hello.c]) but uses Intel-Specific Pragmas.
+Intel compilers provide several proprietary pragmas, '''offload''' and others with the prefix '''offload_'''  to explicitly direct data movement and code execution<ref>[https://software.intel.com/en-us/articles/fortran-vs-c-offload-directives-and-functions Fortran vs. C offload directives and functions]</ref>. I've written a sample "Hello world" program ([http://pleiades.ucsc.edu/codes/offload_hello.c offload_hello.c]) that is equivalent to the OpenMP 4.0 program above ([http://pleiades.ucsc.edu/codes/omp4_hello.c omp4_hello.c]) but uses Intel-Specific Pragmas.
 
-{{Item}} Compile the code with Intel C compiler:
+Compile the code with Intel C compiler:
 <pre>
 [aesyle]$ icc -openmp offload_hello.c -o offload_hello.x
 </pre>
 
-{{Item}} By default, the program will utilize all host processor cores and coprocessor hardware threads. For brevity, let's start only 2 threads on the hosts, and 2 threads on each coprocessor.
+By default, the program will utilize all host processor cores and coprocessor hardware threads. For brevity, let's start only 2 threads on the hosts, and 2 threads on each coprocessor.
 <pre>
 [aesyle]$ export OMP_NUM_THREADS=2
 [aesyle]$ export MIC_OMP_NUM_THREADS=2
@@ -273,14 +273,14 @@ Because the coprocessor(s) are connected to the host system via Peripheral Compo
 
 In the above list the matrix sizes for which MKL decides to offload the computation are given in brackets.
 
-To enable automatic offload either the function {{Span|mkl_mic_enable()}} has to be called within the source code or the environment variable {{Span|<nowiki>MKL_MIC_ENABLE=1</nowiki>}} has to be set. If no Xeon Phi coprocessor is detected the application runs on the host without penalty.
+To enable automatic offload either the function '''mkl_mic_enable()''' has to be called within the source code or the environment variable '''MKL_MIC_ENABLE=1''' has to be set. If no Xeon Phi coprocessor is detected the application runs on the host without penalty.
 
 Build a program for automatic offload, the same way as building code for the Xeon host:
 <pre>
 [aesyle]$ icc -O3 -mkl file.c -o file
 </pre>
 
-By default, the MKL library decides when to offload and also tries to determine the optimal work division between the host and the targets (MKL can take advantage of multiple coprocessors). In case of the BLAS routines the user can specify the work division between the host and the coprocessor by calling the routine {{Span|mkl_mic_set_Workdivision(MKL_TARGET_MIC,0,0.5)}}
+By default, the MKL library decides when to offload and also tries to determine the optimal work division between the host and the targets (MKL can take advantage of multiple coprocessors). In case of the BLAS routines the user can specify the work division between the host and the coprocessor by calling the routine '''mkl_mic_set_Workdivision(MKL_TARGET_MIC,0,0.5)'''
 
 or by setting the environment variable:
 <pre>
