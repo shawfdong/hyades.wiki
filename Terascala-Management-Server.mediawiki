@@ -21,7 +21,7 @@ There are 2 Gigabit Ethernet interfaces on '''tms''':
 | eth1:0<ref>[https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Deployment_Guide/s2-networkscripts-interfaces-alias.html RHEL6 - Network Interface Alias]</ref> || 192.168.4.1 || 255.255.255.0 || Management #2
 |}
 
-Terascala uses the init script {{Span|/etc/init.d/network_config}} (written in Perl) to generate network configuration scripts ({{Span|/etc/sysconfig/network-scripts/ifcfg-eth*}}), from properties file {{Span|/usr/local/terascala/etc/allNetwork.properties}}.
+Terascala uses the init script '''/etc/init.d/network_config''' (written in Perl) to generate network configuration scripts ('''/etc/sysconfig/network-scripts/ifcfg-eth*'''), from properties file '''/usr/local/terascala/etc/allNetwork.properties'''.
 
 == Storage ==
 The SAS controller appears to be an [http://www.avagotech.com/products/server-storage/io-controllers/sas-2008 LSI SAS 2008]:
@@ -45,7 +45,7 @@ sda                       8:0    0  1.8T  0 disk
   |-rootVG-crash (dm-3) 253:3    0   10G  0 lvm  
   `-rootVG-swap (dm-4)  253:4    0    2G  0 lvm  [SWAP]
 </pre>
-So it seems that ''sda2'' & ''sda3'' are ''/boot'' partitions (only one is mounted and active); and ''dm-0'' & ''dm-1'' are root partitions (only one is mounted and active). But why is there a ''/bootcom'' partition? It seems that Terascala did something unique! They put the GRUB<ref>[http://www.gnu.org/software/grub/manual/legacy/grub.html GNU GRUB Legacy Manual]</ref> configuration file in one partition ''/bootcom'' ({{Span|/bootcom/grub/menu.lst}}):
+So it seems that ''sda2'' & ''sda3'' are ''/boot'' partitions (only one is mounted and active); and ''dm-0'' & ''dm-1'' are root partitions (only one is mounted and active). But why is there a ''/bootcom'' partition? It seems that Terascala did something unique! They put the GRUB<ref>[http://www.gnu.org/software/grub/manual/legacy/grub.html GNU GRUB Legacy Manual]</ref> configuration file in one partition ''/bootcom'' ('''/bootcom/grub/menu.lst'''):
 <pre>
 #
 # Version:        3.1.10-0
@@ -73,9 +73,9 @@ boot
 title Boot Other Location
 configfile /grub/menu.lst.other
 </pre>
-but put the ''kernel'' image and ''initrd'' (initial ramdisk) in a separate partition ''/boot'' ({{Span|root (hd0,2)}}). '''Note''' this appears to be a ''clever'' way of updating the system! For example, the kernel initially running on '''tms''' was 2.6.18-308.4.1.el5_lustre.1.8.8_1.3.4; and kernel image was (and still is) in ''sda2'' and root partition was ''rootVG-A'' (''dm-0''). '''tms''' was updated in May 2014. The new kernel image (2.6.32-279.19.1.el6_lustre.2.1.5_1.0.70) was installed in ''sda2''. With this scheme, they were able to activate the new kernel and new root partition (''rootVG-B'') by simply editing the GRUB configuration file ({{Span|/bootcom/grub/menu.lst}}) while preserving the old kernel and old root partition!
+but put the ''kernel'' image and ''initrd'' (initial ramdisk) in a separate partition ''/boot'' ('''root (hd0,2)'''). '''Note''' this appears to be a ''clever'' way of updating the system! For example, the kernel initially running on '''tms''' was 2.6.18-308.4.1.el5_lustre.1.8.8_1.3.4; and kernel image was (and still is) in ''sda2'' and root partition was ''rootVG-A'' (''dm-0''). '''tms''' was updated in May 2014. The new kernel image (2.6.32-279.19.1.el6_lustre.2.1.5_1.0.70) was installed in ''sda2''. With this scheme, they were able to activate the new kernel and new root partition (''rootVG-B'') by simply editing the GRUB configuration file ('''/bootcom/grub/menu.lst''') while preserving the old kernel and old root partition!
 
-Terascala created an [[wikipedia:Logical_Volume_Manager_(Linux)|LVM]] Physical Volume ('''PV''') on ''/dev/sda4'', then a Virtual Group ('''VG''') on the PV<ref>[http://linuxconfig.org/linux-lvm-logical-volume-manager Linux lvm - Logical Volume Manager]</ref><ref>[https://www.howtoforge.com/linux_lvm A Beginner's Guide To LVM]</ref>:
+Terascala created an [https://en.wikipedia.org/wiki/Logical_Volume_Manager_(Linux) LVM] Physical Volume ('''PV''') on ''/dev/sda4'', then a Virtual Group ('''VG''') on the PV<ref>[http://linuxconfig.org/linux-lvm-logical-volume-manager Linux lvm - Logical Volume Manager]</ref><ref>[https://www.howtoforge.com/linux_lvm A Beginner's Guide To LVM]</ref>:
 <pre>
 # file -s /dev/sda4
 /dev/sda4: LVM2 (Linux Logical Volume Manager) , UUID: EpapbtsYfae2hP8Lc6IYgOoYF9bQTlq
@@ -115,7 +115,7 @@ lrwxrwxrwx 1 root root 7 Feb 22 18:04 /dev/rootVG/A -> ../dm-0
 </pre>
 
 == SLURM ==
-Curiously, Terascala installed [https://computing.llnl.gov/linux/slurm/slurm.html SLURM (Simple Linux Utility for Resource Mangement)] 2.6.2 on '''tms'''. However, they didn't specify {{Span|ControlMachine}} in the configuration file {{Span|/usr/local/etc/slurm.conf}}; so the init script {{Span|/etc/init.d/slurm}} fails to start. But [https://github.com/dun/munge munged] and [https://computing.llnl.gov/linux/slurm/accounting.html slurmdbd] get started nonetheless. Although the commands {{Span|sacct}} and {{Span|sreport}} will fail with the fatal error {{Span|ControlMachine not specified|color=red}}, one can still access the MySQL database for slurmdbd directly (the username and password are listed in {{Span|/usr/local/etc/slurmdbd.conf}}):
+Curiously, Terascala installed [https://computing.llnl.gov/linux/slurm/slurm.html SLURM (Simple Linux Utility for Resource Mangement)] 2.6.2 on '''tms'''. However, they didn't specify '''ControlMachine''' in the configuration file '''/usr/local/etc/slurm.conf'''; so the init script '''/etc/init.d/slurm''' fails to start. But [https://github.com/dun/munge munged] and [https://computing.llnl.gov/linux/slurm/accounting.html slurmdbd] get started nonetheless. Although the commands '''sacct''' and '''sreport''' will fail with the fatal error '''ControlMachine not specified''', one can still access the MySQL database for slurmdbd directly (the username and password are listed in '''/usr/local/etc/slurmdbd.conf'''):
 <pre>
 $ mysql -u root -p
 Enter password:
@@ -150,31 +150,31 @@ Bye
 Not sure why Terascala put a broken SLURM on '''tms'''.
 
 == PHPDevShell ==
-TeraView (http://10.6.8.2/) is a [https://launchpad.net/phpdevshell PHPDevShell] web application. The ''DocumentRoot'' is {{Span|/usr/local/terascala/phpdevshell}}. There are 7 tabs on the TeraView web application:
+TeraView (http://10.6.8.2/) is a [https://launchpad.net/phpdevshell PHPDevShell] web application. The ''DocumentRoot'' is '''/usr/local/terascala/phpdevshell'''. There are 7 tabs on the TeraView web application:
 ; Dashboard
-: http://10.6.8.2/index.php?m=3751860488, which contains an [http://www.htmlhelp.com/reference/html40/special/iframe.html IFRAME] whose ''SRC'' URL is http://10.6.8.2/dashboard. {{Span|/dashboard}} is aliased to {{Span|/usr/local/terascala/home}} on '''tms''' (see ''/etc/httpd/conf/httpd.conf'');
+: http://10.6.8.2/index.php?m=3751860488, which contains an [http://www.htmlhelp.com/reference/html40/special/iframe.html IFRAME] whose ''SRC'' URL is http://10.6.8.2/dashboard. '''/dashboard''' is aliased to '''/usr/local/terascala/home''' on '''tms''' (see ''/etc/httpd/conf/httpd.conf'');
 ; Alerts
-: http://10.6.8.2/index.php?m=1386757813, which contains an IFRAME whose ''SRC'' URL is http://10.6.8.2/nagios/cgi-bin/status.cgi?hostgroup=all&style=summary&servicestatustypes=23&noheader. {{Span|/nagios/cgi-bin}} is aliased to {{Span|/usr/local/nagios/sbin}} on '''tms''';
+: http://10.6.8.2/index.php?m=1386757813, which contains an IFRAME whose ''SRC'' URL is http://10.6.8.2/nagios/cgi-bin/status.cgi?hostgroup=all&style=summary&servicestatustypes=23&noheader. '''/nagios/cgi-bin''' is aliased to '''/usr/local/nagios/sbin''' on '''tms''';
 ; Management Console
 : http://10.6.8.2/tmc/tmc.php
 ; Analytics
-: http://10.6.8.2/index.php?m=181699303, which contains an IFRAME whose ''SRC'' URL is http://10.6.8.2/gweb?tab=v. {{Span|/gweb}} is aliased to {{Span|/var/www/html/gweb}} on '''tms''';
+: http://10.6.8.2/index.php?m=181699303, which contains an IFRAME whose ''SRC'' URL is http://10.6.8.2/gweb?tab=v. '''/gweb''' is aliased to '''/var/www/html/gweb''' on '''tms''';
 ; Administration
-: http://10.6.8.2/index.php?m=4116449254, which contains an IFRAME whose ''SRC'' URL is http://10.6.8.2/dashboard/admin.php. {{Span|/dashboard}} is aliased to {{Span|/usr/local/terascala/home}} on '''tms'''.
+: http://10.6.8.2/index.php?m=4116449254, which contains an IFRAME whose ''SRC'' URL is http://10.6.8.2/dashboard/admin.php. '''/dashboard''' is aliased to '''/usr/local/terascala/home''' on '''tms'''.
 ; Nagios Administration
-: http://10.6.8.2/index.php?m=1933646959, which contains an IFRAME whose ''SRC'' URL is http://10.6.8.2/nagios/index.php. {{Span|/nagios}} is aliased to {{Span|/usr/local/nagios/share}} on '''tms'''.
+: http://10.6.8.2/index.php?m=1933646959, which contains an IFRAME whose ''SRC'' URL is http://10.6.8.2/nagios/index.php. '''/nagios''' is aliased to '''/usr/local/nagios/share''' on '''tms'''.
 ; Terascala
 : http://www.terascala.com/. Unfortunately the site is down, because Terascala is out of business.
 
 == Ganglia ==
-Terascala uses [[wikipedia:Ganglia_(software)|Ganglia]] to monitor the [[Terascala Lustre Storage]].
+Terascala uses [https://en.wikipedia.org/wiki/Ganglia_(software) Ganglia] to monitor the [[Terascala Lustre Storage]].
 
 ; gmetad
-: The Ganglia Meta Daemon (gmetad) runs on '''tms'''. It periodically polls a collection of child data sources, parses the collected XML, saves all numeric, volatile metrics to round-robin databases and exports the aggregated XML over a TCP socket to clients. On '''tms''', the configuration file for gmetad is {{Span|/usr/local/terascala/etc/ganglia/gmetad.conf}}; and the [[wikipedia:RRDtool|RRD]] data are stored in {{Span|/usr/local/terascala/data/gmetad/rrds}}.
+: The Ganglia Meta Daemon (gmetad) runs on '''tms'''. It periodically polls a collection of child data sources, parses the collected XML, saves all numeric, volatile metrics to round-robin databases and exports the aggregated XML over a TCP socket to clients. On '''tms''', the configuration file for gmetad is '''/usr/local/terascala/etc/ganglia/gmetad.conf'''; and the [https://en.wikipedia.org/wiki/RRDtool RRD] data are stored in '''/usr/local/terascala/data/gmetad/rrds'''.
 ; gmond
-: A Ganglia Monitoring Daemon (gmond) also runs on '''tms'''. Its configuration file is {{Span|/usr/local/terascala/etc/ganglia/gmond.conf}}
+: A Ganglia Monitoring Daemon (gmond) also runs on '''tms'''. Its configuration file is '''/usr/local/terascala/etc/ganglia/gmond.conf'''
 ; gweb
-: The Ganglia PHP Web Front-end (gweb) also runs on '''tms'''. Its URL is http://10.6.8.2/gweb/, which is aliased to {{Span|/var/www/html/gweb}} on '''tms'''.
+: The Ganglia PHP Web Front-end (gweb) also runs on '''tms'''. Its URL is http://10.6.8.2/gweb/, which is aliased to '''/var/www/html/gweb''' on '''tms'''.
 ; rrdcached
 : The data caching daemon for rrdtool (rrdcached) also runs on '''tms'''. '''rrdcached''' receives updates to existing RRD files, accumulates them and, if enough have been received or a defined time has passed, writes the updates to the RRD file.
 <pre>
@@ -187,11 +187,11 @@ Terascala uses [[wikipedia:Ganglia_(software)|Ganglia]] to monitor the [[Terasca
 </pre>
 
 == Nagios ==
-Another monitoring tool, [[wikipedia:Nagios|Nagios]], also runs on the [[Terascala Lustre Storage]]. Nagios offers both monitoring and alerting services. The main configuration file for Nagios is {{Span|/usr/local/nagios/etc/nagios.cfg}}<ref>[https://assets.nagios.com/downloads/nagioscore/docs/nagioscore/4/en/toc.html Nagios Core Documentation]</ref>.
+Another monitoring tool, [https://en.wikipedia.org/wiki/Nagios Nagios], also runs on the [[Terascala Lustre Storage]]. Nagios offers both monitoring and alerting services. The main configuration file for Nagios is '''/usr/local/nagios/etc/nagios.cfg'''<ref>[https://assets.nagios.com/downloads/nagioscore/docs/nagioscore/4/en/toc.html Nagios Core Documentation]</ref>.
 
 == Misc ==
 === jee_server ===
-jee_server is started by the init script {{Span|/etc/init.d/jee_server}}:
+jee_server is started by the init script '''/etc/init.d/jee_server''':
 <pre>
 /usr/local/terascala/isb_jee/bin/jee_server -D -l finest -p 10000 http://localhost:80/index.php?m=2609527728
 </pre>
@@ -201,7 +201,7 @@ jee_server tries to POST to http://localhost:80/index.php?m=2609527728. However,
 Not sure what Terascale tried to accomplish with jee-server.
 
 === terascala-management-server ===
-terascala-management-server is started by the init script {{Span|/etc/init.d/terascala-management-server}}:
+terascala-management-server is started by the init script '''/etc/init.d/terascala-management-server''':
 <pre>
 java \
   -Djava.security.egd=file:/dev/urandom \
@@ -213,7 +213,7 @@ java \
 </pre>
 
 === Terascala Management Console ===
-Terascala Management Console is a Java application ({{Span|/usr/local/terascala/tmc/TerascalaManagementConsole.jar}}). One can start it as a [[wikipedia:Java_Web_Start|Java Web Start]] application from a web browser (http://10.6.8.2/tmc/tmc.php).
+Terascala Management Console is a Java application ('''/usr/local/terascala/tmc/TerascalaManagementConsole.jar'''). One can start it as a [https://en.wikipedia.org/wiki/Java_Web_Start Java Web Start] application from a web browser (http://10.6.8.2/tmc/tmc.php).
 
 Or one can download the jar file (http://10.6.8.2/tmc/TerascalaManagementConsole.jar) and the run the application:
 <pre>
