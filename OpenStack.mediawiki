@@ -17,37 +17,37 @@
 
 [https://www.rdoproject.org/Main_Page RDO] is a community of people using and deploying OpenStack on Red Hat Enterprise Linux, Fedora and distributions derived from these (such as CentOS, Scientific Linux and others). We'll follow the [https://www.rdoproject.org/Quickstart RDO Quickstart] to install OpenStack on my CentOS 7 box<ref>[https://www.rdoproject.org/Quickstart RDO Quickstart]</ref><ref>[http://docs.openstack.org/juno/install-guide/install/yum/content/ OpenStack Installation Guide for Red Hat Enterprise Linux 7, CentOS 7, and Fedora 20]</ref>.
 
-{{Item}} The network device is {{Span|enp15s0}} (Broadcom Corporation NetXtreme BCM5755 Gigabit Ethernet PCI Express). Append the following line to {{Span|/etc/sysconfig/network-scripts/ifcfg-enp15s0}}:
+The network device is '''enp15s0''' (Broadcom Corporation NetXtreme BCM5755 Gigabit Ethernet PCI Express). Append the following line to '''/etc/sysconfig/network-scripts/ifcfg-enp15s0''':
 <pre>
 DEVICE="enp15s0"
 </pre>
 
-{{Item}} Stop and disable NetworkManager:
+Stop and disable NetworkManager:
 <pre>
 # systemctl stop NetworkManager
 # systemctl disable NetworkManager
 </pre>
 
-{{Item}} Start the {{Span|network}} service:
+Start the '''network''' service:
 <pre>
 # chkconfig network on
 # service network start
 </pre>
 
-{{Item}} Make sure {{Span|firewalld}} is disabled and {{Span|iptables}} is enabled:
+Make sure '''firewalld''' is disabled and '''iptables''' is enabled:
 <pre>
 # systemctl status firewalld
 # systemctl status iptables
 </pre>
 
-{{Item}} Install Packstack Installer:
+Install Packstack Installer:
 <pre>
 # yum update -y
 # yum install -y https://rdo.fedorapeople.org/rdo-release.rpm
 # yum install -y openstack-packstack
 </pre>
 
-{{Item}} Install OpenStack (single node OpenStack deployment):
+Install OpenStack (single node OpenStack deployment):
 <pre>
 # packstack --allinone
 </pre>
