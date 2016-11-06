@@ -54,7 +54,7 @@ On each Metadata Server, there are two (2x) 500GB SATA hard drives attached to t
 Both Metadata Servers connect to a shared [[Terascala_Metadata_Target|Dell MD3220 Storage Array]]; but only the ''active'' Metadata Server mounts the storage array:
 [[File:TS_MDS.png|800px|link=https://pleiades.ucsc.edu/hyades/images/3/33/TS_MDS.png|MDS SAS Interconnects]]
 
-On each Metadata Server, there are 2 external SAS ports, both connecting to the same MD3220 Storage Array. So there are 2 paths to the same block device (a RAID-10 virtual disk on the MD3220 Storage Array), which shows up as both ''sdb'' and ''sdc'' on the Metadata Servers. [[wikipedia:Linux_DM_Multipath|DM Multipath]] is utilized to cross the 2 paths to provide continuous availability and higher bandwidth connectivity between the active Metadata Server and the MD3220 Storage Array<ref>[https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/DM_Multipath/index.html Red Hat Enterprise Linux 6 DM Multipath]</ref>.
+On each Metadata Server, there are 2 external SAS ports, both connecting to the same MD3220 Storage Array. So there are 2 paths to the same block device (a RAID-10 virtual disk on the MD3220 Storage Array), which shows up as both ''sdb'' and ''sdc'' on the Metadata Servers. [https://en.wikipedia.org/wiki/Linux_DM_Multipath DM Multipath] is utilized to cross the 2 paths to provide continuous availability and higher bandwidth connectivity between the active Metadata Server and the MD3220 Storage Array<ref>[https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/DM_Multipath/index.html Red Hat Enterprise Linux 6 DM Multipath]</ref>.
 <pre>
 # multipath -l
 map00 (36d4ae520009f050a000005255123a2ea) dm-0 DELL,MD32xx
@@ -65,11 +65,11 @@ size=5.5T features='2 pg_init_retries 50' hwhandler='1 rdac' wp=rw
   `- 1:0:1:0 sdc 8:32 active undef running
 </pre>
 
-A combined MGS/MDT file system is created on the multipath block device {{Span|/dev/mapper/map00}}, possibly with:
+A combined MGS/MDT file system is created on the multipath block device '''/dev/mapper/map00''', possibly with:
 <pre>
 # mkfs.lustre --fsname=pfs --mgs --mdt --index=0 /dev/mapper/map00
 </pre>
-and mounted at {{Span|/mnt/mdt1}}:
+and mounted at '''/mnt/mdt1''':
 <pre>
 # mount -t lustre /dev/mapper/map00 /mnt/mdt1
 </pre>
@@ -101,12 +101,12 @@ Secure RPC Config Rules:
 </pre>
 
 == Active/Passive High-Availability ==
-The two Metadata Servers form an active/passive highly available cluster. The two servers use a shared Dell MD3220 Storage Array as the [[Terascala Metadata Target]], rather than [http://drbd.linbit.com/ DRBD]. The latter approach would introduce about 10%<ref>[http://pleiades.ucsc.edu/doc/dell/lustre/200-DELL-CAMBRIDGE-SOLUTIONS-WHITEPAPER-20072010b.pdf Dell Lustre Storage System Whitepaper]</ref>; because [[wikipedia:Distributed_Replicated_Block_Device|DRBD]] (network based RAID-1) mirrors block devices on each server via an assigned network.
+The two Metadata Servers form an active/passive highly available cluster. The two servers use a shared Dell MD3220 Storage Array as the [[Terascala Metadata Target]], rather than [http://drbd.linbit.com/ DRBD]. The latter approach would introduce about 10%<ref>[http://pleiades.ucsc.edu/doc/dell/lustre/200-DELL-CAMBRIDGE-SOLUTIONS-WHITEPAPER-20072010b.pdf Dell Lustre Storage System Whitepaper]</ref>; because [https://en.wikipedia.org/wiki/Distributed_Replicated_Block_Device DRBD] (network based RAID-1) mirrors block devices on each server via an assigned network.
 
 The HA software used on the Terascala Metadata Servers is '''heartbeat''' 1.2.4, including the following RPM packages:
 * heartbeat-1.2.4
 * heartbeat-pils-1.2.4: a general plugin and interface loading library for heartbeat
-* heartbeat-stonith-1.2.4: [[wikipedia:STONITH|STONITH]] (Shoot The Other Node In The Head) module for heartbeat
+* heartbeat-stonith-1.2.4: [https://en.wikipedia.org/wiki/STONITH STONITH (Shoot The Other Node In The Head) module for heartbeat
 
 This is an old version, which includes the messaging layer, the Local Resource Manager, plumbing infrastructure and STONITH, the Resource Agents, and the Cluster Resource Manager, all in a single package<ref>[http://linux-ha.org/wiki/Heartbeat Heartbeat]</ref><ref>[https://www.howtoforge.com/high_availability_heartbeat_centos Configuring A High Availability Cluster (Heartbeat) On CentOS]</ref>. Modern HA (later than Heartbeat 2.1.4) would split those components into separate packages, e.g.<ref>[http://blog.clusterlabs.org/blog/2010/pacemaker-heartbeat-corosync-wtf/ Pacemaker, Heartbeat, Corosync, WTF?]</ref>: 
 * Pacemaker - Resource manager
@@ -114,19 +114,19 @@ This is an old version, which includes the messaging layer, the Local Resource M
 * Corosync - another Messaging layer
 * Resource Agents - Scripts that know how to control various services
 
-The configuration files for '''heartbeat''' 1.2.4 are located in {{Span|/etc/ha.d}}. Notably {{Span|/etc/ha.d/}}
+The configuration files for '''heartbeat''' 1.2.4 are located in '''/etc/ha.d'''. Notably '''/etc/ha.d/'''
 <pre>
 ts-pfs-01 ts_do_lustre_mds
 </pre>
-uses the script {{Span|/etc/ha.d/resource.d/ts_do_lustre_mds}} to perform MDS failover.
+uses the script '''/etc/ha.d/resource.d/ts_do_lustre_mds''' to perform MDS failover.
 
 == NRPE ==
-Each Metadata Server runs '''NRPE''', an agent for the [[wikipedia:Nagios|Nagios]] server running on the [[Terascala Management Server]]. NRPE (Nagios Remote Plugin Executor) is a Nagios agent that allows remote system monitoring using scripts that are hosted on the remote systems. It allows for monitoring of resources such as disk usage, system load or the number of users currently logged in. The Nagios server periodically polls the agent on remote system using the {{Span|check_nrpe}} plugin<ref>[https://assets.nagios.com/downloads/nagioscore/docs/nrpe/NRPE.pdf NRPE Documentation]</ref><ref>[http://www.tecmint.com/how-to-add-linux-host-to-nagios-monitoring-server/ How to Add Linux Host to Nagios Monitoring Server Using NRPE Plugin]</ref>.
+Each Metadata Server runs '''NRPE''', an agent for the [https://en.wikipedia.org/wiki/Nagios Nagios] server running on the [[Terascala Management Server]]. NRPE (Nagios Remote Plugin Executor) is a Nagios agent that allows remote system monitoring using scripts that are hosted on the remote systems. It allows for monitoring of resources such as disk usage, system load or the number of users currently logged in. The Nagios server periodically polls the agent on remote system using the '''check_nrpe''' plugin<ref>[https://assets.nagios.com/downloads/nagioscore/docs/nrpe/NRPE.pdf NRPE Documentation]</ref><ref>[http://www.tecmint.com/how-to-add-linux-host-to-nagios-monitoring-server/ How to Add Linux Host to Nagios Monitoring Server Using NRPE Plugin]</ref>.
 
-The configuration file for NRPE is {{Span|/usr/local/nagios/etc/nrpe.cfg}}. 
+The configuration file for NRPE is '''/usr/local/nagios/etc/nrpe.cfg'''. 
 
 == gmond ==
-Each Metadata Server also runs '''gmond''', the Ganglia Monitoring Daemon for the Ganglia Meta Daemon (gmetad) runs on the [[Terascala Management Server]]. The configuration file for gmond is {{Span|/usr/local/terascala/etc/ganglia/gmond.conf}}.
+Each Metadata Server also runs '''gmond''', the Ganglia Monitoring Daemon for the Ganglia Meta Daemon (gmetad) runs on the [[Terascala Management Server]]. The configuration file for gmond is '''/usr/local/terascala/etc/ganglia/gmond.conf'''.
 
 == References ==
 <references />
