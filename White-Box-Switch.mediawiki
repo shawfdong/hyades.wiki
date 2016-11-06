@@ -6,8 +6,10 @@ A few Network OSes are known to run on QuantaMesh BMS switches, including [http:
 
 == PicOS ==
 PicOS can run in 2 different modes of operation:
-; Open vSwitch (OVS) mode : In this mode, PicOS is dedicated and optimized for [https://www.opennetworking.org/sdn-resources/openflow OpenFlow] applications
-; Layer 2 / Layer 3 (L2/L3) mode : In this mode, PicOS can run both switching and routing protocols ([https://en.wikipedia.org/wiki/XORP XORP]) and [https://www.opennetworking.org/sdn-resources/openflow OpenFlow] applications
+; Open vSwitch (OVS) mode 
+: In this mode, PicOS is dedicated and optimized for [https://www.opennetworking.org/sdn-resources/openflow OpenFlow] applications
+; Layer 2 / Layer 3 (L2/L3) mode 
+: In this mode, PicOS can run both switching and routing protocols ([https://en.wikipedia.org/wiki/XORP XORP]) and [https://www.opennetworking.org/sdn-resources/openflow OpenFlow] applications
 
 == Further Readings ==
 * [http://pleiades.ucsc.edu/doc/pica8/picos-system-configuration.pdf PicOS System Configuration]
