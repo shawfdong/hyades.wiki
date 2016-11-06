@@ -1,11 +1,3 @@
-<pre>
-ssh -D 9999 dong@p
-ssh -ND 9999 dong@p
-</pre>
-
-
-http://blog.ashurex.com/2012/03/15/creating-ssh-proxy-tunnel-putty/
-
-https://calomel.org/firefox_ssh_proxy.html
-
-http://lifehacker.com/237227/geek-to-live--encrypt-your-web-browsing-session-with-an-ssh-socks-proxy
+* [http://blog.ashurex.com/2012/03/15/creating-ssh-proxy-tunnel-putty/]
+* [https://calomel.org/firefox_ssh_proxy.html]
+* [http://lifehacker.com/237227/geek-to-live--encrypt-your-web-browsing-session-with-an-ssh-socks-proxy]
