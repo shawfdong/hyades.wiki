@@ -6,20 +6,20 @@ The [http://trilinos.org/ Trilinos] Project is an effort to develop algorithms a
 
 The Trilinos 11.12 release uses the [http://www.cmake.org/ CMake] build system, which requires CMake version 2.8.11 or greater. Trilinos requires [[BLAS]] and [[LAPACK]]. We'll build Trilinos 11.12.1 with [[Intel MKL]] & [[Intel MPI]] using Intel compilers.
 
-{{Item}} [http://trilinos.org/download/ Download] Trilinos 11.12.1:
+[http://trilinos.org/download/ Download] Trilinos 11.12.1:
 <pre>
 $ cd /scratch
 $ wget http://trilinos.org/oldsite/download/files/trilinos-11.12.1-Source.tar.bz2
 $ tar xvfj trilinos-11.12.1-Source.tar.bz2
 </pre>
 
-{{Item}} Create a build directory:
+Create a build directory:
 <pre>
 $ mkdir trilinos-11.12.1-Build
 $ cd trilinos-11.12.1-Build
 </pre>
 
-{{Item}} Configure Trilinos<ref>[http://trilinos.org/oldsite/TrilinosBuildQuickRef.html Trilinos Configure, Build, Test, and Install Quick Reference Guide]</ref>:
+Configure Trilinos<ref>[http://trilinos.org/oldsite/TrilinosBuildQuickRef.html Trilinos Configure, Build, Test, and Install Quick Reference Guide]</ref>:
 <pre>
 $ cmake \
 -D CMAKE_CXX_FLAGS:STRING=" -DMPICH_IGNORE_CXX_SEEK -DMPICH_SKIP_MPICXX" \
@@ -42,13 +42,13 @@ $ cmake \
 /scratch/trilinos-11.12.1-Source
 </pre>
 '''Note''':
-# Trilinos 11.12.1 is installed at {{Span|/pfs/sw/parallel/impi_intel/trilinos-11.12.1|color=blue}} ({{Span|-D CMAKE_INSTALL_PREFIX}}).
-# I use the C++ compiler flags {{Span|-DMPICH_IGNORE_CXX_SEEK -DMPICH_SKIP_MPICXX|color=blue}} ({{Span|-D CMAKE_CXX_FLAGS}}) to work around a problem in the MPI-2 standard<ref>[http://wiki.mpich.org/mpich/index.php/Frequently_Asked_Questions#Q:_I_get_compile_errors_saying_.22SEEK_SET_is_.23defined_but_must_not_be_for_the_C.2B.2B_binding_of_MPI.22. I get compile errors saying "SEEK_SET is #defined but must not be for the C++ binding of MPI".]</ref><ref>[https://software.intel.com/en-us/articles/intel-cluster-toolkit-for-linux-error-when-compiling-c-aps-using-intel-mpi-library-compilation-driver-mpiicpc Error when compiling C++ aps using Intel® MPI Library compilation driver mpiicpc]</ref>. Without them, we'll get the following error:
+# Trilinos 11.12.1 is installed at '''/pfs/sw/parallel/impi_intel/trilinos-11.12.1''' ('''-D CMAKE_INSTALL_PREFIX''').
+# I use the C++ compiler flags '''-DMPICH_IGNORE_CXX_SEEK -DMPICH_SKIP_MPICXX''' ('''-D CMAKE_CXX_FLAGS''') to work around a problem in the MPI-2 standard<ref>[http://wiki.mpich.org/mpich/index.php/Frequently_Asked_Questions#Q:_I_get_compile_errors_saying_.22SEEK_SET_is_.23defined_but_must_not_be_for_the_C.2B.2B_binding_of_MPI.22. I get compile errors saying "SEEK_SET is #defined but must not be for the C++ binding of MPI".]</ref><ref>[https://software.intel.com/en-us/articles/intel-cluster-toolkit-for-linux-error-when-compiling-c-aps-using-intel-mpi-library-compilation-driver-mpiicpc Error when compiling C++ aps using Intel® MPI Library compilation driver mpiicpc]</ref>. Without them, we'll get the following error:
 <blockquote>
 catastrophic error: #error directive: "SEEK_SET is #defined but must not be for the C++ binding of MPI. Include mpi.h before stdio.h"
 </blockquote>
 
-{{Item}} Compile and install Trilinos:
+Compile and install Trilinos:
 <pre>
 $ make -j8 install
 </pre>
@@ -76,19 +76,17 @@ $ cmake \
 
 There is extensive online documentation for Trilinos at its official site. There is also a [https://code.google.com/p/trilinos/wiki/TrilinosHandsOnTutorial hands-on tutorial] hosted hosted on [https://code.google.com/ Google Code].
 
-Trilinos 11.12.1 is installed at {{Span|/pfs/sw/parallel/impi_intel/trilinos-11.12.1|color=blue}}. To facilitate the usage of trilinos, I've created a [[module]] {{Span|trilinos}} to set up environment for the synonymous library<ref>[https://gcc.gnu.org/onlinedocs/gcc-4.8.4/gcc/Environment-Variables.html Environment Variables Affecting GCC]</ref>.
+Trilinos 11.12.1 is installed at '''/pfs/sw/parallel/impi_intel/trilinos-11.12.1'''. To facilitate the usage of trilinos, I've created a [[module]] '''trilinos''' to set up environment for the synonymous library<ref>[https://gcc.gnu.org/onlinedocs/gcc-4.8.4/gcc/Environment-Variables.html Environment Variables Affecting GCC]</ref>.
 
-{{Item}} To display information about the module:
+To display information about the module:
 <pre>
 $ module show trilinos
 </pre>
 
-{{Item}} To load the module:
+To load the module:
 <pre>
 $ module load trilinos
 </pre>
 
 == References ==
 <references />
-
-[[Category:Library]]
