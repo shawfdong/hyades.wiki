@@ -8,12 +8,12 @@ $ cd /scratch
 $ git clone https://github.com/JohannesBuchner/MultiNest.git
 </pre>
 
-MultiNest uses the [http://www.cmake.org/ CMake] build system. MultiNest requires [[LAPACK]] &ndash; see {{Span|MultiNest/src/CMakeLists.txt}}:
-<syntaxhighlight lang="cmake">
+MultiNest uses the [http://www.cmake.org/ CMake] build system. MultiNest requires [[LAPACK]] &ndash; see '''MultiNest/src/CMakeLists.txt''':
+<pre>>
 FIND_PACKAGE(LAPACK REQUIRED)
-</syntaxhighlight>
+</pre>
 
-CMake uses the module {{Span|/usr/share/cmake/Modules/FindLAPACK.cmake}} to find LAPACK, and {{Span|/usr/share/cmake/Modules/FindBLAS.cmake}} to find BLAS (required by LAPACK).
+CMake uses the module '''/usr/share/cmake/Modules/FindLAPACK.cmake''' to find LAPACK, and '''/usr/share/cmake/Modules/FindBLAS.cmake''' to find BLAS (required by LAPACK).
 
 === MKL ===
 
@@ -36,7 +36,7 @@ BLAS_mkl_intel_lp64_LIBRARY:FILEPATH=/opt/intel/composer_xe_2013_sp1.1.106/mkl/l
 BLAS_mkl_intel_thread_LIBRARY:FILEPATH=/opt/intel/composer_xe_2013_sp1.1.106/mkl/lib/intel64/libmkl_intel_thread.so
 
 </pre>
-or inspect the file {{Span|CMakeCache.txt}}. One can see that it does use Intel MKL. MultiNest compiles fine with Intel MKL:
+or inspect the file '''CMakeCache.txt'''. One can see that it does use Intel MKL. MultiNest compiles fine with Intel MKL:
 <pre>
 $ make
 $ make install
@@ -62,8 +62,8 @@ $ python pymultinest_demo.py
 
 === ATLAS ===
 
-So I decided to build MultiNest against [[ATLAS]]. However, I had to fix a bug in CMake first. When using ATLAS, a LAPACK program must link with all the following libraries: {{Span|lapck}}, {{Span|f77blas}}, {{Span|cblas}}, and {{Span|atlas}}. But the stock {{Span|/usr/share/cmake/Modules/FindBLAS.cmake}} omits {{Span|cblas}}:
-<syntaxhighlight lang="cmake">
+So I decided to build MultiNest against [[ATLAS]]. However, I had to fix a bug in CMake first. When using ATLAS, a LAPACK program must link with all the following libraries: '''lapck''', '''f77blas''', '''cblas''', and '''atlas'''. But the stock '''/usr/share/cmake/Modules/FindBLAS.cmake''' omits '''cblas''':
+<pre>
 if (BLA_VENDOR STREQUAL "ATLAS" OR BLA_VENDOR STREQUAL "All")
  if(NOT BLAS_LIBRARIES)
   # BLAS in ATLAS library? (http://math-atlas.sourceforge.net/)
@@ -77,10 +77,10 @@ if (BLA_VENDOR STREQUAL "ATLAS" OR BLA_VENDOR STREQUAL "All")
   )
  endif()
 endif ()
-</syntaxhighlight>
+</pre>
 
-This bus can be easily fixed once we've spotted it. Here is the new version:
-<syntaxhighlight lang="cmake">
+This bug can be easily fixed once we've spotted it. Here is the new version:
+<pre>
 if (BLA_VENDOR STREQUAL "ATLAS" OR BLA_VENDOR STREQUAL "All")
  if(NOT BLAS_LIBRARIES)
   # BLAS in ATLAS library? (http://math-atlas.sourceforge.net/)
@@ -94,7 +94,7 @@ if (BLA_VENDOR STREQUAL "ATLAS" OR BLA_VENDOR STREQUAL "All")
   )
  endif()
 endif ()
-</syntaxhighlight>
+</pre>
 
 Configure CMake to use ATLAS to build MultiNest:
 <pre>
