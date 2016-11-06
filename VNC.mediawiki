@@ -1,19 +1,20 @@
-Oftentimes we need to run a GUI program remotely, on [[Hyades]] or [[Eudora]], for example. We usually use [[SSH#X_Forwarding|X Forwarding over SSH]] to run the X11 program remotely. However, if our network connection to the remote host is slow or over long distance, it is often faster to use [[wikipedia:Virtual_Network_Computing|VNC]] to serve a complete X11 session. Here we show you how to run VNC on Hyades or Eudora &ndash; you might find the instructions applicable to other scenarios as well.
+Oftentimes we need to run a GUI program remotely, on [[Hyades]] or [[Eudora]], for example. We usually use [[SSH#X_Forwarding|X Forwarding over SSH]] to run the X11 program remotely. However, if our network connection to the remote host is slow or over long distance, it is often faster to use [https://en.wikipedia.org/wiki/Virtual_Network_Computing VNC] to serve a complete X11 session. Here we show you how to run VNC on Hyades or Eudora &ndash; you might find the instructions applicable to other scenarios as well.
 
-{{Item}} Install a VNC viewer on your local computer, if you haven't done so already.
+Install a VNC viewer on your local computer, if you haven't done so already.
 
 I recommend the VNC viewer by [https://www.realvnc.com/ RealVNC], which can be downloaded at https://www.realvnc.com/download/
 
-{{Note|OS X's built-in VNC client|
-Mac OS X actually has a VNC client built in. The application is located at "/System/Library/CoreServices/Screen Sharing.app", which can be either directly evoked, or evoked though Safari by supplying the URL of the VNC server to the address bar. Unfortunately, OS X's built-in VNC client does ''not'' work well with the VNC desktops on Hyades or Eudora! if the [[#xstartup|window manager]] of the VNC desktop is twm or mwn, the VNC client doesn't take keyboard nor mouse inputs, for reasons to be determined.}}
+'''Note'''
 
-{{Item}} Log onto the remote host using [[SSH]], e.g.:
+Mac OS X actually has a VNC client built in. The application is located at "/System/Library/CoreServices/Screen Sharing.app", which can be either directly evoked, or evoked though Safari by supplying the URL of the VNC server to the address bar. Unfortunately, OS X's built-in VNC client does ''not'' work well with the VNC desktops on Hyades or Eudora! if the window manager of the VNC desktop is twm or mwn, the VNC client doesn't take keyboard nor mouse inputs, for reasons to be determined.
+
+Log onto the remote host using [[SSH]], e.g.:
 
 <pre>
 ssh -l YourUsername hyades.ucsc.edu
 </pre>
 
-{{Item}} Start a VNC desktop on the remote host.
+Start a VNC desktop on the remote host.
 
 On both Hyades & Eudora, TigerVNC server is installed. Choose a display number ''N'' (we'll use 10 in this article) and start the VNC server ''Xvnc'':
 <pre>
@@ -34,7 +35,7 @@ A VNC server is already running as :10
 </pre>
 in which case just choose another display number and run ''vncserver'' again.
 
-{{Item}} Forward the TCP port TigerVNC server is listening to.
+Forward the TCP port TigerVNC server is listening to.
 
 VNC listens to TCP port 5900+''N'', where ''N'' is the display number. However, the VNC protocol (RFB protocol) is not secure; and those ports are blocked by firewall. So you ''can't'' reach the VNC server directly, e.g.:
 <pre>
@@ -46,11 +47,10 @@ To get around it, you can forward the port to your local computer using SSH. One
 ssh -l YourUsername -L localhost:5910:localhost:5910 hyades.ucsc.edu
 </pre>
 
-{{Note|SSH Local Port Forwarding|
+'''Note''' SSH Local Port Forwarding:
 * The first ''localhost'' in '''-L localhost:5910:localhost:5910''' is relative to your local computer and ''is'' your local computer in this example; the second ''localhost'' is relative to the remote computer and is Hyades in this example. The command above means to forward TCP port 5910 on Hyades to TCP port 5910 on your local computer.
 * The first ''localhost'' is often omitted in examples found on the web, which is a mistake and a '''security hazard'''! Its presence makes the TCP port to be bound for local use only on your local computer; its absence will make the port available from all all interfaces on your computer. If you computer doesn't filter those ports and your VNC password is simple, both of which are often the case, a malicious hacker can connect to the VNC server via vnc://YourComputer:5910 and thus gain access to the remote host!
 * If your connection is very slow, you can add the SSH switch '''-C''' to request compression of all data. On fast networks however, compression will only slow things and should be avoided.
-}}
 
 However, you don't need a new SSH session to enable port forwarding, you can use [[SSH Escape Sequences]] to enable port forwarding in your ''existing'' SSH session. Press the '''Enter''' key (to make sure the escape character is at the beginning of a line), then type '''~C''' (tilde and capital C) to open a command line (started with the prompt ''ssh>''), then specify the port forwarding, e.g.:
 <pre>
@@ -63,7 +63,7 @@ Now on your local computer, you can use your VNC viewer/client to access the VNC
 vnc://localhost:5910
 </pre>
 
-{{Item}} Kill the VNC desktop when you are done, e.g.: 
+Kill the VNC desktop when you are done, e.g.: 
 <pre>
 $ vncserver -kill :10
 </pre>
@@ -72,7 +72,7 @@ $ vncserver -kill :10
 
 The $HOME/.vnc/xstartup script is run by '''vncserver''' and usually specifies a window manager and some applications that are run by default on any VNC desktop.
 
-{{Item}} twm
+=== twm ===
 
 On Hyades & Eudora, I've modified ''/usr/bin/vncserver'' (a Perl script) such the it will produce the following default ''xstartup'':
 <pre>
@@ -90,13 +90,13 @@ xterm -geometry 80x24+10+10 -ls -title "$VNCDESKTOP Desktop" &
 twm &
 </pre>
 
-The default ''xstartup'' uses [[wikipedia:Twm|twm]] as the window manager. '''twm''' is standard window manager for the X Window System and is very lightweight. Although its interface is different from modern common X window managers which tend to mimic Mac OS X or Microsoft Windows, it is simple enough to be mastered within minutes.
+The default ''xstartup'' uses twm as the window manager. '''twm''' is standard window manager for the X Window System and is very lightweight. Although its interface is different from modern common X window managers which tend to mimic Mac OS X or Microsoft Windows, it is simple enough to be mastered within minutes.
 
 If you don't like twm, feel free to modify your $HOME/.vnc/xstartup to use another window manager.
 
-{{Item}} mwm
+=== mwm ===
 
-'''mwm''' is the window manager for Open [[wikipedia:Motif|Motif]]. If you prefer '''mvm''', use the following ''xstartup'': 
+'''mwm''' is the window manager for Open Motif. If you prefer '''mvm''', use the following ''xstartup'': 
 <pre>
 #!/bin/sh
 
@@ -111,9 +111,9 @@ xterm -geometry 80x24+10+10 -ls -title "$VNCDESKTOP Desktop" &
 mwm &
 </pre>
 
-{{Item}} GNOME 2
+=== GNOME 2 ===
 
-[[wikipedia:GNOME|GNOME]] 2 is available on Hyades & Eudora too. I don't think it makes much sense to use the very heavy GNOME in a VNC session. But if you must use it, the following ''xstartup'' will suffice:
+GNOME 2 is available on Hyades & Eudora too. I don't think it makes much sense to use the very heavy GNOME in a VNC session. But if you must use it, the following ''xstartup'' will suffice:
 <pre>
 #!/bin/sh
 
