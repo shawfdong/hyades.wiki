@@ -1,10 +1,10 @@
-[[wikipedia:Secure_Shell|Secure Shell]] (SSH) is a cryptographic network protocol for secure data communication, remote command-line login, remote command execution, and other secure network services between two networked computers. The protocol specification distinguishes between two major versions that are referred to as SSH-1 and SSH-2. Many vulnerabilities has been discovered in SSH-1. The SSH servers on Hyades run SSH-2 only.
+[https://en.wikipedia.org/wiki/Secure_Shell Secure Shell] (SSH) is a cryptographic network protocol for secure data communication, remote command-line login, remote command execution, and other secure network services between two networked computers. The protocol specification distinguishes between two major versions that are referred to as SSH-1 and SSH-2. Many vulnerabilities has been discovered in SSH-1. The SSH servers on Hyades run SSH-2 only.
 
-There are many [[wikipedia:Comparison_of_SSH_clients|SSH clients]] available. We recommend OpenSSH for UNIX-like systems (including Linux & Mac OS X), and PuTTY for Windows.
+There are many [https://en.wikipedia.org/wiki/Comparison_of_SSH_clients SSH clients] available. We recommend OpenSSH for UNIX-like systems (including Linux & Mac OS X), and PuTTY for Windows.
 
 == OpenSSH ==
 
-[[wikipedia:OpenSSH|OpenSSH]] server and client are commonly present on modern UNIX-like systems, including Linux & Mac OS X.  
+[https://en.wikipedia.org/wiki/OpenSSH OpenSSH] server and client are commonly present on modern UNIX-like systems, including Linux & Mac OS X.  
 
 === Public Key Authentication ===
 
@@ -55,11 +55,10 @@ If not, run
 chmod 600 ~/.ssh/authorized_keys
 </pre>
 
-{{Note|SELinux|If SELinux is set to enforcing on the Linux server (''not on Hyades''), one may need to run:
+'''Note''' If SELinux is set to enforcing on the Linux server (''not on Hyades''), one may need to run:
 <pre>
 restorecon -R -v ~/.ssh
 </pre>
-}} 
 
 Now you can use your private key to log on to Hyades:
 <pre>
@@ -84,7 +83,7 @@ ssh h
 
 To run an X client application remotely, you need to run an X Window System Server on your local computer and to enable X forwarding over SSH.
 
-X server is readily available on UNIX-like systems. Most Linux distributions provide the [[wikipedia:X.Org_Server|X.Org Server]]. Although X is no longer included with Mac OS X, X server and client libraries for OS X are available from the [http://xquartz.macosforge.org XQuartz project].
+X server is readily available on UNIX-like systems. Most Linux distributions provide the [https://en.wikipedia.org/wiki/X.Org_Server X.Org Server]. Although X is no longer included with Mac OS X, X server and client libraries for OS X are available from the [http://xquartz.macosforge.org XQuartz project].
 
 To enable X forwarding, set the option '''-X''' of the OpenSSH client:  
 <pre>
@@ -108,7 +107,7 @@ ForwardX11Trusted yes
 
 == PuTTY ==
 
-[[wikipedia:PuTTY|PuTTY]] is a free and open-source terminal emulator, serial console and network file transfer application, and was originally written for Microsoft Windows. You can download the Windows application from [http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html PuTTY Download Page]. Unlike most free and open-source software, PuTTY documentation are extensive and a pleasure to read. You can peruse them at [http://www.chiark.greenend.org.uk/~sgtatham/putty/docs.html PuTTY Documentation Page].
+[https://en.wikipedia.org/wiki/PuTTY PuTTY] is a free and open-source terminal emulator, serial console and network file transfer application, and was originally written for Microsoft Windows. You can download the Windows application from [http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html PuTTY Download Page]. Unlike most free and open-source software, PuTTY documentation are extensive and a pleasure to read. You can peruse them at [http://www.chiark.greenend.org.uk/~sgtatham/putty/docs.html PuTTY Documentation Page].
 
 PuTTY consists of several components:
 * PuTTY: the Telnet and SSH client itself
@@ -127,7 +126,7 @@ To configure public key authentication with PuTTY, please refer to instructions 
 
 === X Forwarding ===
 
-To run an X client application remotely, you need to run an [[wikipedia:X_window_system|X Window System]] Server on your local computer and to enable X forwarding over SSH. A good X Server for Microsoft Windows is [http://www.straightrunning.com/XmingNotes/ Xming]. To enable X forwarding with PuTTY, follow the instructions in the section [http://the.earth.li/~sgtatham/putty/0.63/htmldoc/Chapter3.html#using-x-forwarding Using X11 forwarding in SSH] of the PuTTY documentation.
+To run an X client application remotely, you need to run an [https://en.wikipedia.org/wiki/X_window_system X Window System] Server on your local computer and to enable X forwarding over SSH. A good X Server for Microsoft Windows is [http://www.straightrunning.com/XmingNotes/ Xming]. To enable X forwarding with PuTTY, follow the instructions in the section [http://the.earth.li/~sgtatham/putty/0.63/htmldoc/Chapter3.html#using-x-forwarding Using X11 forwarding in SSH] of the PuTTY documentation.
 
 == Types of SSH keys ==
 
@@ -135,7 +134,7 @@ To run an X client application remotely, you need to run an [[wikipedia:X_window
 
 === DSA ===
 
-The security of [[wikipedia:Digital_Signature_Algorithm|DSA (Digital Signature Algorithm)]] is based on [[wikipedia:Discrete_logarithm|discrete logarithm]] problem. Significant advances have been made in solving the problem, so the security of DSA may be broken in the near future. Although equal-size DSA and RSA keys offer about same level of security, {{Span|ssh-keygen}} restricts the size of DSA keys to exactly 1024 bits in order to be compliant with NIST's [http://csrc.nist.gov/publications/fips/archive/fips186-2/fips186-2.pdf FIPS 186-2 standard]: 
+The security of [https://en.wikipedia.org/wiki/Digital_Signature_Algorithm DSA (Digital Signature Algorithm)] is based on [https://en.wikipedia.org/wiki/Discrete_logarithm discrete logarithm] problem. Significant advances have been made in solving the problem, so the security of DSA may be broken in the near future. Although equal-size DSA and RSA keys offer about same level of security, '''ssh-keygen''' restricts the size of DSA keys to exactly 1024 bits in order to be compliant with NIST's [http://csrc.nist.gov/publications/fips/archive/fips186-2/fips186-2.pdf FIPS 186-2 standard]: 
 <pre>
 $ ssh-keygen -t dsa -b 2048
 DSA keys must be 1024 bits
@@ -144,26 +143,26 @@ DSA keys must be 1024 bits
 
 === RSA ===
 
-The security of [[wikipedia:RSA_(cryptosystem)|RSA]] is based on the fact that [[wikipedia:Integer_factorization|factorization of large integers]] is known to be difficult. You should use a RSA key that is at least 2048 bits long:
+The security of [https://en.wikipedia.org/wiki/RSA_(cryptosystem) RSA] is based on the fact that [https://en.wikipedia.org/wiki/Integer_factorization factorization of large integers] is known to be difficult. You should use a RSA key that is at least 2048 bits long:
 <pre>
 $ ssh-keygen -t rsa -b 2048
 </pre>
 
 === ECDSA ===
 
-[[wikipedia:Elliptic_Curve_Digital_Signature_Algorithm|ECDSA (Elliptic Curve Digital Signature Algorithm)]] uses [[wikipedia:Elliptic_curve_cryptography|elliptic curve cryptography]]. It was introduced as the preferred algorithm for authentication in [http://www.openssh.com/txt/release-5.7 OpenSSH 5.7]. '''Note''' although the bundled OpenSSH in Mac OS X 10.9 is version 6.2p2, ECDSA implementation is disabled due to potential patent issues.
+[https://en.wikipedia.org/wiki/Elliptic_Curve_Digital_Signature_Algorithm ECDSA (Elliptic Curve Digital Signature Algorithm)] uses [https://en.wikipedia.org/wiki/Elliptic_curve_cryptography elliptic curve cryptography]. It was introduced as the preferred algorithm for authentication in [http://www.openssh.com/txt/release-5.7 OpenSSH 5.7]. '''Note''' although the bundled OpenSSH in Mac OS X 10.9 is version 6.2p2, ECDSA implementation is disabled due to potential patent issues.
 
-You can use the {{Span|-b}} flag to select from one of three elliptic curve sizes: 256, 384 or 521 bits &mdash; attempting to use bit lengths other than these three values for ECDSA keys will fail. For example, to generate a pair of 521-bit ECDSA keys, run:
+You can use the '''-b''' flag to select from one of three elliptic curve sizes: 256, 384 or 521 bits &mdash; attempting to use bit lengths other than these three values for ECDSA keys will fail. For example, to generate a pair of 521-bit ECDSA keys, run:
 <pre>
 $ ssh-keygen -t ecdsa -b 521
 </pre>
-'''Note''' here 521 is ''not'' a typographic error. 2<sup>521</sup>-1 is a [[wikipedia:Mersenne_prime|Mersenne prime]].
+'''Note''' here 521 is ''not'' a typographic error. 2<sup>521</sup>-1 is a [https://en.wikipedia.org/wiki/Mersenne_prime Mersenne prime].
 
 Although ECDSA is billed as providing smaller key sizes and faster operations for equivalent estimated security than DSA, there is [http://safecurves.cr.yp.to/ reason to be suspicious] of the NIST curves used to generate ECDSA keys. It might be advisable to avoid ECDSA and to use Ed25519 or RSA instead.
 
 === Ed25519 ===
 
-[http://ed25519.cr.yp.to/ Ed25519] is an [[wikipedia:EdDSA|Edwards-curve Digital Signature Algorithm (EdDSA)]] scheme that offers high performance and better security than ECDSA and DSA. Support for Ed25519 keys was introduced in [http://www.openssh.com/txt/release-6.5 OpenSSH 6.5].
+[http://ed25519.cr.yp.to/ Ed25519] is an [https://en.wikipedia.org/wiki/EdDSA Edwards-curve Digital Signature Algorithm (EdDSA)] scheme that offers high performance and better security than ECDSA and DSA. Support for Ed25519 keys was introduced in [http://www.openssh.com/txt/release-6.5 OpenSSH 6.5].
 
 To generate a pair of Ed25519 keys, run (there is no need to set the key size, as all Ed25519 keys are 256 bits):
 <pre>

@@ -56,7 +56,7 @@ SparkContext available as sc, HiveContext available as sqlContext.
 
 == Running Spark on YARN ==
 
-In the above tests, we run Spark locally. To run on a cluster, Spark can run both by itself, or over several existing cluster managers<ref>[https://spark.apache.org/docs/latest/cluster-overview.html Spark: Cluster Mode Overview]</ref>. Since we've deployed [[Hadoop]] on the [[GPU nodes]], we'll run Spark on YARN (Hadoop NextGen) in cluster mode<ref>[https://spark.apache.org/docs/latest/running-on-yarn.html Running Spark on YARN]</ref>.
+In the above tests, we run Spark locally. To run on a cluster, Spark can run both by itself, or over several existing cluster managers<ref>[https://spark.apache.org/docs/latest/cluster-overview.html Spark: Cluster Mode Overview]</ref>. Since we've deployed [[Hadoop]] on the GPU nodes, we'll run Spark on YARN (Hadoop NextGen) in cluster mode<ref>[https://spark.apache.org/docs/latest/running-on-yarn.html Running Spark on YARN]</ref>.
 
 Make sure the '''hadoop''' module is loaded:
 <pre>
