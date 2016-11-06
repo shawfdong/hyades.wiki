@@ -1,4 +1,4 @@
-When one generates a RSA key on a Huawei switch, the default modulus size is 512. And that was the case for all [[Huawei_S3700_Switches|S3700]] and [[Huawei_S3700_Switches|S6700]] switches in [[Huawei Universal Distributed Storage]]. We can use the OpenSSH client to access the S3700 switches without any issue; however, when I tried to ssh to an S6700 switch, using the default ''SSH-2'' protocol, I got the following error:
+When one generates a RSA key on a Huawei switch, the default modulus size is 512. And that was the case for all [[Huawei-S3700-Switches|S3700]] and [[Huawei-S3700-Switches|S6700]] switches in [[Huawei Universal Distributed Storage]]. We can use the OpenSSH client to access the S3700 switches without any issue; however, when I tried to ssh to an S6700 switch, using the default ''SSH-2'' protocol, I got the following error:
 <pre>
 # ssh client001@172.16.0.1
 ssh_rsa_verify: RSA modulus too small: 512 < minimum 768 bits
@@ -13,14 +13,14 @@ but SSH-1 has inherent design flaws which make it vulnerable.
 
 '''Let's fix it™!'''
 
-{{Check}} Log in to the switch using SSH-1.
+Log in to the switch using SSH-1.
 
-{{Check}} Enter the ''system view'':
+Enter the ''system view'':
 <pre>
 system-view
 </pre>
 
-{{Check}} Generate a new local key pair with a modulus size of 1024:
+Generate a new local key pair with a modulus size of 1024:
 <pre>
 rsa local-key-pair create
 
@@ -34,7 +34,7 @@ Input the bits in the modulus[default = 512]:1024
 Generating keys...
 </pre>
 
-Voila! We don't even need to restart the SSH server or reboot the switch. From now on, we can log in to the switch using SSH-2. {{Warn|But don't forget to delete the old RSA host key from ~/.ssh/known_hosts.}}
+Voila! We don't even need to restart the SSH server or reboot the switch. From now on, we can log in to the switch using SSH-2. But don't forget to delete the old RSA host key from ~/.ssh/known_hosts.
 
 == Switch Configuration ==
 
@@ -60,5 +60,3 @@ user-interface vty 0 4
  user privilege level 3
  protocol inbound ssh
 </pre>
-
-[[Category:Network]]
