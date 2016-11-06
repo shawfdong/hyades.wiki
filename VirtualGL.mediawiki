@@ -2,11 +2,11 @@ The traditional method of displaying OpenGL applications remotely is through ind
 
 [http://www.virtualgl.org/ VirtualGL] is an open source toolkit that gives any Unix or Linux remote display software the ability to run OpenGL applications with full 3D hardware acceleration. With VirtualGL, the OpenGL commands and 3D data are instead redirected to a 3D graphics accelerator ('''GPU''') in the application server, and only the rendered 3D images are sent to the client machine.
 
-We'll install VirtualGL and the high-speed, 3D-friendly X proxy [http://sourceforge.net/projects/turbovnc/ TurboVNC] on the [[GPU nodes]].
+We'll install VirtualGL and the high-speed, 3D-friendly X proxy [http://sourceforge.net/projects/turbovnc/ TurboVNC] on the GPU nodes.
 
 == Installing VirtualGL ==
 
-I've added the package {{Span|VirtualGL-2.3.3.x86_64.rpm}} to our local Rocks repository. So we can install VirtualGL simply with:
+I've added the package '''VirtualGL-2.3.3.x86_64.rpm''' to our local Rocks repository. So we can install VirtualGL simply with:
 <pre>
 # yum install VirtualGL
 </pre>
@@ -60,45 +60,45 @@ must execute rmmod nvidia with the display manager stopped in order for the
 new device permission settings to become effective.
 </pre>
 
-{{Item}} Start the X server:
+Start the X server:
 <pre>
 # telinit 5
 </pre>
 
 == Installing TurboVNC ==
 
-I've added the package {{Span|turbovnc-1.2.2.x86_64.rpm}} to our local Rocks repository. So we can install TurboVNC simply with:
+I've added the package '''turbovnc-1.2.2.x86_64.rpm''' to our local Rocks repository. So we can install TurboVNC simply with:
 <pre>
 # yum install turbovnc
 </pre>
 
 == Testing VirtualGL ==
 
-{{Item}} Download [http://sourceforge.net/projects/turbovnc/ TurboVNC] viewer and install it on the client machine.
+Download [http://sourceforge.net/projects/turbovnc/ TurboVNC] viewer and install it on the client machine.
 
-{{Item}} Log onto [[Hyades]] using [[SSH]]:
+Log onto [[Hyades]] using [[SSH]]:
 <pre>
 $ ssh hyades.ucsc.edu
 </pre>
 
-{{Item}} From [[Hyades]], [[SSH]] to one of the [[GPU nodes]]:
+From [[Hyades]], [[SSH]] to one of the GPU nodes:
 <pre>
 $ ssh gpu-2
 </pre>
 
-{{Item}} Start a VNC desktop on the GPU node:
+Start a VNC desktop on the GPU node:
 <pre>
 $ /opt/TurboVNC/bin/vncserver 
 
 Desktop 'TurboVNC: gpu-2.local:1 (dong)' started on display gpu-2.local:1
 </pre>
 
-{{Item}} Forward the TCP port TigerVNC server is listening to. We can use [[SSH Escape Sequences]] to enable port forwarding in the ''existing'' SSH session. Press the '''Enter''' key (to make sure the escape character is at the beginning of a line), then type '''~C''' (tilde and capital C) to open a command line (started with the prompt ssh>), then specify the port forwarding:
+Forward the TCP port TigerVNC server is listening to. We can use [[SSH Escape Sequences]] to enable port forwarding in the ''existing'' SSH session. Press the '''Enter''' key (to make sure the escape character is at the beginning of a line), then type '''~C''' (tilde and capital C) to open a command line (started with the prompt ssh>), then specify the port forwarding:
 <pre>
 ssh> -L localhost:5901:gpu-2:5901
 </pre>
 
-{{Item}} Start TurboVNC viewer on the client machine, and connect to:
+Start TurboVNC viewer on the client machine, and connect to:
 <pre>
 vnc://localhost:5901
 </pre>
@@ -109,7 +109,7 @@ $ glxinfo
 Xlib:  extension "GLX" missing on display ":1.0".
 </pre>
 
-But VirtualGL employs a technique called {{Span|split rendering}} to force the 3D commands and data from the OpenGL application to go to the GPU (using {{Span|vglrun}}):
+But VirtualGL employs a technique called '''split rendering''' to force the 3D commands and data from the OpenGL application to go to the GPU (using '''vglrun'''):
 <pre>
 $ vglrun glxinfo
 name of display: :1.0
