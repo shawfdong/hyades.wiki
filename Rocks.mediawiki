@@ -5,7 +5,7 @@ When installing the frontend (master node) [[Hyades]] using the Rocks 6.2 DVD, I
 <pre>
 build ksdevice=em1 asknetwork
 </pre>
-where {{Span|em1}} is the public 10GbE interface; otherwise the installation would fail.
+where '''em1''' is the public 10GbE interface; otherwise the installation would fail.
 
 We installed the following [http://pleiades.ucsc.edu/doc/rocks/developers-guide/6.2/ rolls]:
 * [http://pleiades.ucsc.edu/doc/rocks/base/6.2/ base]
@@ -19,7 +19,7 @@ We installed the following [http://pleiades.ucsc.edu/doc/rocks/developers-guide/
 
 The coordinates of UC Santa Cruz are 36.97° N, 122.03° W.
 
-After installation is completed and the frontend is rebooted, update {{Span|/etc/motd}}: 
+After installation is completed and the frontend is rebooted, update '''/etc/motd''': 
 <pre>
 The Hyades cluster is for authorized users only! No Trespassing!
 
@@ -32,9 +32,9 @@ Rocks 6.2 is based on CentOS 6.6<ref>[https://access.redhat.com/articles/3078 Re
 Linux hyades.ucsc.edu 2.6.32-504.16.2.el6.x86_64 #1 SMP Wed Apr 22 06:48:29 UTC 2015 x86_64 x86_64 x86_64 GNU/Linux
 </pre>
 
-The root password for MySQL is in {{Span|/root/.rocks.my.cnf}}. The MySQL configuration file is {{Span|/opt/rocks/mysql/my.cnf}}.
+The root password for MySQL is in '''/root/.rocks.my.cnf'''. The MySQL configuration file is '''/opt/rocks/mysql/my.cnf'''.
  
-{{Item}} Create a GUID Partition Table (GPT) on {{Span|/dev/sdb}}, which is a RAID-6 volume on 6 physical disks:
+Create a GUID Partition Table (GPT) on '''/dev/sdb''', which is a RAID-6 volume on 6 physical disks:
 <pre>
 # parted /dev/sdb
 GNU Parted 2.1
@@ -60,7 +60,7 @@ Number  Start        End          Size         File system  Name     Flags
 Information: You may need to update /etc/fstab.
 </pre>
 
-{{Item}} Create an [[XFS]] file system on {{Span|/dev/sdb1}} (note there are 4 data disks in the RAID-6 volume):
+Create an [[XFS]] file system on '''/dev/sdb1''' (note there are 4 data disks in the RAID-6 volume):
 <pre>
 # yum install xfsprogs
 
@@ -82,12 +82,12 @@ new label = "scratch"
 lrwxrwxrwx 1 root root 10 Nov  9 14:56 /dev/disk/by-uuid/d8513df1-2211-4f1c-ae22-204e5860145f -> ../../sdb1
 </pre>
 
-{{Item}} Add the following line to {{Span|/etc/fstab}}:
+Add the following line to '''/etc/fstab''':
 <pre>
 UUID=d8513df1-2211-4f1c-ae22-204e5860145f /scratch                xfs     inode64,nobarrier 1 2
 </pre>
 
-{{Item}} Mount {{Span|/scratch}}:
+Mount '''/scratch''':
 <pre>
 # mkdir /scratch
 # mount /scratch
@@ -95,7 +95,7 @@ UUID=d8513df1-2211-4f1c-ae22-204e5860145f /scratch                xfs     inode6
 </pre>
 
 == Network ==
-{{Item}} List all the network interfaces on [[Hyades]]:
+List all the network interfaces on [[Hyades]]:
 <pre>
 # ip link
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN 
@@ -134,7 +134,7 @@ hca_id:	mlx4_0
 			link_layer:		InfiniBand
 </pre>
 
-{{Item}} List networks:
+List networks:
 <pre>
 # rocks list network
 NETWORK  SUBNET          NETMASK         MTU   DNSZONE  SERVEDNS
@@ -142,7 +142,7 @@ private: 10.6.0.0        255.255.0.0     1500  local    True
 public:  128.114.126.224 255.255.255.224 1500  ucsc.edu False
 </pre>
 
-{{Item}} Add networks:
+Add networks:
 <pre>
 # rocks add network ib subnet=10.8.0.0 netmask=255.255.0.0 mtu=4092
 # rocks add network 10g subnet=10.7.0.0 netmask=255.255.0.0 mtu=9000
@@ -157,7 +157,7 @@ private: 10.6.0.0        255.255.0.0     1500  local    True
 public:  128.114.126.224 255.255.255.224 1500  ucsc.edu False
 </pre>
 
-{{Item}} Set network interfaces on [[Hyades]]:
+Set network interfaces on [[Hyades]]:
 <pre>
 # rocks set host interface subnet hyades iface=ib0 subnet=ib
 # rocks set host interface ip hyades iface=ib0 ip=10.8.8.1
@@ -175,12 +175,12 @@ ipmi    em4   90:B1:1C:1C:56:43                                           10.9.8
 ib      ib0   80:00:00:48:FE:80:00:00:00:00:00:00:00:02:C9:03:00:2A:4A:E7 10.8.8.1        255.255.0.0     ------ hyades ---- ------- -------
 </pre>
 
-{{Item}} Update the settings:
+Update the settings:
 <pre>
 # rocks sync config
 # rocks sync host network hyades
 </pre>
-The latter command updated {{Span|/etc/sysconfig/network-scripts/ifcfg-*}} and brought up the interfaces.
+The latter command updated '''/etc/sysconfig/network-scripts/ifcfg-*''' and brought up the interfaces.
 
 To my surprise, the MTU of ib0 becomes 2044 after the interface is brought up:
 <pre>
@@ -191,7 +191,7 @@ To my surprise, the MTU of ib0 becomes 2044 after the interface is brought up:
     inet6 fe80::202:c903:2a:4ae7/64 scope link 
        valid_lft forever preferred_lft forever
 </pre>
-although it is set to 4092 in {{Span|/etc/sysconfig/network-scripts/ifcfg-ib0}}:
+although it is set to 4092 in '''/etc/sysconfig/network-scripts/ifcfg-ib0''':
 <pre>
 DEVICE=ib0
 HWADDR=80:00:00:48:FE:80:00:00:00:00:00:00:00:02:C9:03:00:2A:4A:E7
@@ -203,9 +203,9 @@ MTU=4092
 </pre>
 I suspect it is probably due to settings in Subnet Manager (SM) &mdash; to be investigated.
 
-{{Item}} Tune network performance on [[Hyades]], following procedures in [[Linux Network Tuning]].
+Tune network performance on [[Hyades]], following procedures in [[Linux Network Tuning]].
 
-{{Item}} Tune Mellanox ConnectX-2 VPI adapter for Open MPI, by appending the following line to {{Span|/etc/modprobe.d/mlx4.conf}}:
+Tune Mellanox ConnectX-2 VPI adapter for Open MPI, by appending the following line to '''/etc/modprobe.d/mlx4.conf''':
 <pre>
 options mlx4_core log_num_mtt=23 log_mtts_per_seg=3
 </pre>
@@ -219,14 +219,14 @@ Here are the default values of the 2 parameters (we'll reboot Hyades to have the
 3
 </pre>
 
-We note in passing that ''max locked memory'' is set to ''unlimited'', by {{Span|/etc/security/limits.d/91-infiniband.conf}}.
+We note in passing that ''max locked memory'' is set to ''unlimited'', by '''/etc/security/limits.d/91-infiniband.conf'''.
 
 == SSH ==
 The new installation of Rocks 6.2 created new SSH host keys (DSA & RSA) for [[Hyades]]. We'll revert to old SSH host keys.
 
-{{Item}} Copy the old SSH host keys for Hyades to {{Span|/etc/ssh/}}.
+Copy the old SSH host keys for Hyades to '''/etc/ssh/'''.
 
-{{Item}} Update SSH host keys for the frontend Hyades in Rocks Secure Attributes database<ref>[http://pleiades.ucsc.edu/doc/rocks/base/6.2/customization-ssh.html Rocks 6.2 - Hostbased vs. Key-base SSH Authentication]</ref>:
+Update SSH host keys for the frontend Hyades in Rocks Secure Attributes database<ref>[http://pleiades.ucsc.edu/doc/rocks/base/6.2/customization-ssh.html Rocks 6.2 - Hostbased vs. Key-base SSH Authentication]</ref>:
 <pre>
 # rocks set host sec_attr hyades attr=ssh_host_rsa_key crypted=true value=/etc/ssh/ssh_host_rsa_key
 # rocks set host sec_attr hyades attr=ssh_host_rsa_key.pub crypted=true value=/etc/ssh/ssh_host_rsa_key.pub
@@ -234,7 +234,7 @@ The new installation of Rocks 6.2 created new SSH host keys (DSA & RSA) for [[Hy
 # rocks set host sec_attr hyades attr=ssh_host_dsa_key.pub crypted=true value=/etc/ssh/ssh_host_dsa_key.pub
 </pre>
 
-{{Item}} Set the cluster keys to the old ones as well, which will be the SSH host keys for all the other nodes in the cluster, including [[Eudora]] & [[Aesyle]]:
+Set the cluster keys to the old ones as well, which will be the SSH host keys for all the other nodes in the cluster, including [[Eudora]] & [[Aesyle]]:
 <pre>
 # rocks set sec_attr attr=ssh_host_rsa_key crypted=true value=/tmp/etc/ssh/ssh_host_rsa_key
 # rocks set sec_attr attr=ssh_host_rsa_key.pub crypted=true value=/tmp/etc/ssh/ssh_host_rsa_key.pub
@@ -242,12 +242,12 @@ The new installation of Rocks 6.2 created new SSH host keys (DSA & RSA) for [[Hy
 # rocks set sec_attr attr=ssh_host_dsa_key.pub crypted=true value=/tmp/etc/ssh/ssh_host_dsa_key.pub
 </pre>
 
-{{Item}} Disable root login using password over SSH:
+Disable root login using password over SSH:
 <pre>
 # sed -i -e 's/#PermitRootLogin yes/PermitRootLogin without-password/' /etc/ssh/sshd_config
 </pre>
 
-{{Item}} Modify {{Span|/etc/ssh/ssh_config}}, from:
+Modify '''/etc/ssh/ssh_config''', from:
 <pre>
 Host *
 	CheckHostIP             no
@@ -272,19 +272,19 @@ Host *
 	EnableSSHKeySign        yes
 </pre>
 
-{{Item}} Update settings:
+Update settings:
 <pre>
 # rocks sync config
 </pre>
-which will update {{Span|/etc/ssh/ssh_known_hosts}}, among other things.
+which will update '''/etc/ssh/ssh_known_hosts''', among other things.
 
-{{Item}} Restart sshd:
+Restart sshd:
 <pre>
 # /etc/init.d/sshd restart
 </pre>
 
 == password ==
-The default password policy on RHEL/CentOS 6 is too lenient. We'll use [http://www.openwall.com/passwdqc/ passwdqc] to enforce strong passwords. Change the following line in {{Span|/etc/pam.d/system-auth}}:
+The default password policy on RHEL/CentOS 6 is too lenient. We'll use [http://www.openwall.com/passwdqc/ passwdqc] to enforce strong passwords. Change the following line in '''/etc/pam.d/system-auth''':
 <pre>
 password    requisite     pam_cracklib.so try_first_pass retry=3 type=
 </pre>
@@ -294,7 +294,7 @@ password    requisite     pam_passwdqc.so min=disabled,24,16,12,8 max=40 passphr
 </pre>
 
 == gdm ==
-Modify {{Span|/etc/gdm/gdm.schemas}}, change the following lines:
+Modify '''/etc/gdm/gdm.schemas''', change the following lines:
 <pre>
     <schema>
       <key>greeter/Include</key>
@@ -332,33 +332,33 @@ to:
 </pre>
 
 == iptables ==
-{{Item}} Update {{Span|/etc/sysconfig/iptables}};
+Update '''/etc/sysconfig/iptables''';
 
-{{Item}} Update {{Span|/etc/sysconfig/iptables-config}};
+Update '''/etc/sysconfig/iptables-config''';
 <pre>
 # sed -i -e '/^IPTABLES_MODULES_UNLOAD/s/yes/no/' /etc/sysconfig/iptables-config
 </pre>
 
-{{Item}} Restart {{Span|iptables}}:
+Restart '''iptables''':
 <pre>
 # /etc/init.d/iptables restart
 </pre>
 
 == NFS ==
-{{Item}} Append the following lines to {{Span|/etc/fstab}}:
+Append the following lines to '''/etc/fstab''':
 <pre>
 10.7.7.1:/export/home   /home   nfs     noatime,nosuid,nolock   0 0
 10.7.7.1:/export/trove  /trove  nfs     noatime,nosuid,nolock   0 0
 10.7.7.2:/export/zang   /zang   nfs     noatime,nosuid,nolock   0 0
 </pre>
 
-{{Item}} Mount the NFS shares:
+Mount the NFS shares:
 <pre>
 # mkdir /trove /zang
 # mount -a
 </pre>
 
-{{Item}} Comment out the following line in {{Span|/etc/auto.master}}:
+Comment out the following line in '''/etc/auto.master''':
 <pre>
 /home  /etc/auto.home  --timeout=1200
 </pre>
@@ -405,13 +405,13 @@ We added a few packages to the Rocks distribution:
 * Packages for [[Globus on hyades|Globus]] - ToDo
 * Maybe valgrind, valgrind-devel, valgrind-openmpi, openmotif, openmotif-devel, libXp, libXp-devel, brctl , screen & tmux - ToDo
 
-{{Item}} Rebuild the Rocks distribution:
+Rebuild the Rocks distribution:
 <pre>
 # cd /export/rocks/install
 # rocks create distro
 </pre>
 
-{{Item}} Install those packages on the frontend:
+Install those packages on the frontend:
 <pre>
 # yum clean all
 # yum install librdmacm-utils ibacm libibverbs-utils perftest qperf
@@ -425,24 +425,24 @@ We added a few packages to the Rocks distribution:
 Note ''libXp'' is required by [[IDL]].
 
 == Lustre ==
-{{Item}} Add {{Span|/etc/modprobe.d/lustre.conf}}:
+Add '''/etc/modprobe.d/lustre.conf''':
 <pre>
 options lnet networks=o2ib0(ib0)
 </pre>
 
-{{Item}} Add my own init script {{Span|/etc/init.d/lustre}}:
+Add my own init script '''/etc/init.d/lustre''':
 <pre>
 # chmod +x /etc/init.d/lustre
 # chkconfig --add lustre
 </pre>
 
-{{Item}} Mount the Lustre file system:
+Mount the Lustre file system:
 <pre>
 # mkdir /pfs
 # service lustre start
 </pre>
 
-{{Item}} Create a few symbolic links:
+Create a few symbolic links:
 <pre>
 # ln -s /pfs/sw/intel /opt/intel
 # ln -s /pfs/sw/pgi /opt/pgi
@@ -451,19 +451,19 @@ options lnet networks=o2ib0(ib0)
 </pre>
 
 == Module ==
-{{Item}} Append the following line to {{Span|/usr/share/Modules/init/.modulespath}}:
+Append the following line to '''/usr/share/Modules/init/.modulespath''':
 <pre>
 /pfs/sw/modulefiles
 </pre>
 
-{{Item}} Set up the default modules:
+Set up the default modules:
 <pre>
 # /bin/cp -vf /pfs/sw/etc/profile.d/rocks-hpc.csh /etc/profile.d/
 # /bin/cp -vf /pfs/sw/etc/profile.d/rocks-hpc.sh /etc/profile.d/
 </pre>
 
 == services ==
-{{Item}} Stop and turn off unnecessary services:
+Stop and turn off unnecessary services:
 <pre>
 # chkconfig --list
 
@@ -484,7 +484,7 @@ options lnet networks=o2ib0(ib0)
 </pre>
 Maybe ''autofs'', ''nfs'', ''rpcbind'', & ''snmpd'' - ToDo
 
-{{Item}} Add and start lmgrd (license manager for PGI compilers and tools):
+Add and start lmgrd (license manager for PGI compilers and tools):
 <pre>
 # chkconfig --add lmgrd
 # /etc/init.d/lmgrd start
@@ -514,10 +514,10 @@ Here is a quick fix:
 
 == Appliances ==
 === compute ===
-{{Item}} Create XML configuration files {{Span|extend-compute.xml}}<ref>[http://pleiades.ucsc.edu/doc/rocks/base/6.2/customization-postconfig.html Rocks 6.2 - Customizing Configuration of Compute Nodes]</ref> & {{Span|replace-partition.xml}}<ref>[http://pleiades.ucsc.edu/doc/rocks/base/6.2/customization-partitioning.html Rocks 6.2 - Compute Node Disk Partitioning]</ref> in {{Span|/export/rocks/install/site-profiles/6.2/nodes/}}.
+Create XML configuration files '''extend-compute.xml'''<ref>[http://pleiades.ucsc.edu/doc/rocks/base/6.2/customization-postconfig.html Rocks 6.2 - Customizing Configuration of Compute Nodes]</ref> & '''replace-partition.xml'''<ref>[http://pleiades.ucsc.edu/doc/rocks/base/6.2/customization-partitioning.html Rocks 6.2 - Compute Node Disk Partitioning]</ref> in '''/export/rocks/install/site-profiles/6.2/nodes/'''.
 
 === gpu ===
-{{Item}} [https://developer.nvidia.com/cuda-downloads Download CUDA 7.5 & 7.0]:
+[https://developer.nvidia.com/cuda-downloads Download CUDA 7.5 & 7.0]:
 <pre>
 # cd /scratch
 # wget http://developer.download.nvidia.com/compute/cuda/7.5/Prod/local_installers/cuda_7.5.18_linux.run
@@ -526,46 +526,46 @@ Here is a quick fix:
 # ./cuda_7.0.28_linux.run -extract=/pfs/sw/NVIDIA
 # ./cuda_7.5.18_linux.run -extract=/pfs/sw/NVIDIA
 </pre>
-The runfile for latest driver NVIDIA is {{Span|NVIDIA-Linux-x86_64-352.39.run}}, extracted in {{Span|/pfs/sw/NVIDIA}}. 
+The runfile for latest driver NVIDIA is '''NVIDIA-Linux-x86_64-352.39.run''', extracted in '''/pfs/sw/NVIDIA'''. 
 
-{{Item}} Create {{Span|gpu.xml}} in {{Span|/export/rocks/install/site-profiles/6.2/nodes/}}, and {{Span|gpu-appliance.xml}} in {{Span|/export/rocks/install/site-profiles/6.2/graphs/default/}}.
+Create '''gpu.xml''' in '''/export/rocks/install/site-profiles/6.2/nodes/''', and '''gpu-appliance.xml''' in '''/export/rocks/install/site-profiles/6.2/graphs/default/'''.
 
-{{Item}} Add a new appliance {{Span|gpu}}<ref>[http://pleiades.ucsc.edu/doc/rocks/base/6.2/customization-adding-appliance.html Rocks 6.2 - Adding a New Appliance Type to the Cluster]</ref>:
+Add a new appliance '''gpu'''<ref>[http://pleiades.ucsc.edu/doc/rocks/base/6.2/customization-adding-appliance.html Rocks 6.2 - Adding a New Appliance Type to the Cluster]</ref>:
 <pre>
 # rocks add appliance gpu membership='GPU' node='gpu'
 </pre>
 
-{{Item}} Set the {{Span|x11}} attribute for the {{Span|gpu}} appliance to ''true''<ref>[http://pleiades.ucsc.edu/doc/rocks/developers-guide/6.2/internals-xml-files.html Rocks 6.2 - Configuring Software with XML Files]</ref>:
+Set the '''x11''' attribute for the '''gpu''' appliance to ''true''<ref>[http://pleiades.ucsc.edu/doc/rocks/developers-guide/6.2/internals-xml-files.html Rocks 6.2 - Configuring Software with XML Files]</ref>:
 <pre>
 # rocks set appliance attr gpu x11 true
 </pre>
-so that the {{Span|x11}} node XML file will be included in the kickstart files for GPU nodes. See Base Roll graph XML file {{Span|/export/rocks/install/rocks-dist/x86_64/build/graphs/default/base.xml}}:
+so that the '''x11''' node XML file will be included in the kickstart files for GPU nodes. See Base Roll graph XML file '''/export/rocks/install/rocks-dist/x86_64/build/graphs/default/base.xml''':
 <pre>
 	<edge from="client" to="x11" cond="x11"/>
 </pre>
 
 === viz ===
-{{Item}} Create {{Span|viz.xml}} in {{Span|/export/rocks/install/site-profiles/6.2/nodes/}}, and {{Span|viz-appliance.xml}} in {{Span|/export/rocks/install/site-profiles/6.2/graphs/default/}}.
+Create '''viz.xml''' in '''/export/rocks/install/site-profiles/6.2/nodes/''', and '''viz-appliance.xml''' in '''/export/rocks/install/site-profiles/6.2/graphs/default/'''.
 
-{{Item}} Add a new appliance {{Span|viz}}:
+Add a new appliance '''viz''':
 <pre>
 # rocks add appliance viz membership='Viz' node='viz'
 </pre>
 
-{{Item}} Set the {{Span|x11}} attribute for the {{Span|viz}} appliance to ''true'':
+Set the '''x11''' attribute for the '''viz''' appliance to ''true'':
 <pre>
 # rocks set appliance attr viz x11 true
 </pre>
 
 === mic ===
-{{Item}} Create {{Span|mic.xml}} in {{Span|/export/rocks/install/site-profiles/6.2/nodes/}}, and {{Span|mic-appliance.xml}} in {{Span|/export/rocks/install/site-profiles/6.2/graphs/default/}}.
+Create '''mic.xml''' in '''/export/rocks/install/site-profiles/6.2/nodes/''', and '''mic-appliance.xml''' in '''/export/rocks/install/site-profiles/6.2/graphs/default/'''.
 
-{{Item}} Add a new appliance {{Span|mic}}:
+Add a new appliance '''mic''':
 <pre>
 # rocks add appliance mic membership='MIC' node='mic'
 </pre>
 
-{{Item}} Rebuild the Rocks distribution:
+Rebuild the Rocks distribution:
 <pre>
 # rocks list appliance
 # cd /export/rocks/install
@@ -628,7 +628,7 @@ Install a GPU node with:
 
 Because of the ''insert-ethers'' bug described in the section [[#Compute_Nodes|Compute Nodes]], we had to manually fix the IP addresses for the GPU nodes as well.
 
-There is another bug introduced by Rocks 6.2. The boot order in BIOS had been set as '''PXE''' ''first'' on the GPU nodes; and it worked fine with Rocks 6.1. However after the installation of Rocks 6.2, '''PXE''' ''first'' would fail, stuck at the ''localboot'' phase! See PXELINUX configuration file {{Span|/tftpboot/pxelinux/pxelinux.cfg/0A06070B}} for ''gpu-1'' (the private IP address is 10.6.7.3, 0A06070B in uppercase hexadecimal<ref>[http://www.syslinux.org/wiki/index.php/PXELINUX PXELINUX]</ref>):
+There is another bug introduced by Rocks 6.2. The boot order in BIOS had been set as '''PXE''' ''first'' on the GPU nodes; and it worked fine with Rocks 6.1. However after the installation of Rocks 6.2, '''PXE''' ''first'' would fail, stuck at the ''localboot'' phase! See PXELINUX configuration file '''/tftpboot/pxelinux/pxelinux.cfg/0A06070B''' for ''gpu-1'' (the private IP address is 10.6.7.3, 0A06070B in uppercase hexadecimal<ref>[http://www.syslinux.org/wiki/index.php/PXELINUX PXELINUX]</ref>):
 <pre>
 default rocks
 prompt 0
@@ -661,7 +661,7 @@ Force a re-install at the next PXE boot:
 # rocks set host boot eudora action=install
 </pre>
 
-We can examine the PXELINUX configuration file for Eudora {{Span|/tftpboot/pxelinux/pxelinux.cfg/0A060703}} (Eudora's private IP address is 10.6.7.3, -> 0A060703):
+We can examine the PXELINUX configuration file for Eudora '''/tftpboot/pxelinux/pxelinux.cfg/0A060703''' (Eudora's private IP address is 10.6.7.3, -> 0A060703):
 <pre>
 default rocks
 prompt 0
@@ -690,17 +690,17 @@ But we had to replace the old 411 keys:
 </pre>
 
 == Torque ==
-{{Item}} Set node attribute for compute nodes with Hyper-Threading disabled, e.g.<ref>[http://pleiades.ucsc.edu/doc/rocks/torque/6.1/torque-roll-userguide.html Torque Roll Documentation]</ref>:
+Set node attribute for compute nodes with Hyper-Threading disabled, e.g.<ref>[http://pleiades.ucsc.edu/doc/rocks/torque/6.1/torque-roll-userguide.html Torque Roll Documentation]</ref>:
 <pre>
 # rocks set host attr astro-1-1 torque_properties normal
 </pre>
 
-{{Item}} Set node attribute for compute nodes with Hyper-Threading enabled, e.g.:
+Set node attribute for compute nodes with Hyper-Threading enabled, e.g.:
 <pre>
 # rocks set host attr astro-6-1 torque_properties hyper
 </pre>
 
-{{Item}} Set node attribute for GPU nodes, e.g.:
+Set node attribute for GPU nodes, e.g.:
 <pre>
 # rocks set host attr gpu-1 torque_properties gpu
 </pre>
@@ -739,18 +739,18 @@ Traceback (most recent call last):
     raise errorclass, errorvalue
 sqlalchemy.exc.ProgrammingError: (ProgrammingError) (1146, "Table 'cluster.node_attributes' doesn't exist") 'select nodes.name, node_attributes.value from nodes, node_attributes where (node_attributes.attr = "torque_properties" and node_attributes.node = nodes.id)' ()
 </pre>
-but we can easily use a simple script to generate the PBS nodes file {{Span|/var/spool/torque/server_priv/nodes}}.
+but we can easily use a simple script to generate the PBS nodes file '''/var/spool/torque/server_priv/nodes'''.
 
-{{Item}} Restart PBS server:
+Restart PBS server:
 <pre>
 # service pbs_server restart
 </pre>
 
-{{Item}} Use '''qmgr''' to tune the batch system.
+Use '''qmgr''' to tune the batch system.
 
-{{Item}} Modify the Maui config file {{Span|/opt/maui/maui.cfg}}.
+Modify the Maui config file '''/opt/maui/maui.cfg'''.
 
-{{Item}} Restart Maui:
+Restart Maui:
 <pre>
 # service maui restart
 </pre>
