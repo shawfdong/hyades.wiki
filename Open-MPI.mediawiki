@@ -12,9 +12,9 @@ OpenMPI provides a set of '''mpicmds''' that support the compilation and executi
 {| class="wikitable"
 ! MPI Compiler Command !! Supported Language(s) !! TypeSuffix !! Example
 |-
-| mpicc || C || .c || mpicc <compiler_options> prog.c
+| mpicc || C || .c || mpicc [compiler_options] prog.c
 |-
-| mpiCC / mpicxx / mpic++ || C++ || .C, .cc, .cpp, .cxx || mpiCC <compiler_options> prog.cpp
+| mpiCC / mpicxx / mpic++ || C++ || .C, .cc, .cpp, .cxx || mpiCC [compiler_options] prog.cpp
 |-
 | mpif77 || Fortran 77 || .f, .for, .ftn || mpif77 [compiler_options] prog.f
 |-
