@@ -1,9 +1,8 @@
-{{Item}} Wide output. Use this option twice for unlimited width.
+* '''-ww''' : unlimited width.
 <pre>
 # ps auxww
 </pre>
-
-{{Item}} process tree
+* '''-f''' : process tree
 <pre>
 # ps auxfww
 </pre>
