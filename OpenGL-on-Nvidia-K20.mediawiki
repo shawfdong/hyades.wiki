@@ -1,20 +1,20 @@
-Each of the 8 [[GPU nodes]] in Hyades contains an Nvidia [http://pleiades.ucsc.edu/doc/cuda/pdf/Tesla-K20-Passive-BD-06455-001-v07.pdf Tesla K20 GPU Accelerator], a server-class GPU. For Tesla K20X and K20 devices, OpenGL support is an opt-in feature via the GPU Operation Mode (GOM). On Tesla K40 and newer devices, OpenGL capabilities are always enabled<ref>[http://pleiades.ucsc.edu/doc/cuda/pdf/remote-viz-tesla-gpus.pdf Remote Visualization on server-class Tesla GPUs]</ref>. 
+Each of the 8 GPU nodes in Hyades contains an Nvidia [http://pleiades.ucsc.edu/doc/cuda/pdf/Tesla-K20-Passive-BD-06455-001-v07.pdf Tesla K20 GPU Accelerator], a server-class GPU. For Tesla K20X and K20 devices, OpenGL support is an opt-in feature via the GPU Operation Mode (GOM). On Tesla K40 and newer devices, OpenGL capabilities are always enabled<ref>[http://pleiades.ucsc.edu/doc/cuda/pdf/remote-viz-tesla-gpus.pdf Remote Visualization on server-class Tesla GPUs]</ref>. 
 
 == Enabling hardware-accelerated OpenGL ==
 
-We'll use NVIDIA System Management Interface ({{Span|nvidia-smi}}) to enable hardware-accelerated OpenGL on Tesla K20 devices.
+We'll use NVIDIA System Management Interface ('''nvidia-smi''') to enable hardware-accelerated OpenGL on Tesla K20 devices.
 <pre>
 # nvidia-smi --help
 </pre>
 
-{{Item}} Query the GPU Operation Mode (GOM) currently in use:
+Query the GPU Operation Mode (GOM) currently in use:
 <pre>
 # nvidia-smi --query-gpu=gom.current --format=csv,noheader
 Compute
 </pre>
 By default, only compute tasks are allowed on Tesla K20 devices. Graphics operations are not allowed. 
 
-{{Item}} Enable hardware-accelerated OpenGL by putting the GPU into the '''All On''' mode:
+Enable hardware-accelerated OpenGL by putting the GPU into the '''All On''' mode:
 <pre>
 # nvidia-smi --gom=0
 GOM changed to "All On" for GPU 0000:03:00.0.
@@ -22,7 +22,7 @@ All done.
 Reboot required.
 </pre>
 
-{{Item}} Reboot the GPU node.
+Reboot the GPU node.
 
 GOM is now '''All On''':
 <pre>
@@ -32,33 +32,33 @@ All On
 
 == Installing X server ==
 
-OpenGL doesn't exist until we create an OpenGL context. Creation of OpenGL context is platform-specific. On Linux, it is typical to use [[wikipedia:GLX|GLX]]. GLX provides the interface connecting OpenGL and the X Window System: it enables programs wishing to use OpenGL to do so within a window provided by the X Window System. Hardware acceleration to indirect GLX is brougt by [[wikipedia:AIGLX|AIGLX]] (Accelerated Indirect GLX), by loading the Mesa DRI driver inside the X server.
+OpenGL doesn't exist until we create an OpenGL context. Creation of OpenGL context is platform-specific. On Linux, it is typical to use [https://en.wikipedia.org/wiki/GLX GLX]. GLX provides the interface connecting OpenGL and the X Window System: it enables programs wishing to use OpenGL to do so within a window provided by the X Window System. Hardware acceleration to indirect GLX is brougt by [https://en.wikipedia.org/wiki/AIGLX AIGLX] (Accelerated Indirect GLX), by loading the Mesa DRI driver inside the X server.
 
-{{Item}} Install {{Span|X Window System}}:
+Install '''X Window System''':
 <pre>
 # yum grouplist
 # yum groupinstall "X Window System"
 </pre>
 
-{{Item}} Install {{Span|GNOME Desktop Environment}}:
+Install '''GNOME Desktop Environment''':
 <pre>
 # yum groupinstall "GNOME Desktop Environment"
 </pre>
 
-Because there was no X Window System on the [[GPU nodes]], the installation of Nvidia driver didn't include the X Window drivers. Let's re-install the Nvidia driver:
+Because there was no X Window System on the GPU nodes, the installation of Nvidia driver didn't include the X Window drivers. Let's re-install the Nvidia driver:
 <pre>
 # /pfs/sw/NVIDIA/NVIDIA-Linux-x86_64-340.58.run
 </pre>
-Now there are {{Span|/usr/lib64/xorg/modules/drivers/nvidia_drv.so}} and {{Span|/usr/lib64/xorg/modules/libnvidia-wfb.so.340.58}}.
+Now there are '''/usr/lib64/xorg/modules/drivers/nvidia_drv.so''' and '''/usr/lib64/xorg/modules/libnvidia-wfb.so.340.58'''.
 
 == Configuring X server ==
 
-There is no display connector on Tesla K20, so we'll set up a headless X server to manage the OpenGL contexts.  Nvidia provides an X Configuration Tool ({{Span|nvidia-xconfig}}) to manipulate X configuration files. We'll use it to configure the X server for headless operation.
+There is no display connector on Tesla K20, so we'll set up a headless X server to manage the OpenGL contexts.  Nvidia provides an X Configuration Tool ('''nvidia-xconfig''') to manipulate X configuration files. We'll use it to configure the X server for headless operation.
 <pre>
 # nvidia-xconfig -h
 </pre>
 
-{{Item}} Query GPU info:
+Query GPU info:
 <pre>
 # nvidia-xconfig --query-gpu-info
 Number of GPUs: 1
@@ -71,12 +71,12 @@ GPU #0:
   Number of Display Devices: 0
 </pre>
 
-{{Item}} Create the X configuration file {{Span|/etc/X11/xorg.conf}}:
+Create the X configuration file '''/etc/X11/xorg.conf''':
 <pre>
 # nvidia-xconfig --busid=PCI:3:0:0 --use-display-device=none
 </pre>
 
-By default, only console owner can start the X server on display 0. We'll allow any user to do so, by replacing the following line in  {{Span|/etc/pam.d/xserver}}:
+By default, only console owner can start the X server on display 0. We'll allow any user to do so, by replacing the following line in  '''/etc/pam.d/xserver''':
 <pre>
 auth       required	pam_console.so
 </pre>
@@ -85,12 +85,12 @@ with:
 auth       sufficient	pam_permit.so
 </pre>
 
-{{Item}} Run:
+Run:
 <pre>
 # sed -i 's/required\tpam_console.so/sufficient\tpam_permit.so/' /etc/pam.d/xserver
 </pre>
 
-{{Item}} Test the headless X server:
+Test the headless X server:
 <pre>
 $ Xorg :0 2> /dev/null &
 $ export DISPLAY=:0
@@ -125,19 +125,19 @@ $ glxgears
 
 == OpenGL libraries ==
 
-The following OpenGL libraries are installed on the [[GPU nodes]].
+The following OpenGL libraries are installed on the GPU nodes.
 
 === GLU ===
 
-[[wikipedia:OpenGL_Utility_Library|GLU]] (OpenGL Utility Library) consists of a number of functions that use the base OpenGL library to provide higher-level drawing routines from the more primitive routines that OpenGL provides. GLU is provided by the {{Span|mesa-libGLU}} & {{Span|mesa-libGLU-devel}} packages of RHEL/CentOS 6.
+[https://en.wikipedia.org/wiki/OpenGL_Utility_Library GLU] (OpenGL Utility Library) consists of a number of functions that use the base OpenGL library to provide higher-level drawing routines from the more primitive routines that OpenGL provides. GLU is provided by the '''mesa-libGLU''' & '''mesa-libGLU-devel''' packages of RHEL/CentOS 6.
 
 === GLEW ===
 
-[[wikipedia:OpenGL_Extension_Wrangler_Library|GLEW]] (OpenGL Extension Wrangler Library) is a cross-platform C/C++ library that helps in querying and loading OpenGL extensions. GLEW provides efficient run-time mechanisms for determining which OpenGL extensions are supported on the target platform. All OpenGL extensions are exposed in a single header file, which is machine-generated from the official extension list. GLEW is provided by the {{Span|glew}} & {{Span|glew-devel}} packages in the [https://fedoraproject.org/wiki/EPEL EPEL] repository.
+[https://en.wikipedia.org/wiki/OpenGL_Extension_Wrangler_Library GLEW] (OpenGL Extension Wrangler Library) is a cross-platform C/C++ library that helps in querying and loading OpenGL extensions. GLEW provides efficient run-time mechanisms for determining which OpenGL extensions are supported on the target platform. All OpenGL extensions are exposed in a single header file, which is machine-generated from the official extension list. GLEW is provided by the '''glew''' & '''glew-devel''' packages in the [https://fedoraproject.org/wiki/EPEL EPEL] repository.
 
 === freeglut ===
 
-[[wikipedia:Freeglut|freeglut]] is a full replacement for [[wikipedia:OpenGL_Utility_Toolkit|GLUT]] (OpenGL Utility Toolkit). GLUT (and hence freeglut) allows the user to create and manage windows containing OpenGL contexts on a wide range of platforms and also read the mouse, keyboard and joystick functions. freeglut is provided by the {{Span|freeglut}} & {{Span|freeglut-devel}} packages of RHEL/CentOS 6.
+[https://en.wikipedia.org/wiki/Freeglut freeglut] is a full replacement for [https://en.wikipedia.org/wiki/OpenGL_Utility_Toolkit GLUT] (OpenGL Utility Toolkit). GLUT (and hence freeglut) allows the user to create and manage windows containing OpenGL contexts on a wide range of platforms and also read the mouse, keyboard and joystick functions. freeglut is provided by the '''freeglut''' & '''freeglut-devel''' packages of RHEL/CentOS 6.
 
 To link with '''freeglut''', e.g.:
 <pre>
@@ -146,16 +146,16 @@ $ gcc glut.c -o glut.x -lglut -lGLU -lGL -lXmu -lXext -lX11 -lm
 
 === GLFW ===
 
-[[wikipedia:GLFW|GLFW]] is a newer alternative to GLUT. It is an Open Source, multi-platform library for creating windows with OpenGL contexts and receiving input and events.
+[https://en.wikipedia.org/wiki/GLFW GLFW] is a newer alternative to GLUT. It is an Open Source, multi-platform library for creating windows with OpenGL contexts and receiving input and events.
 
-{{Item}} Download [http://www.glfw.org/ GLFW] 3.1:
+Download [http://www.glfw.org/ GLFW] 3.1:
 <pre>
 $ cd /scratch/
 $ wget http://downloads.sourceforge.net/project/glfw/glfw/3.1/glfw-3.1.zip
 $ unzip glfw-3.1.zip
 </pre>
 
-{{Item}} Build and install GLFW 3.1<ref>[http://www.glfw.org/docs/latest/compile.html Compiling GLFW]</ref>:
+Build and install GLFW 3.1<ref>[http://www.glfw.org/docs/latest/compile.html Compiling GLFW]</ref>:
 <pre>
 $ cd glfw-3.1
 $ mkdir build
@@ -164,7 +164,7 @@ $ cmake -DCMAKE_INSTALL_PREFIX:PATH=/pfs/sw/serial/gcc/glfw-3.1 ..
 $ make all install
 </pre>
 
-GLFW 3.1 is installed at {{Span|/pfs/sw/serial/gcc/glfw-3.1}}. It has a lot of dependencies:
+GLFW 3.1 is installed at '''/pfs/sw/serial/gcc/glfw-3.1'''. It has a lot of dependencies:
 <pre>
 $ export PKG_CONFIG_PATH=/pfs/sw/serial/gcc/glfw-3.1/lib/pkgconfig
 $ pkg-config --static --libs glfw3
@@ -182,9 +182,9 @@ $ gcc -o GLFW_example.x GLFW_example.c \
 
 Nvidia K20 supports OpenGL 4.4. Since version 4.3, the core specifications of OpenGL include support for '''Compute Shader''', a OpenGL shader stage that is used entirely for computing arbitrary information<ref>[https://www.opengl.org/wiki/Compute_Shader Compute Shader]</ref>.
 
-In the wiki article [[GPU QuickStart Guide]], I demonstrate several different ways to implement a simple AXPY ({{Span|A·X Plus Y|color=blue}}) computation on the CUDA platform. Here I present you yet another implementation, using OpenGL Compute Shader (error handling removed for code clarity):
+In the wiki article [[GPU QuickStart Guide]], I demonstrate several different ways to implement a simple AXPY ('''A·X Plus Y''') computation on the CUDA platform. Here I present you yet another implementation, using OpenGL Compute Shader (error handling removed for code clarity):
  
-<syntaxhighlight lang="cpp">
+<pre>
 #define GL_GLEXT_PROTOTYPES
 #include <GL/glut.h>
 #include <GL/glext.h>
@@ -298,16 +298,16 @@ int main (int argc, char** argv)
         return 1;
     }
 }
-</syntaxhighlight>
+</pre>
 
 '''Note:'''
 # Even though we don't do any rendering in this program, we still have to create an OpenGL context in order to use Compute Shader.
 # For simplicity, we use GLUT to start the OpenGL context.
-# The Nvidia driver installation updated the OpenGL libraries, but didn't update the header files, on the [[GPU nodes]].
-# The OpenGL header files are provided by the package {{Span|mesa-libGL-devel-9.0-0.7.el6.x86_64}}, which is a bit outdated, and only supports OpenGL 4.3 APIs.
-# To use OpenGL 4.4 APIs, we could update to {{Span|mesa-libGL-devel-10.1.2-2.el6.x86_64}} (CentOS 6.6); or download the headers directly from [https://www.opengl.org/registry/#headers OpenGL Registry].
+# The Nvidia driver installation updated the OpenGL libraries, but didn't update the header files, on the GPU nodes.
+# The OpenGL header files are provided by the package '''mesa-libGL-devel-9.0-0.7.el6.x86_64''', which is a bit outdated, and only supports OpenGL 4.3 APIs.
+# To use OpenGL 4.4 APIs, we could update to '''mesa-libGL-devel-10.1.2-2.el6.x86_64''' (CentOS 6.6); or download the headers directly from [https://www.opengl.org/registry/#headers OpenGL Registry].
 
-To compile the sample code, ssh to one of the [[GPU nodes]] and run:
+To compile the sample code, ssh to one of the GPU nodes and run:
 <pre>
 $ g++ saxpy.cs.cpp -o saxpy.cs.x -lglut -lGLU -lGL -lXmu -lXext -lX11 -lm
 
@@ -318,7 +318,7 @@ OpenGL version supported: 4.4.0 NVIDIA 340.58
 Success!
 </pre>
 
-'''Note''': to use Nvidia K20 for your OpenGL applications, you ''must'' set {{Span|<nowiki>DISPLAY=:0</nowiki>}} so that your applications will run on X server attached to the GPU.
+'''Note''': to use Nvidia K20 for your OpenGL applications, you ''must'' set '''DISPLAY=:0''' so that your applications will run on X server attached to the GPU.
 
 == See Also ==
 * [[VirtualGL]]

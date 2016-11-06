@@ -155,7 +155,7 @@ $ gcc -std=c99 cl_DeviceQuery.c -o cl_DeviceQuery.gpu -I/pfs/sw/cuda/6.5/include
 Only OpenCL 1.1 is supported on the GPUs:
 <pre>
 $ ./cl_DeviceQuery.gpu 
-  == 1 OpenCL platform(s) found: ==
+== 1 OpenCL platform(s) found: ==
   -- platform 0 --
   PROFILE = FULL_PROFILE
   VERSION = OpenCL 1.1 CUDA 6.5.20
@@ -183,7 +183,7 @@ $ gcc -std=c99 cl_DeviceQuery.c -o cl_DeviceQuery.x -lOpenCL
 OpenCL 1.2 is supported on both the Xeon processors and the Xeon Phi coprocessors<ref>[http://pleiades.ucsc.edu/doc/opencl/opencl-1.2.pdf OpenCL 1.2 Specification]</ref><ref>[http://pleiades.ucsc.edu/doc/opencl/opencl-1-2-quick-reference-card.pdf OpenCL API 1.2 Quick Reference Card]</ref>:
 <pre>
 $ ./cl_DeviceQuery.x
-  == 1 OpenCL platform(s) found: ==
+== 1 OpenCL platform(s) found: ==
   -- platform 0 --
   PROFILE = FULL_PROFILE
   VERSION = OpenCL 1.2 LINUX
