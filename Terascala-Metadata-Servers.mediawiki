@@ -49,10 +49,10 @@ sdb                       8:16   0   5.5T  0 disk
 `-map00 (dm-0)          253:0    0   5.5T  0 mpath 
 </pre>
 
-On each Metadata Server, there are two (2x) 500GB SATA hard drives attached to the PERC H700, in a RAID-1 (''mirror'') configuration. The RAID-1 is ''sda'' on the Metadata Server. As similarly done on the [[Terascala_Management_Server#Storage|Terascala Management Server]], there are 2 root partitions (''/dev/mapper/rootVG-A'' and ''/dev/mapper/rootVG-B'') and 2 boot partitions (''/boot:A'' and ''/boot:B''). This clever partition scheme facilitates '''A-B Upgrade''' of the Lustre servers.
+On each Metadata Server, there are two (2x) 500GB SATA hard drives attached to the PERC H700, in a RAID-1 (''mirror'') configuration. The RAID-1 is ''sda'' on the Metadata Server. As similarly done on the [[Terascala-Management-Server#Storage|Terascala Management Server]], there are 2 root partitions (''/dev/mapper/rootVG-A'' and ''/dev/mapper/rootVG-B'') and 2 boot partitions (''/boot:A'' and ''/boot:B''). This clever partition scheme facilitates '''A-B Upgrade''' of the Lustre servers.
 
-Both Metadata Servers connect to a shared [[Terascala_Metadata_Target|Dell MD3220 Storage Array]]; but only the ''active'' Metadata Server mounts the storage array:
-[[File:TS_MDS.png|800px|link=https://pleiades.ucsc.edu/hyades/images/3/33/TS_MDS.png|MDS SAS Interconnects]]
+Both Metadata Servers connect to a shared [[Terascala-Metadata-Target|Dell MD3220 Storage Array]]; but only the ''active'' Metadata Server mounts the storage array:
+[[https://github.com/shawfdong/hyades/blob/master/images/TS_MDS.png|MDS SAS Interconnects]]
 
 On each Metadata Server, there are 2 external SAS ports, both connecting to the same MD3220 Storage Array. So there are 2 paths to the same block device (a RAID-10 virtual disk on the MD3220 Storage Array), which shows up as both ''sdb'' and ''sdc'' on the Metadata Servers. [https://en.wikipedia.org/wiki/Linux_DM_Multipath DM Multipath] is utilized to cross the 2 paths to provide continuous availability and higher bandwidth connectivity between the active Metadata Server and the MD3220 Storage Array<ref>[https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/DM_Multipath/index.html Red Hat Enterprise Linux 6 DM Multipath]</ref>.
 <pre>
