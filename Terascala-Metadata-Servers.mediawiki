@@ -106,7 +106,7 @@ The two Metadata Servers form an active/passive highly available cluster. The tw
 The HA software used on the Terascala Metadata Servers is '''heartbeat''' 1.2.4, including the following RPM packages:
 * heartbeat-1.2.4
 * heartbeat-pils-1.2.4: a general plugin and interface loading library for heartbeat
-* heartbeat-stonith-1.2.4: [https://en.wikipedia.org/wiki/STONITH STONITH (Shoot The Other Node In The Head) module for heartbeat
+* heartbeat-stonith-1.2.4: [https://en.wikipedia.org/wiki/STONITH STONITH (Shoot The Other Node In The Head) module for heartbeat]
 
 This is an old version, which includes the messaging layer, the Local Resource Manager, plumbing infrastructure and STONITH, the Resource Agents, and the Cluster Resource Manager, all in a single package<ref>[http://linux-ha.org/wiki/Heartbeat Heartbeat]</ref><ref>[https://www.howtoforge.com/high_availability_heartbeat_centos Configuring A High Availability Cluster (Heartbeat) On CentOS]</ref>. Modern HA (later than Heartbeat 2.1.4) would split those components into separate packages, e.g.<ref>[http://blog.clusterlabs.org/blog/2010/pacemaker-heartbeat-corosync-wtf/ Pacemaker, Heartbeat, Corosync, WTF?]</ref>: 
 * Pacemaker - Resource manager
