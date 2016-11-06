@@ -1,7 +1,7 @@
 As an experiment for layered security, I maintain a personal wiki, using the [http://moinmo.in/ MoinMoin] Wiki Engine, on the server maia.ucsc.edu. The following are the building blocks:
 
 * [http://moinmo.in/ MoinMoin]:  a wiki software implemented in Python &ndash; MediaWiki is written in PHP<ref>[http://master19.moinmo.in/InstallDocs MoinMoin InstallDocs]</ref>
-* [https://uwsgi-docs.readthedocs.org/en/latest/ uWSGI] server: running MoinMoin as a [[wikipedia:WSGI|WSGI]] application
+* [https://uwsgi-docs.readthedocs.org/en/latest/ uWSGI] server: running MoinMoin as a [https://en.wikipedia.org/wiki/WSGI WSGI] application
 * [[nginx]]: as a reverse proxy server, passing requests to the uWSGI server, via the uwsgi wire protocol<ref>[https://www.digitalocean.com/community/tutorials/how-to-deploy-python-wsgi-applications-using-uwsgi-web-server-with-nginx How to Deploy Python WSGI Applications Using uWSGI Web Server with Nginx]</ref>
 * [[SSL Server Certificate]]
 * [[SSL Client Certificates]]
@@ -29,7 +29,7 @@ but it is sufficient to run MoinMoin, as the latest MoinMoin (version 1.9.7) onl
 # cp -r /var/www/moin-1.9.7/MoinMoin/web/static/htdocs/* /var/www/maia/static/
 </pre>
 
-4. Fix the permission &ndash; the wiki data must be writable by the uWSGI server, which runs as uid = nginx & gid = nginx (see [[#uWSGI|below]]):
+4. Fix the permission &ndash; the wiki data must be writable by the uWSGI server, which runs as uid = nginx & gid = nginx (see below):
 <pre>
 # chown -R dong:dong /var/www/maia
 # chown -R dong:dong /var/www/moin-1.9.7
@@ -37,7 +37,7 @@ but it is sufficient to run MoinMoin, as the latest MoinMoin (version 1.9.7) onl
 </pre>
 
 5. Adapt /var/www/moin-1.9.7/'''wikiconfig.py''':
-<syntaxhighlight lang="python">
+<pre>
 import os
 
 from MoinMoin.config import multiconfig, url_prefix_static
@@ -76,11 +76,11 @@ except ImportError, err:
     if not str(err).endswith('wikiconfig_local'):
         raise
     Config = LocalConfig
-</syntaxhighlight>
+</pre>
 
 == uWSGI ==
 
-MoinMoin is a [[wikipedia:WSGI|WSGI]] application. Here is how to install and set up a uWSGI server on CentOS 6.
+MoinMoin is a [https://en.wikipedia.org/wiki/WSGI WSGI] application. Here is how to install and set up a uWSGI server on CentOS 6.
 
 1. Install pip, e.g., install the '''python-pip''' package from the EPEL repository:
 <pre>
@@ -98,7 +98,7 @@ or upgrade to the latest version of uWSGI:
 </pre>
 
 3. Create a configuration file for uWSGI ('''/etc/uwsgi/moin.xml''')<ref>[http://uwsgi-docs.readthedocs.org/en/latest/Options.html uWSGI Options]</ref><ref>[https://uwsgi-docs.readthedocs.org/en/latest/Configuration.html Configuring uWSGI]</ref>:
-<syntaxhighlight lang="xml">
+<pre>
 <uwsgi>
   <socket>/var/lib/uwsgi/moin.sock</socket>
   <uid>nginx</uid>
@@ -108,10 +108,10 @@ or upgrade to the latest version of uWSGI:
   <!-- <daemonize>/var/log/uwsgi/moin.log</daemonize> -->
   <daemonize>/dev/null</daemonize>
 </uwsgi>
-</syntaxhighlight>
+</pre>
 
 4. Create an init script for uWSGI ('''/etc/init.d/uwsgi''')<ref>[https://uwsgi-docs.readthedocs.org/en/latest/Management.html Managing the uWSGI server]</ref>:
-<syntaxhighlight lang="bash">
+<pre>
 #! /bin/sh
 #
 # chkconfig: - 83 17
@@ -216,7 +216,7 @@ case "$1" in
 esac
 
 exit $RETVAL
-</syntaxhighlight>
+</pre>
 
 5. Start uWSGI:
 <pre>
