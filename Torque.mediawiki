@@ -1,9 +1,6 @@
-qsub
+* qsub
+* qstat
+* bf
+* [ftp://ftp.fysik.dtu.dk/pub/Torque/ PBS Tools]
 
-qstat
 
-bf
-
-== PBS Tools ==
-
-ftp://ftp.fysik.dtu.dk/pub/Torque/
