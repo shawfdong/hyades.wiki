@@ -6,7 +6,7 @@ The RAID controller of '''dtn''' is a ''PERC H700 Integrated'', which is actuall
 # lspci | grep RAID
 02:00.0 RAID bus controller: LSI Logic / Symbios Logic MegaRAID SAS 2108 [Liberator] (rev 05)
 </pre>
-We'll install Dell [[wikipedia:OpenManage|OpenManage]] Server Administrator (OMSA) to manage the RAID controller.
+We'll install Dell OpenManage Server Administrator (OMSA) to manage the RAID controller.
 
 Install and start [[IPMI]]:
 <pre>
