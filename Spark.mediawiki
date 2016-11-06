@@ -2,14 +2,14 @@
 
 == Installation ==
 
-{{Item}} [https://spark.apache.org/downloads.html Download] Spark 1.3.1 {{Span|Pre-built for Hadoop 2.4 and later}}:
+[https://spark.apache.org/downloads.html Download] Spark 1.3.1 '''Pre-built for Hadoop 2.4 and later''':
 <pre>
 $ cd /scratch
 $ wget http://apache.cs.utah.edu/spark/spark-1.3.1/spark-1.3.1-bin-hadoop2.4.tgz
 $ tar xvfz spark-1.3.1-bin-hadoop2.4.tgz
 </pre>
 
-{{Item}} Install Spark 1.3.1 to the Lustre file system:
+Install Spark 1.3.1 to the Lustre file system:
 <pre>
 # cd /pfs/sw/bigdata/
 # mkdir spark-1.3.1
@@ -17,7 +17,7 @@ $ tar xvfz spark-1.3.1-bin-hadoop2.4.tgz
 # cp -r /scratch/spark-1.3.1-bin-hadoop2.4/* .
 </pre>
 
-{{Item}} Test Spark 1.3.1<ref>[https://spark.apache.org/docs/latest/index.html Spark Overview]</ref>:
+Test Spark 1.3.1<ref>[https://spark.apache.org/docs/latest/index.html Spark Overview]</ref>:
 <pre>
 $ module load spark
 
@@ -58,12 +58,12 @@ SparkContext available as sc, HiveContext available as sqlContext.
 
 In the above tests, we run Spark locally. To run on a cluster, Spark can run both by itself, or over several existing cluster managers<ref>[https://spark.apache.org/docs/latest/cluster-overview.html Spark: Cluster Mode Overview]</ref>. Since we've deployed [[Hadoop]] on the [[GPU nodes]], we'll run Spark on YARN (Hadoop NextGen) in cluster mode<ref>[https://spark.apache.org/docs/latest/running-on-yarn.html Running Spark on YARN]</ref>.
 
-{{Item}} Make sure the {{Span|hadoop}} module is loaded:
+Make sure the '''hadoop''' module is loaded:
 <pre>
 $ module load spark
 $ module load hadoop
 </pre>
-which, among other things, define the environment variable {{Span|HADOOP_CONF_DIR}}:
+which, among other things, define the environment variable '''HADOOP_CONF_DIR''':
 <pre>
 HADOOP_CONF_DIR=${HADOOP_HOME}/etc/hadoop
 </pre>
@@ -99,7 +99,7 @@ $ spark-submit \
 	 tracking URL: http://gpu-1:8088/proxy/application_1429807409426_0032/A
 </pre>
 
-But wait! Where is the output when running Spark on YARN? The above command printed out a lot of text to standard error, but it printed nothing (no output like "{{Span|Pi is roughly 3.141240}}") to standard output, as it did when we ran Spark on locally.
+But wait! Where is the output when running Spark on YARN? The above command printed out a lot of text to standard error, but it printed nothing (no output like "'''Pi is roughly 3.141240'''") to standard output, as it did when we ran Spark on locally.
 <pre>
 $ yarn logs -applicationId application_1429807409426_0032
 15/04/27 11:46:17 INFO client.RMProxy: Connecting to ResourceManager at gpu-1/10.6.7.11:8032
@@ -107,7 +107,7 @@ Logs not available at /tmp/logs/dong/logs/application_1429807409426_0032
 Log aggregation has not completed or is not enabled.
 </pre>
 
-As it turned out, we didn't turn on log aggregation for YARN; so logs were retained locally on each machine under YARN_APP_LOGS_DIR. In the above case, it was on {{Span|gpu-8}} under {{Span|/data/logs/userlogs}}:
+As it turned out, we didn't turn on log aggregation for YARN; so logs were retained locally on each machine under YARN_APP_LOGS_DIR. In the above case, it was on '''gpu-8''' under '''/data/logs/userlogs''':
 <pre>
 [root@gpu-8 ~]# cat /data/logs/userlogs/application_1429807409426_0032/container_1429807409426_0032_01_000001/stdout 
 Pi is roughly 3.138896
@@ -117,21 +117,21 @@ Pi is roughly 3.138896
 
 Let's enable YARN log aggregation. 
 
-{{Item}} Add the following stanza to {{Span|$HADOOP_HOME/etc/hadoop/yarn-site.xml}}<ref>[http://hortonworks.com/blog/simplifying-user-logs-management-and-access-in-yarn/ Simplifying user-logs management and access in YARN]</ref><ref>[http://pleiades.ucsc.edu/doc/hadoop/2.5.2/hadoop-yarn/hadoop-yarn-common/yarn-default.xml $HADOOP_HOME/share/doc/hadoop/hadoop-yarn/hadoop-yarn-common/yarn-default.xml]</ref>:
-<syntaxhighlight lang="xml">
+Add the following stanza to '''$HADOOP_HOME/etc/hadoop/yarn-site.xml'''<ref>[http://hortonworks.com/blog/simplifying-user-logs-management-and-access-in-yarn/ Simplifying user-logs management and access in YARN]</ref><ref>[http://pleiades.ucsc.edu/doc/hadoop/2.5.2/hadoop-yarn/hadoop-yarn-common/yarn-default.xml $HADOOP_HOME/share/doc/hadoop/hadoop-yarn/hadoop-yarn-common/yarn-default.xml]</ref>:
+<pre>
   <property>
     <name>yarn.log-aggregation-enable</name>
     <value>true</value>
     <description>Whether to enable log aggregation</description>
   </property>
-</syntaxhighlight>
+</pre>
 
-{{Item}} Restart YARN:
+Restart YARN:
 <pre>
 [hduser@gpu-1 ~]$ stop-yarn.sh; start-yarn.sh
 </pre>
 
-{{Item}} Rerun the sample Spark program on YARN:
+Rerun the sample Spark program on YARN:
 <pre>
 $ spark-submit \
     --master yarn-cluster \
@@ -145,7 +145,7 @@ $ spark-submit \
 	 tracking URL: http://gpu-1:8088/proxy/application_1430161715740_0001/A
 </pre>
 
-The logs are now aggregated in {{Span|hdfs:///tmp/logs/dong/logs}}:
+The logs are now aggregated in '''hdfs:///tmp/logs/dong/logs''':
 <pre>
 $ yarn logs -applicationId application_1430161715740_0001 | grep Pi
 15/04/27 12:15:26 INFO client.RMProxy: Connecting to ResourceManager at gpu-1/10.6.7.11:8032
