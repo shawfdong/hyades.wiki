@@ -72,7 +72,7 @@ $ vncserver -kill :10
 
 The $HOME/.vnc/xstartup script is run by '''vncserver''' and usually specifies a window manager and some applications that are run by default on any VNC desktop.
 
-=== twm ===
+'''twm'''
 
 On Hyades & Eudora, I've modified ''/usr/bin/vncserver'' (a Perl script) such the it will produce the following default ''xstartup'':
 <pre>
@@ -94,7 +94,7 @@ The default ''xstartup'' uses twm as the window manager. '''twm''' is standard w
 
 If you don't like twm, feel free to modify your $HOME/.vnc/xstartup to use another window manager.
 
-=== mwm ===
+'''mwm'''
 
 '''mwm''' is the window manager for Open Motif. If you prefer '''mvm''', use the following ''xstartup'': 
 <pre>
@@ -111,7 +111,7 @@ xterm -geometry 80x24+10+10 -ls -title "$VNCDESKTOP Desktop" &
 mwm &
 </pre>
 
-=== GNOME 2 ===
+'''GNOME 2'''
 
 GNOME 2 is available on Hyades & Eudora too. I don't think it makes much sense to use the very heavy GNOME in a VNC session. But if you must use it, the following ''xstartup'' will suffice:
 <pre>

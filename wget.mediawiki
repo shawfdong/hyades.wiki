@@ -1,20 +1,20 @@
-{{Item}} To fetch all materials for [http://classes.soe.ucsc.edu/cmpe118/Winter13/ UCSC CMPE 118/L(218/L) - Mechatronics - Winter 2013]:
+To fetch all materials for [http://classes.soe.ucsc.edu/cmpe118/Winter13/ UCSC CMPE 118/L(218/L) - Mechatronics - Winter 2013]:
 <pre>
 $ wget -nH --cut-dirs=1 -r -l1 --no-parent http://classes.soe.ucsc.edu/cmpe118/Winter13/
 </pre>
 '''Note''':
 * -nH / --no-host-directories : Disable generation of host-prefixed directories; otherwise wget will create a structure of directories beginning with ''classes.soe.ucsc.edu/'';
-* --cut-dirs=1 : Ignore 1 directory component; so the files will be saved locally under {{Span|Winter13/}}, rather than ''cmpe118/Winter13/'';
+* --cut-dirs=1 : Ignore 1 directory component; so the files will be saved locally under '''Winter13/''', rather than ''cmpe118/Winter13/'';
 * -r / --recursive : Turn on recursive retrieving;
 * -l 1 / --level=1 : Specify recursion maximum depth level 1;
 * --no-parent : Do not ever ascend to the parent directory when retrieving recursively. 
 
-{{Item}} To download the Bolshoi Catalogs<ref>[http://stackoverflow.com/questions/273743/using-wget-to-recursively-fetch-a-directory-with-arbitrary-files-in-it Using wget to recursively fetch a directory with arbitrary files in it]</ref>:
+To download the Bolshoi Catalogs<ref>[http://stackoverflow.com/questions/273743/using-wget-to-recursively-fetch-a-directory-with-arbitrary-files-in-it Using wget to recursively fetch a directory with arbitrary files in it]</ref>:
 <pre>
 $ wget -e robots=off -nH -r --no-parent --cut-dirs=1 --reject="index.html*"  http://www.slac.stanford.edu/~behroozi/Bolshoi_Catalogs/
 </pre>
 '''Note''':
-* -e robots=off: By default, wget respects {{Span|robots.txt}} which might not allow you to grab the site. We turn that behavior off;
+* -e robots=off: By default, wget respects '''robots.txt''' which might not allow you to grab the site. We turn that behavior off;
 
 == References ==
 <references />
