@@ -1,8 +1,8 @@
-[[wikipedia:OpenCL|OpenCL]] (Open Computing Language) is a framework for writing programs that execute across heterogeneous platforms consisting of central processing units (CPUs), graphics processing units (GPUs), digital signal processors (DSPs), field-programmable gate arrays (FPGAs) and other processors. OpenCL includes a language (based on C99) for programming these devices, and application programming interfaces (APIs) to control the platform and execute programs on the compute devices. OpenCL provides parallel computing using task-based and data-based parallelism. On Hyades, OpenCL is supported on all the Type II compute nodes: the Type IIa [[GPU nodes]] as well as the Type IIb MIC node [[Aesyle]].
+[https://en.wikipedia.org/wiki/OpenCL OpenCL] (Open Computing Language) is a framework for writing programs that execute across heterogeneous platforms consisting of central processing units (CPUs), graphics processing units (GPUs), digital signal processors (DSPs), field-programmable gate arrays (FPGAs) and other processors. OpenCL includes a language (based on C99) for programming these devices, and application programming interfaces (APIs) to control the platform and execute programs on the compute devices. OpenCL provides parallel computing using task-based and data-based parallelism. On Hyades, OpenCL is supported on all the Type II compute nodes: the Type IIa GPU nodes as well as the Type IIb MIC node [[Aesyle]].
 
 == OpenCL on GPU nodes ==
 
-Each of the 8 [[GPU nodes]] in Hyades contains an Nvidia [http://pleiades.ucsc.edu/doc/cuda/pdf/Tesla-K20-Passive-BD-06455-001-v07.pdf Tesla K20 GPU Accelerator]. As of December 2014, the Nvidia driver only supports [[GPU_QuickStart_Guide#OpenCL|OpenCL 1.1]] on the GPUs<ref>[http://pleiades.ucsc.edu/doc/opencl/opencl-1.1.pdf OpenCL 1.1 Specification]</ref><ref>[http://pleiades.ucsc.edu/doc/opencl/opencl-1-1-quick-reference-card.pdf OpenCL API 1.1 Quick Reference Card]</ref>.
+Each of the 8 GPU nodes in Hyades contains an Nvidia [http://pleiades.ucsc.edu/doc/cuda/pdf/Tesla-K20-Passive-BD-06455-001-v07.pdf Tesla K20 GPU Accelerator]. As of December 2014, the Nvidia driver only supports [[GPU-QuickStart-Guide#OpenCL|OpenCL 1.1]] on the GPUs<ref>[http://pleiades.ucsc.edu/doc/opencl/opencl-1.1.pdf OpenCL 1.1 Specification]</ref><ref>[http://pleiades.ucsc.edu/doc/opencl/opencl-1-1-quick-reference-card.pdf OpenCL API 1.1 Quick Reference Card]</ref>.
 
 Nvidia places the OpenCL library (but not headers) in system location:
 <pre>
@@ -17,7 +17,7 @@ lrwxrwxrwx 1 root root    18 Dec 22 14:39 /usr/lib64/libOpenCL.so.1.0 -> libOpen
 
 The OpenCL drivers and runtimes from Intel provide OpenCL support for Xeon processors and Xeon Phi coprocessors, among others<ref>[https://software.intel.com/en-us/articles/opencl-drivers OpenCL Drivers and Runtimes for Intel Architecture]</ref>.
 
-{{Item}} Install Intel OpenCL runtime 14.2 on Aesyle:
+Install Intel OpenCL runtime 14.2 on Aesyle:
 <pre>
 # wget http://registrationcenter.intel.com/irc_nas/4181/opencl_runtime_14.2_x64_4.5.0.8.tgz
 # tar xvfz opencl_runtime_14.2_x64_4.5.0.8.tgz
@@ -32,7 +32,7 @@ lrwxrwxrwx 1 root root 39 Feb 26 10:06 /usr/lib64/libOpenCL.so.1 -> /etc/alterna
 lrwxrwxrwx 1 root root 41 Feb 26 10:06 /usr/lib64/libOpenCL.so.1.2 -> /etc/alternatives/opencl-libOpenCL.so.1.2
 </pre>
 
-{{Item}} Install Intel Code Builder for OpenCL API 2014 R3 on Aesyle<ref>[https://software.intel.com/en-us/articles/intel-code-builder-for-opencl-api Intel Code Builder for OpenCL API]</ref>:
+Install Intel Code Builder for OpenCL API 2014 R3 on Aesyle<ref>[https://software.intel.com/en-us/articles/intel-code-builder-for-opencl-api Intel Code Builder for OpenCL API]</ref>:
 <pre>
 # wget http://registrationcenter.intel.com/irc_nas/5193/intel_code_builder_for_opencl_2014_4.6.0.178_x64.tgz
 # tar xvfz intel_code_builder_for_opencl_2014_4.6.0.178_x64.tgz
@@ -47,7 +47,7 @@ lrwxrwxrwx 1 root root 32 Feb 26 10:18 /usr/include/CL -> /etc/alternatives/open
 == OpenCL device query ==
 
 Here is a simple C program to query OpenCL device capacities:
-<syntaxhighlight lang="c">
+<pre>
 #include <stdio.h>
 #ifdef __APPLE__
 #include <OpenCL/opencl.h>
@@ -106,15 +106,15 @@ int main()
   }
   return 0;
 }
-</syntaxhighlight>
+</pre>
 
 === iMac ===
-{{Item}} To compile the code on my Mid 2010 27-inch iMac:
+To compile the code on my Mid 2010 27-inch iMac:
 <pre>
 $ clang -framework OpenCL cl_DeviceQuery.c -o cl_DeviceQuery.x
 </pre>
 
-{{Item}} OpenCL 1.2 is supported on my iMac:
+OpenCL 1.2 is supported on my iMac:
 <pre>
 $ ./cl_DeviceQuery.x 
 == 1 OpenCL platform(s) found: ==
@@ -147,15 +147,15 @@ $ ./cl_DeviceQuery.x
 </pre>
 
 === GPU nodes ===
-{{Item}} To compile the code on the [[GPU nodes]]:
+To compile the code on the GPU nodes:
 <pre>
 $ gcc -std=c99 cl_DeviceQuery.c -o cl_DeviceQuery.gpu -I/pfs/sw/cuda/6.5/include -L/pfs/sw/cuda/6.5/lib64 -lOpenCL
 </pre>
 
-{{Item}} Only OpenCL 1.1 is supported on the GPUs:
+Only OpenCL 1.1 is supported on the GPUs:
 <pre>
 $ ./cl_DeviceQuery.gpu 
-== 1 OpenCL platform(s) found: ==
+  == 1 OpenCL platform(s) found: ==
   -- platform 0 --
   PROFILE = FULL_PROFILE
   VERSION = OpenCL 1.1 CUDA 6.5.20
@@ -175,15 +175,15 @@ $ ./cl_DeviceQuery.gpu
 </pre>
 
 === Aesyle ===
-{{Item}} To compile the code on the MIC node [[Aesyle]]:
+To compile the code on the MIC node [[Aesyle]]:
 <pre>
 $ gcc -std=c99 cl_DeviceQuery.c -o cl_DeviceQuery.x -lOpenCL
 </pre>
 
-{{Item}} OpenCL 1.2 is supported on both the Xeon processors and the Xeon Phi coprocessors<ref>[http://pleiades.ucsc.edu/doc/opencl/opencl-1.2.pdf OpenCL 1.2 Specification]</ref><ref>[http://pleiades.ucsc.edu/doc/opencl/opencl-1-2-quick-reference-card.pdf OpenCL API 1.2 Quick Reference Card]</ref>:
+OpenCL 1.2 is supported on both the Xeon processors and the Xeon Phi coprocessors<ref>[http://pleiades.ucsc.edu/doc/opencl/opencl-1.2.pdf OpenCL 1.2 Specification]</ref><ref>[http://pleiades.ucsc.edu/doc/opencl/opencl-1-2-quick-reference-card.pdf OpenCL API 1.2 Quick Reference Card]</ref>:
 <pre>
 $ ./cl_DeviceQuery.x
-== 1 OpenCL platform(s) found: ==
+  == 1 OpenCL platform(s) found: ==
   -- platform 0 --
   PROFILE = FULL_PROFILE
   VERSION = OpenCL 1.2 LINUX
@@ -222,5 +222,3 @@ $ ./cl_DeviceQuery.x
 
 == References ==
 <references />
-
-[[Category:Library]]
