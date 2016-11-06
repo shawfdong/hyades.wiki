@@ -16,11 +16,11 @@ Supported escape sequences:
 (Note that escapes are only recognized immediately after newline.)
 </pre>
 
-{{Item}} We can use tilde-period (~.) to close an unresponsive session.
+We can use tilde-period (~.) to close an unresponsive session.
 
-{{Item}} BREAK is useful for various things, usually getting back to a terminal server console or getting the attention of network equipment<ref>[http://etherealmind.com/changing-break-sequence-cisco-ios-useful-different/ Changing the break character in Cisco IOS]</ref>.
+BREAK is useful for various things, usually getting back to a terminal server console or getting the attention of network equipment<ref>[http://etherealmind.com/changing-break-sequence-cisco-ios-useful-different/ Changing the break character in Cisco IOS]</ref>.
 
-{{Item}} The command line is used to request or cancel port forwarding on the fly, which can be very handy in a lot of scenarios, including [[VNC]].
+The command line is used to request or cancel port forwarding on the fly, which can be very handy in a lot of scenarios, including [[VNC]].
 <pre>
 $ ~C
 ssh> ?
@@ -33,9 +33,9 @@ Commands:
       -KD[bind_address:]port                 Cancel dynamic forward
 </pre>
 
-{{Item}} One may never have to rekey a SSH session, as SSH protocol version 2 does it automatically after a certain amount of data has been transferred. 
+One may never have to rekey a SSH session, as SSH protocol version 2 does it automatically after a certain amount of data has been transferred. 
 
-{{Item}} Suspending SSH via tilde-Ctrl-Z is handy from time to time, especially when you’re on the console of a machine that doesn’t have screen or some other multiplexor on it (or you forgot to start one). No matter how many SSH ''hops'' you are using to reach a particular remote machine, tilde-Ctrl-Z (~^Z ) will suspend the SSH session from the local machine to the first remotely connected machine.
+Suspending SSH via tilde-Ctrl-Z is handy from time to time, especially when you’re on the console of a machine that doesn’t have screen or some other multiplexor on it (or you forgot to start one). No matter how many SSH ''hops'' you are using to reach a particular remote machine, tilde-Ctrl-Z (~^Z ) will suspend the SSH session from the local machine to the first remotely connected machine.
 <pre>
 user@local:~$ ssh example.com
 [user@example ~]$ ~^Z [suspend ssh]
