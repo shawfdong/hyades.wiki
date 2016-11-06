@@ -1,4 +1,4 @@
-The goal is to raise the maximum [[Special:Upload|File Upload]] size to 100 MB.
+The goal is to raise the maximum MediaWiki ''File Upload'' size to 100 MB on [[Pleiades]].
 
 == PHP ==
 
