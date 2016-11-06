@@ -1,6 +1,5 @@
 Here is the source code (jobarray_hello.c) for a sample serial program that takes an integer argument:
-
-<syntaxhighlight lang="C">
+<pre>
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
@@ -22,7 +21,7 @@ int main (int argc, char *argv[])
     exit(1);
   }
 }
-</syntaxhighlight>
+</pre>
 
 We compile it as usual using Intel C compiler:
 <pre>
@@ -48,7 +47,7 @@ If we want to run a lot of instances of the program, with different arguments, f
 </pre>
 
 instead of submitting 4 serial jobs, we can submit one job array (jobarray.pbs):
-<syntaxhighlight lang="bash">
+<pre>
 #!/bin/bash
 
 #PBS -N jobarray
@@ -59,7 +58,7 @@ instead of submitting 4 serial jobs, we can submit one job array (jobarray.pbs):
 
 cd $PBS_O_WORKDIR
 ./jobarray_hello.x $PBS_ARRAYID
-</syntaxhighlight>
+</pre>
 
 I submitted it to the '''gpu''' queue:
 <pre>
@@ -76,5 +75,3 @@ each for a member of the job array. For example:
 # cat jobarray.o54654-102
 Hello master, I am slave no. 102 running on gpu-8.local!
 </pre>
-
-[[Category:PBS]]
