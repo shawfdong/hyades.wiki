@@ -2,7 +2,7 @@
 
 In addition, PnetCDF supports the CDF-5 file format, an extension of CDF-2, that supports more data types and allows users to define large dimensions, attributes, and variables (>2B elements).
 
-NetCDF gives scientific programmers a self-describing and portable means for storing data. However, prior to version 4, netCDF does so in a serial manner. By making some small changes to the netCDF APIs, PnetCDF can use [[MPI-IO]] to achieve high-performance parallel I/O.
+NetCDF gives scientific programmers a self-describing and portable means for storing data. However, prior to version 4, netCDF does so in a serial manner. By making some small changes to the netCDF APIs, PnetCDF can use MPI-IO to achieve high-performance parallel I/O.
 
 == Building PnetCDF 1.5.0 ==
 
@@ -69,7 +69,7 @@ $ make install
 
 == Using PnetCDF ==
 
-There is extensive online [http://trac.mcs.anl.gov/projects/parallel-netcdf/wiki/Documentation as well as a [http://trac.mcs.anl.gov/projects/parallel-netcdf/wiki/QuickTutorial quick tutorial] for PnetCDF at its official site.
+There is extensive online [http://trac.mcs.anl.gov/projects/parallel-netcdf/wiki/Documentation documentation] as well as a [http://trac.mcs.anl.gov/projects/parallel-netcdf/wiki/QuickTutorial quick tutorial] for PnetCDF at its official site.
 
 PnetCDF 1.5.0 is installed at '''/pfs/sw/parallel/impi_intel/parallel-netcdf-1.5.0''' on Hyades. To facilitate the usage of PnetCDF, I've created a [[module]] '''pnetcdf''' to set up environment for the PnetCDF library<ref>[https://gcc.gnu.org/onlinedocs/gcc-4.8.4/gcc/Environment-Variables.html Environment Variables Affecting GCC]</ref>. '''Note''' the environment variable '''FPATH''' sets the path for include and module files for Intel Fortran Compiler.
 
