@@ -1,15 +1,15 @@
-[[wikipedia:SystemTap|SystemTap]] is scripting language and tool for dynamically instrumenting running production Linux. SystemTap scripts are written in the SystemTap language<ref>[https://sourceware.org/systemtap/langref/ SystemTap Language Reference]</ref> and are saved with the {{Span|.stp}} extension. The system carries out a number of passes on the script before allowing it to run, at which point the script is compiled into a loadable kernel module and loaded into the kernel. The module is unloaded when the tap has finished running.
+[https://en.wikipedia.org/wiki/SystemTap SystemTap] is scripting language and tool for dynamically instrumenting running production Linux. SystemTap scripts are written in the SystemTap language<ref>[https://sourceware.org/systemtap/langref/ SystemTap Language Reference]</ref> and are saved with the '''.stp''' extension. The system carries out a number of passes on the script before allowing it to run, at which point the script is compiled into a loadable kernel module and loaded into the kernel. The module is unloaded when the tap has finished running.
 
 == SystemTap on CentOS 7 ==
 
-I first tested SystemTap on my CentOS 7 workstation. To deploy SystemTap, the {{Span|systemtap}} & {{Span|systemtap-runtime}} packages along with the set of {{Span|kernel-devel}}, {{Span|kernel-debuginfo}} & {{Span|kernel-debuginfo-common-x86_64}} packages for the running kernel need to be installed<ref>[https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/SystemTap_Beginners_Guide/index.html RHEL6 - SystemTap Beginners Guide]</ref>. The {{Span|kernel-debuginfo}} & {{Span|kernel-debuginfo-common-x86_64}} packages are provided by the '''base-debuginfo''' repo on CentOS 7. The repo is disabled by default (see {{Span|/etc/yum.repos.d/CentOS-Debuginfo.repo}}).
+I first tested SystemTap on my CentOS 7 workstation. To deploy SystemTap, the '''systemtap''' & '''systemtap-runtime''' packages along with the set of '''kernel-devel''', '''kernel-debuginfo''' & '''kernel-debuginfo-common-x86_64''' packages for the running kernel need to be installed<ref>[https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/SystemTap_Beginners_Guide/index.html RHEL6 - SystemTap Beginners Guide]</ref>. The '''kernel-debuginfo''' & '''kernel-debuginfo-common-x86_64''' packages are provided by the '''base-debuginfo''' repo on CentOS 7. The repo is disabled by default (see '''/etc/yum.repos.d/CentOS-Debuginfo.repo''').
 
-{{Item}} We can install the kernel packages from the disabled repo using the ''--enablerepo'' option:
+We can install the kernel packages from the disabled repo using the ''--enablerepo'' option:
 <pre>
 # yum --enablerepo=base-debuginfo install kernel-debuginfo kernel-debuginfo-common-x86_64 kernel-devel
 </pre>
 
-{{Item}} Alternatively we can enable the '''base-debuginfo''' repo by replacing the following line in {{Span|/etc/yum.repos.d/CentOS-Debuginfo.repo}}:
+Alternatively we can enable the '''base-debuginfo''' repo by replacing the following line in '''/etc/yum.repos.d/CentOS-Debuginfo.repo''':
 <pre>
 enabled=0
 </pre>
@@ -24,12 +24,12 @@ then install the kernel packages:
 # yum install kernel-debuginfo kernel-debuginfo-common-x86_64 kernel-devel
 </pre>
 
-{{Item}} Install SystemTap packages:
+Install SystemTap packages:
 <pre>
 # yum install systemtap systemtap-runtime
 </pre>
 
-{{Item}} Test SystemTap:
+Test SystemTap:
 <pre>
 # stap -v -e 'probe vfs.read {printf("read performed\n"); exit()}'
 Pass 1: parsed user script and 101 library script(s) using 213740virt/31276res/3056shr/28840data kb, in 140usr/20sys/146real ms.
@@ -47,13 +47,13 @@ Pass 2: analyzed script: 0 probe(s), 0 function(s), 0 embed(s), 0 global(s) usin
 Pass 2: analysis failed.  [man error::pass2]
 </pre>
 
-As it turned out, CentOS doesn't update {{Span|kernel-debuginfo}} as promptly as the kernel itself. The latest CentOS 7 kernel was '''3.10.0-123.20.1.el7.x86_64''':
+As it turned out, CentOS doesn't update '''kernel-debuginfo''' as promptly as the kernel itself. The latest CentOS 7 kernel was '''3.10.0-123.20.1.el7.x86_64''':
 <pre>
 # uname -r
 3.10.0-123.20.1.el7.x86_64
 </pre>
 
-but the latest {{Span|kernel-debuginfo}}  was for kernel '''3.10.0-123.13.2.el7.x86_64''':
+but the latest '''kernel-debuginfo'''  was for kernel '''3.10.0-123.13.2.el7.x86_64''':
 <pre>
 # rpm -q kernel-debuginfo
 kernel-debuginfo-3.10.0-123.13.2.el7.x86_64
@@ -69,7 +69,7 @@ stap_test.ko
 Pass 4: compiled C into "stap_test.ko" in 1400usr/450sys/4194real ms.
 </pre>
 
-{{Item}} Let's boot to '''kernel-3.10.0-123.13.2.el7.x86_64''' and retest:
+Let's boot to '''kernel-3.10.0-123.13.2.el7.x86_64''' and retest:
 <pre>
 # stap -v -e 'probe vfs.read {printf("read performed\n"); exit()}'
 Pass 1: parsed user script and 101 library script(s) using 213736virt/31388res/3056shr/28836data kb, in 130usr/10sys/146real ms.
@@ -81,7 +81,7 @@ read performed
 Pass 5: run completed in 10usr/40sys/329real ms.
 </pre>
 
-{{Item}} Load the ''instrumentation module'' generated earlier:
+Load the ''instrumentation module'' generated earlier:
 <pre>
 # staprun stap_test.ko 
 read performed
@@ -96,21 +96,21 @@ On Hyades, we run a customized [http://www.rocksclusters.org/wordpress/ Rocks] 6
 * systemtap-client
 * systemtap-devel
 * systemtap-runtime
-from a CentOS 6 repository and place them in {{Span|/export/rocks/install/contrib/6.1/x86_64/RPMS}}.
+from a CentOS 6 repository and place them in '''/export/rocks/install/contrib/6.1/x86_64/RPMS'''.
 
-{{Item}} Build a new Rocks distribution:
+Build a new Rocks distribution:
 <pre>
 # cd /export/rocks/install
 # rocks create distro
 </pre>
 
-{{Item}} Install the kernel packages and SystemTap on the master node:
+Install the kernel packages and SystemTap on the master node:
 <pre>
 # yum install kernel-debuginfo kernel-debuginfo-common-x86_64
 # yum install systemtap systemtap-runtime
 </pre>
 
-{{Item}} Test SystemTap:
+Test SystemTap:
 <pre>
 # stap -v -e 'probe vfs.read {printf("read performed\n"); exit()}'
 Pass 1: parsed user script and 87 library script(s) using 196132virt/24332res/3084shr/22024data kb, in 110usr/20sys/130real ms.
@@ -122,17 +122,17 @@ read performed
 Pass 5: run completed in 10usr/30sys/347real ms.
 </pre>
 
-{{Item}} Install only {{Span|systemtap-runtime}} on the compute nodes (''target system''):
+Install only '''systemtap-runtime''' on the compute nodes (''target system''):
 <pre>
 # tentakel -g compute yum install systemtap-runtime
 </pre>
 
-{{Item}} Generate instrumentation (kernel module) on the master node:
+Generate instrumentation (kernel module) on the master node:
 <pre>
 # stap -e 'probe vfs.read {printf("read performed\n"); exit()}' -m stap_test -p4
 </pre>
 
-{{Item}} Run the instrumentation on the compute nodes (''target system''):
+Run the instrumentation on the compute nodes (''target system''):
 <pre>
 # staprun stap_test.ko 
 read performed

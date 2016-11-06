@@ -9,7 +9,7 @@
 # yum install syscfg
 </pre>
 
-{{Item}} Set system profile:
+Set system profile:
 <pre>
 # /opt/dell/toolkit/bin/syscfg --help --sysprofile
 This field sets the System Profile to Performance Per Watt (DAPC), Performance Per Watt (OS), Performance, Dense Configuration, or Custom mode.
@@ -19,27 +19,27 @@ Arguments : PerfPerWattOptimizedDapc|PerfPerWattOptimizedOs|PerfOptimized|DenseC
 # /opt/dell/toolkit/bin/syscfg --sysprofile=perfperwattoptimizeddapc    
 </pre>
 
-{{Item}} Disable Hyper-Threading:
+Disable Hyper-Threading:
 <pre>
 # /opt/dell/toolkit/bin/syscfg --logicproc=disable
 </pre>
 
-{{Item}} Enable Hyper-Threading:
+Enable Hyper-Threading:
 <pre>
 # /opt/dell/toolkit/bin/syscfg --logicproc=enable
 </pre>
 
-{{Item}} Disable virtualization:
+Disable virtualization:
 <pre>
 # /opt/dell/toolkit/bin/syscfg --virtualization=disable
 </pre>
 
-{{Item}} Set the boot order in BIOS as PXE first: 
+Set the boot order in BIOS as PXE first: 
 <pre>
 # /opt/dell/toolkit/bin/syscfg --bootseq=NIC.Integrated.1-1-1,HardDisk.List.1-1
 </pre>
 
-{{Item}} Report all BIOS pending values:
+Report all BIOS pending values:
 <pre>
 # /opt/dell/toolkit/bin/syscfg --pendingvalues
 </pre>

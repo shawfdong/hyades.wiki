@@ -19,7 +19,6 @@ Checking integrity... done (0 conflicting)
 [1/1] Installing bash-4.3.30_1...
 [1/1] Extracting bash-4.3.30_1: 100%
 Message for bash-4.3.30_1:
- ======================================================================
 
 bash requires fdescfs(5) mounted on /dev/fd
 
@@ -30,8 +29,6 @@ If you have not done it yet, please do the following:
 To make it permanent, you need the following lines in /etc/fstab:
 
 	fdesc	/dev/fd		fdescfs		rw	0	0
-
-======================================================================
 </pre>
 
 == References ==
