@@ -1,8 +1,8 @@
 [https://zookeeper.apache.org/ ZooKeeper] is a centralized service for maintaining configuration information, naming, providing distributed synchronization, and providing group services. ZooKeeper was a sub-project of Hadoop but is now a top-level project of Apache Software Foundation.
 
-On the [[Huawei Universal Distributed Storage]], ZooKeeper 3.34 service is running on [[Huawei_MN|Management Node]], as well as on the 2 [[Huawei_OMS|Operation Maintenance Servers (OMS)]]. The configuration file for ZooKeeper service is {{Span|/opt/sod/zookeeper/conf/zoo.cfg}}.
+On the [[Huawei Universal Distributed Storage]], ZooKeeper 3.34 service is running on [[Huawei MN|Management Node]], as well as on the 2 [[Huawei OMS|Operation Maintenance Servers (OMS)]]. The configuration file for ZooKeeper service is '''/opt/sod/zookeeper/conf/zoo.cfg'''.
 
-{{Item}} MN:
+MN:
 <pre>
 # The number of milliseconds of each tick
 tickTime=6000
@@ -24,7 +24,7 @@ server.2=172.16.0.12:2104:2105
 server.3=172.16.0.13:2107:2108
 </pre>
 
-{{Item}} OMS01:
+OMS01:
 <pre>
 # The number of milliseconds of each tick
 tickTime=6000
@@ -46,7 +46,7 @@ server.2=172.16.0.12:2104:2105
 server.3=172.16.0.13:2107:2108
 </pre>
 
-{{Item}} OMS02:
+OMS02:
 <pre>
 # The number of milliseconds of each tick
 tickTime=6000
@@ -70,7 +70,7 @@ server.3=172.16.0.13:2107:2108
 
 Note the clientPorts are 2100, 2103 & 2106, respectively, on 3 servers. The 3 ZooKeeper services are run in '''replicated''' mode<ref>[https://zookeeper.apache.org/doc/trunk/zookeeperOver.html ZooKeeper Overview]</ref>. The 3 servers form a ''quoram''; As long as a majority of the servers are available, the ZooKeeper service will be available.
 
-We can use the Java client {{Span|zkCli.sh}} to connect to either of the ZooKeeper servers<ref>[https://zookeeper.apache.org/doc/trunk/zookeeperStarted.html ZooKeeper Getting Started Guide]</ref>. :
+We can use the Java client '''zkCli.sh''' to connect to either of the ZooKeeper servers<ref>[https://zookeeper.apache.org/doc/trunk/zookeeperStarted.html ZooKeeper Getting Started Guide]</ref>. :
 <pre>
 # zkCli.sh -server 172.16.0.11:2100
 </pre>
