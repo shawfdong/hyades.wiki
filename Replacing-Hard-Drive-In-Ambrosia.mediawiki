@@ -302,7 +302,21 @@ config:
 errors: No known data errors
 </pre>
 
-mfid25 needs to be replaced soon too.
+mfid25 needs to be replaced soon too:
+<pre>
+Enclosure Device ID: 9
+Slot Number: 1
+Drive's position: DiskGroup: 25, Span: 0, Arm: 0
+Enclosure position: 1
+Device Id: 19
+WWN: 50000C0F01D2BAD5
+Sequence Number: 2
+Media Error Count: 21080
+Other Error Count: 2594
+Predictive Failure Count: 23
+Last Predictive Failure Event Seq Number: 895317
+PD Type: SAS
+</pre>
 
 We need to change the Controller BIOS mode to '''IE  - Ignore errors''' from the default '''PE  - Pause on errors''':
 <pre>
@@ -483,21 +497,6 @@ BIOS on Adapter 0 is Enabled.
 Auto select Boot on Adapter 0 is Disabled.
 
 Exit Code: 0x00
-</pre>
-
-<pre>
-Enclosure Device ID: 9
-Slot Number: 1
-Drive's position: DiskGroup: 25, Span: 0, Arm: 0
-Enclosure position: 1
-Device Id: 19
-WWN: 50000C0F01D2BAD5
-Sequence Number: 2
-Media Error Count: 21080
-Other Error Count: 2594
-Predictive Failure Count: 23
-Last Predictive Failure Event Seq Number: 895317
-PD Type: SAS
 </pre>
 
 == See Also ==

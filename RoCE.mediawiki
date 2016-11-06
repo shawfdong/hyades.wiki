@@ -1,8 +1,8 @@
-[[wikipedia:RDMA_over_Converged_Ethernet|RoCE]] (RDMA over Converged Ethernet) is a network protocol that allows RDMA (remote direct memory access) over an Ethernet network. The advantages of RDMA over other network APIs such as Berkeley sockets are lower latency, lower CPU load and higher bandwidth.
+[https://en.wikipedia.org/wiki/RDMA_over_Converged_Ethernet RoCE] (RDMA over Converged Ethernet) is a network protocol that allows RDMA (remote direct memory access) over an Ethernet network. The advantages of RDMA over other network APIs such as Berkeley sockets are lower latency, lower CPU load and higher bandwidth.
 
 == QLogic 25Gb and 100Gb Ethernet ==
 
-QLogic was the first in the industry to demonstrate end-to-end interoperability for [[wikipedia:25_Gigabit_Ethernet|25Gb]] and [[wikipedia:100_Gigabit_Ethernet|100Gb Ethernet]] solutions<ref>[http://ir.qlogic.com/phoenix.zhtml?c=85695&p=irol-newsArticle&ID=2040787 QLogic Demonstrates End-to-End 100Gb Ethernet Networks With Dell]</ref>. Both QLogic 25Gb and 100Gb Ethernet leverage a common 25Gbps per-lane signaling scheme, with 25GbE utilizing one lane and 100GbE utilizing four lanes. The QLogic converged Ethernet adapters support RoCE v1 and v2, as well as multiple protocol offload and concurrent LAN (TCP/IP) and SAN (FCoE, iSCSI) processing, over a single Ethernet connection<ref>[http://ir.qlogic.com/mobile.view?c=85695&v=203&d=1&id=2040772 QLogic to Demonstrate End-to-End 25Gb, 50Gb and 100Gb Networking With HP at Interop Las Vegas]</ref>. We'll explore RoCE on QLogic 25GbE adapters.
+QLogic was the first in the industry to demonstrate end-to-end interoperability for [https://en.wikipedia.org/wiki/25_Gigabit_Ethernet 25Gb] and [https://en.wikipedia.org/wiki/100_Gigabit_Ethernet 100Gb Ethernet] solutions<ref>[http://ir.qlogic.com/phoenix.zhtml?c=85695&p=irol-newsArticle&ID=2040787 QLogic Demonstrates End-to-End 100Gb Ethernet Networks With Dell]</ref>. Both QLogic 25Gb and 100Gb Ethernet leverage a common 25Gbps per-lane signaling scheme, with 25GbE utilizing one lane and 100GbE utilizing four lanes. The QLogic converged Ethernet adapters support RoCE v1 and v2, as well as multiple protocol offload and concurrent LAN (TCP/IP) and SAN (FCoE, iSCSI) processing, over a single Ethernet connection<ref>[http://ir.qlogic.com/mobile.view?c=85695&v=203&d=1&id=2040772 QLogic to Demonstrate End-to-End 25Gb, 50Gb and 100Gb Networking With HP at Interop Las Vegas]</ref>. We'll explore RoCE on QLogic 25GbE adapters.
 
 == Testing Setup ==
 
@@ -56,12 +56,12 @@ parm:           debug: Default debug msglevel (uint)
 parm:           roce_100g: Run RoCE over 100G link - will cause performance degradation for regular L2 traffic over 100g (uint)
 </pre>
 
-Additionally, '''libqedr''' is the userspace driver for Qlogic RoCE adapters. The package installs ''liblibqedr.a'' & ''libqedr.so'' in {{Span|/usr/lib64}}; and adds the file {{Span|/etc/libibverbs.d/qedr.driver}}:
+Additionally, '''libqedr''' is the userspace driver for Qlogic RoCE adapters. The package installs ''liblibqedr.a'' & ''libqedr.so'' in '''/usr/lib64'''; and adds the file '''/etc/libibverbs.d/qedr.driver''':
 <pre>
 driver qedr	
 </pre>
 
-RDMA is started with init script {{Span|/etc/init.d/openibd}}. When it is started, we can query RDMA devices:
+RDMA is started with init script '''/etc/init.d/openibd'''. When it is started, we can query RDMA devices:
 <pre>
 # ibv_devinfo 
 hca_id:	      qedr0
@@ -98,7 +98,7 @@ The IPv4 addresses of the 25GbE interfaces ('''p4p1''') on the 2 servers are '''
 
 == RDMA Performance Tests ==
 
-First make sure the firewall is disabled on the QLogic 25GbE ('''p4p1''') and 100GbE ('''p6p1''') interfaces, by adding the following 2 lines to {{Span|/etc/sysconfig/iptables}}:
+First make sure the firewall is disabled on the QLogic 25GbE ('''p4p1''') and 100GbE ('''p6p1''') interfaces, by adding the following 2 lines to '''/etc/sysconfig/iptables''':
 <pre>
 -A INPUT -i p4p1 -j ACCEPT
 -A INPUT -i p6p1 -j ACCEPT
@@ -231,16 +231,15 @@ On the client:
 However, the RDMA latency is no where near the claimed 1 usec!
 
 == Open MPI ==
-Open MPI can run on top of RoCE <ref>[https://www.open-mpi.org/faq/?category=openfabrics#ompi-over-roce How do I run Open MPI over RoCE?]</ref>, in which case Open MPI uses the OFED Verbs-based {{Span|openib}} BTL for traffic and its internal {{Span|rdmacm}} CPC (Connection Pseudo-Component) for establishing connections for MPI traffic. Let's find out if we can get Open MPI to run on top of QLogic RoCE implementation.
+Open MPI can run on top of RoCE <ref>[https://www.open-mpi.org/faq/?category=openfabrics#ompi-over-roce How do I run Open MPI over RoCE?]</ref>, in which case Open MPI uses the OFED Verbs-based '''openib''' BTL for traffic and its internal '''rdmacm''' CPC (Connection Pseudo-Component) for establishing connections for MPI traffic. Let's find out if we can get Open MPI to run on top of QLogic RoCE implementation.
 
-{{Item}} Install the '''openmpi''' package:
-openmpi-1.6.4-5.el7.x86_64:
+Install the '''openmpi''' package:
 <pre>
 # yum install openmpi.x86_64 openmpi-devel.x86_64
 </pre>
 which installs ''openmpi-1.6.4-5.el7.x86_64'', and ''environment-modules-3.2.10-8.el7.x86_64''  as a dependency as well.
 
-{{Item}} Set up passwordless SSH between the 2 servers for user '''qlogic''':
+Set up passwordless SSH between the 2 servers for user '''qlogic''':
 <pre>
 [qlogic@apps4191 ~]$ cd .ssh/
 [qlogic@apps4191 .ssh]$ ssh-keygen
@@ -248,12 +247,12 @@ which installs ''openmpi-1.6.4-5.el7.x86_64'', and ''environment-modules-3.2.10-
 [qlogic@apps4191 .ssh]$ scp authorized_keys id_rsa id_rsa.pub 192.168.25.96:.ssh/
 </pre>
 
-{{Item}} To automatically load the module for Open MPI, append the following line to {{Span|~qlogic/.bashrc}}:
+To automatically load the module for Open MPI, append the following line to '''~qlogic/.bashrc''':
 <pre>
 module load mpi/openmpi-x86_64
 </pre>
 
-{{Item}} Test ''mpirun'':
+Test ''mpirun'':
 <pre>
 [qlogic@apps4191 ~]$ module load mpi/openmpi-x86_64
 [qlogic@apps4191 ~]$ mpirun --host 192.168.25.91,192.168.25.96 hostname
@@ -261,7 +260,7 @@ apps4191
 apps4196
 </pre>
 
-{{Item}} Download and compile a simple MPI program on the 2 servers:
+Download and compile a simple MPI program on the 2 servers:
 <pre>
 $ mpicc -showme
 gcc -I/usr/include/openmpi-x86_64 -pthread -m64 -L/usr/lib64/openmpi/lib -lmpi
@@ -269,7 +268,7 @@ $ wget http://pleiades.ucsc.edu/codes/mpi_hostname.c
 $ mpicc mpi_hostname.c -o mpi_hostname.x
 </pre>
 
-{{Item}} Test running the simple MPI program on top of TCP:
+Test running the simple MPI program on top of TCP:
 <pre>
 [qlogic@apps4191 ~]$ mpirun --mca btl tcp,self -n 8 --cpus-per-proc 4 --host 192.168.25.91,192.168.25.96 ./mpi_hostname.x
 Hello, I am 0 of 8 running on apps4191
@@ -292,7 +291,7 @@ Hello, I am 6 of 8 running on apps4196
 Hello, I am 7 of 8 running on apps4196
 </pre>
 
-{{Item}} However, running the MPI program [https://www.open-mpi.org/faq/?category=openfabrics#ompi-over-roce on top of RoCE] will result in a warning and an error:
+However, running the MPI program [https://www.open-mpi.org/faq/?category=openfabrics#ompi-over-roce on top of RoCE] will result in a warning and an error:
 <pre>
 [qlogic@apps4191 ~]$ mpirun --mca btl openib,self,sm --mca btl_openib_cpc_include rdmacm -n 8 --npernode 4 --host 192.168.25.91,192.168.25.96 ./mpi_hostname.x
 --------------------------------------------------------------------------
@@ -338,13 +337,13 @@ We'll ignore the warning for now. The error is because the maximum lock memory i
 64 kbytes
 </pre>
 
-{{Item}} Set the maximum lock memory to ''unlimted'', by creating {{Span|/etc/security/limits.d/openfabrics.conf}} with the following content:
+Set the maximum lock memory to ''unlimted'', by creating '''/etc/security/limits.d/openfabrics.conf''' with the following content:
 <pre>
 * soft memlock unlimited
 * hard memlock unlimited
 </pre>
 
-{{Item}} This may not be necessary; but I've also added the following line to {{Span|/etc/pam.d/sshd}}
+This may not be necessary; but I've also added the following line to '''/etc/pam.d/sshd'''
 <pre>
 session    required     pam_limits.so
 </pre>
@@ -353,7 +352,7 @@ then restarted the ''sshd'' service on the 2 servers:
 # systemctl restart sshd
 </pre>
 
-{{Item}} Confirm the maximum lock memory is now ''unlimted'':
+Confirm the maximum lock memory is now ''unlimted'':
 <pre>
 [qlogic@apps4191 ~]$ ulimit -l
 unlimited
@@ -364,7 +363,7 @@ unlimited
 unlimited
 </pre>
 
-{{Item}} However, it still spills out a warning about ''maximum lock memory'' when running the MPI program on top of RoCE by following [https://www.open-mpi.org/faq/?category=openfabrics#ompi-over-roce  the instructions in Open MPI FAQ]:
+However, it still spills out a warning about ''maximum lock memory'' when running the MPI program on top of RoCE by following [https://www.open-mpi.org/faq/?category=openfabrics#ompi-over-roce  the instructions in Open MPI FAQ]:
 <pre>
 [qlogic@apps4191 ~]$ mpirun --mca btl openib,self,sm --mca btl_openib_cpc_include rdmacm -n 8 --npernode 4 --host 192.168.25.91,192.168.25.96 ./mpi_hostname.x
 --------------------------------------------------------------------------
@@ -392,7 +391,7 @@ Your MPI job will continue, but may be behave poorly and/or hang.
 </pre>
 which states that the ''reegisterable memory'' is only 32GB (out of a total memory size of 128GB). Without delving deeper into the issue, I assume this is a bug/feature in the QLogic drivers and will ignore the warning for now.
 
-{{Item}} The above ''mpirun'' command also produces a misleading error (see below):
+The above ''mpirun'' command also produces a misleading error (see below):
 <pre>
 --------------------------------------------------------------------------
 The OpenFabrics (openib) BTL failed to initialize while trying to
@@ -414,7 +413,7 @@ problem fixed.
 --------------------------------------------------------------------------
 </pre>
 
-{{Item}} More seriously, this ''mpirun'' command results in a fatal error!
+More seriously, this ''mpirun'' command results in a fatal error!
 <pre>
 --------------------------------------------------------------------------
 At least one pair of MPI processes are unable to reach each other for
@@ -484,7 +483,7 @@ terminated by signals sent by mpirun (as reported here).
 [apps4191:05001] 1 more process has sent help message help-mpi-runtime.txt / ompi mpi abort:cannot guarantee all killed
 </pre>
 
-{{Item}} After some trials, however, I find that running ''mpirun'' without the ''--mca btl openib,self,sm --mca btl_openib_cpc_include rdmacm'' options will work, albeit with some misleading errors/warnings:
+After some trials, however, I find that running ''mpirun'' without the ''--mca btl openib,self,sm --mca btl_openib_cpc_include rdmacm'' options will work, albeit with some misleading errors/warnings:
 <pre>
 [qlogic@apps4191 ~]$ mpirun -np 8 --host 192.168.25.91,192.168.25.96 ./mpi_hostname.x
 --------------------------------------------------------------------------
@@ -520,7 +519,7 @@ Hello, I am 3 of 8 running on apps4196
 </pre>
 The presumable error about openib BTL failure is clearly misleading, because the call of the function ''ibv_create_srq()'' was a '''Success (errno=0)'''; but was erroneously labelled as a failure!
 
-{{Item}} The following works too:
+The following works too:
 <pre>
 [qlogic@apps4191 ~]$ mpirun -np 8 --npernode 4 --host 192.168.25.91,192.168.25.96 ./mpi_hostname.x
 --------------------------------------------------------------------------
