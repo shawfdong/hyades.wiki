@@ -42,7 +42,7 @@ $ make
 $ make install
 </pre>
 
-However, when testing some [[#PyMultiNest|PyMultiNest]] [https://github.com/JohannesBuchner/PyMultiNest/blob/master/pymultinest_demo.py demo code]:
+However, when testing some PyMultiNest [https://github.com/JohannesBuchner/PyMultiNest/blob/master/pymultinest_demo.py demo code]:
 <pre>
 $ export LD_LIBRARY_PATH=/pfs/sw/parallel/impi_gcc/MultiNest_mkl/lib:$LD_LIBRARY_PATH
 $ python pymultinest_demo.py

@@ -118,7 +118,7 @@ $ pip3 install numpy
 
 Build and install matplotlib
 
-Modify the source of matplotlib 1.4.0 as described in section [[#Python_2.7.8]], then build and install it:
+Modify the source of matplotlib 1.4.0 as described in section [[Python-Installation#Python_2.7.8|Python 2.7.8]], then build and install it:
 <pre>
 $ cd /scratch/matplotlib-1.4.0
 $ python3 setup.py build
