@@ -36,7 +36,7 @@ Which HDD is mfid25?
 Apr  4 10:34:53 ambrosia kernel: mfi0: 1014842 (513077710s/0x0002/info) - Unexpected sense: PD 11(e0x09/s2) Path 50000c0f01d2d59a, CDB: 8f 00 00 00 00 01 ca 1e f4 49 00 00 10 00 00 00, Sense: b/11/03
 </pre>
 
-Predictive failure [9:1]:
+We see '''Predictive Failure''' for [9:1]:
 <pre>
 # MegaCli -PDList -aAll
 
@@ -58,11 +58,12 @@ PD Type: SAS
 Inquiry Data: WD      WD4001FYYG-01SL3VR07WD-WMC1F1253802 
 </pre>
 
+and
 <pre>
 # mfiutil show drives | grep WMC1F1253802
 19 ( 3726G) ONLINE <WD WD4001FYYG-01SL3 VR07 serial=WD-WMC1F1253802> SCSI-6 E2:S1
 </pre>
-So mfid25 - PD 11(e0x09/s2) - e2:s1
+So mfid25 = PD 11(e0x09/s2) = e2:s1
 
 <pre>
 # mfiutil locate E2:S1 on
@@ -103,6 +104,8 @@ config:
 
 errors: No known data errors
 </pre>
+
+<pre>
 # mfiutil show drives
 48 ( 3726G) UNCONFIGURED GOOD <WD WD4001FYYG-01SL3 VR08 serial=WD-WMC1F0E8KLXY> SCSI-6 E2:S1
 </pre>
@@ -112,7 +115,7 @@ errors: No known data errors
 Adding drive 48 to array 35
 Adding array 35 to volume 25
 </pre>
- It worked! No need to discard preserved cache!
+It worked! No need to discard preserved cache!
 
 <pre>
 # mfiutil show volumes

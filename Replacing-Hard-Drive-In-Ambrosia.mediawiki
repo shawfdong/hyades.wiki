@@ -304,6 +304,7 @@ errors: No known data errors
 
 mfid25 needs to be replaced soon too.
 
+We need to change the Controller BIOS mode to '''IE  - Ignore errors''' from the default '''PE  - Pause on errors''':
 <pre>
 root@ambrosia:~ # storcli64 /c0 show bios
 Controller = 0
@@ -499,4 +500,5 @@ Last Predictive Failure Event Seq Number: 895317
 PD Type: SAS
 </pre>
 
-* https://joshua.hoblitt.com/rtfm/2013/06/how_to_disable_lsi_megaraid_sas_controllers_suspend_boot_on_error_feature/
+== See Also ==
+* [https://joshua.hoblitt.com/rtfm/2013/06/how_to_disable_lsi_megaraid_sas_controllers_suspend_boot_on_error_feature/ How to disable LSI MegaRAID SAS controller’s suspend boot on error “feature”]
