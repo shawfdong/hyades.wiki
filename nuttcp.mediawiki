@@ -1,6 +1,4 @@
-* https://fasterdata.es.net/performance-testing/network-troubleshooting-tools/nuttcp/
-* http://nuttcp.net/nuttcp/beta/nuttcp.README
-* http://nuttcp.net/nuttcp/beta/
-* http://nuttcp.net/nuttcp/latest/Makefile
-* http://www.adeptus-mechanicus.com/codex/nuttcp/nuttcp.html
-* http://dcitj.blogspot.com/2008/05/phil-dykstras-nuttcp-quick-start-guide.html
+* [https://fasterdata.es.net/performance-testing/network-troubleshooting-tools/nuttcp/ ESnet - nuttcp]
+* [http://nuttcp.net/nuttcp/beta/nuttcp.README nuttcp README]
+* [http://www.adeptus-mechanicus.com/codex/nuttcp/nuttcp.html NUTTCP - WHAT DO I GOT?]
+* [http://dcitj.blogspot.com/2008/05/phil-dykstras-nuttcp-quick-start-guide.html Phil Dykstra's nuttcp quick start guide]
