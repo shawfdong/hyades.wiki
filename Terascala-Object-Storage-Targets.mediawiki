@@ -1,10 +1,10 @@
-In the [[Terascala Lustre Storage]], each pair of [[Terascala_Object_Storage_Servers|Object Storage Servers]] redundantly attaches to a pair of  Dell MD3220 Storage Arrays<ref>[http://pleiades.ucsc.edu/doc/dell/powervault/md3200-technical-guidebook.pdf DELL PowerVault MD3200/MD3220 Series of Storage Arrays]</ref>:
+In the [[Terascala Lustre Storage]], each pair of [[Terascala Object Storage Servers|Object Storage Servers]] redundantly attaches to a pair of  Dell MD3220 Storage Arrays<ref>[http://pleiades.ucsc.edu/doc/dell/powervault/md3200-technical-guidebook.pdf DELL PowerVault MD3200/MD3220 Series of Storage Arrays]</ref>:
 
-[[File:TS_OSS.png|800px|link=https://pleiades.ucsc.edu/hyades/images/7/7e/TS_OSS.png|OSS SAS Interconnects]]
+[[https://github.com/shawfdong/hyades/blob/master/images/TS_OSS.png|OSS SAS Interconnects]]
 
 and each MD3220 Storage Array redundantly attaches to a Dell MD1200 Storage Array, for storage expansion:
 
-[[File:TS_MD3200_to_MD1200.png|800px|link=https://pleiades.ucsc.edu/hyades/images/8/8b/TS_MD3200_to_MD1200.png|MD3200 to MD1200 SAS Interconnects]]
+[[https://github.com/shawfdong/hyades/blob/master/images/TS_MD3200_to_MD1200.png|MD3200 to MD1200 SAS Interconnects]]
 
 There are 2 active/active RAID controllers on each MD3220 Storage Array. Each controller is equipped with four 6Gb SAS ports, and one Ethernet port for LAN out-of-band management:
 
