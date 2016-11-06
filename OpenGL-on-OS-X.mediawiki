@@ -2,10 +2,10 @@ My desktop computer is a Mid 2010 27-inch iMac, with a quad-core Intel Core i7 p
 
 == GLUT==
 
-[[wikipedia:OpenGL_Utility_Toolkit|GLUT]] (OpenGL Utility Toolkit) is available on OS X through the GLUT framework<ref>[https://developer.apple.com/library/mac/qa/qa1613/_index.html Using GLUT and OpenGL on OS X]</ref>. Although it is marked as '''deprecated''', it is still useful for demo codes<ref>[https://www.opengl.org/wiki/Portal:Development_Tools OpenGL Development Tools]</ref>.
+[https://en.wikipedia.org/wiki/OpenGL_Utility_Toolkit GLUT] (OpenGL Utility Toolkit) is available on OS X through the GLUT framework<ref>[https://developer.apple.com/library/mac/qa/qa1613/_index.html Using GLUT and OpenGL on OS X]</ref>. Although it is marked as '''deprecated''', it is still useful for demo codes<ref>[https://www.opengl.org/wiki/Portal:Development_Tools OpenGL Development Tools]</ref>.
 
 OS X uses '''Legacy Profile''' as default for all created OpenGL contexts. Therefore by default it supports only OpenGL up to 2.1 and GLSL up to 1.20<ref>[https://developer.apple.com/opengl/capabilities/GLInfo_1090.html OS X OpenGL Capabilities Tables - Legacy Profile]</ref>. Here is a skeleton GLUT code:
-<syntaxhighlight lang="c">
+<pre>
 #ifdef __APPLE__
 #include <OpenGL/gl.h>
 #include <OpenGL/glu.h>
@@ -40,7 +40,7 @@ int main (int argc, char** argv)
 
   return 0;
 }
-</syntaxhighlight>
+</pre>
 
 To compile it on Mac OS X, run:
 <pre>
@@ -61,10 +61,10 @@ Renderer: ATI Radeon HD 5750 OpenGL Engine
 OpenGL version supported: 2.1 ATI-1.24.38
 </pre>
 
-To use OpenGL 3.2+, we must switch to the '''Core Profile''', by passing the {{Span|GLUT_3_2_CORE_PROFILE}} option to {{Span|glutInitDisplayMode}}. For example:
-<syntaxhighlight lang="c">
+To use OpenGL 3.2+, we must switch to the '''Core Profile''', by passing the '''GLUT_3_2_CORE_PROFILE''' option to '''glutInitDisplayMode'''. For example:
+<pre>
   glutInitDisplayMode (GLUT_3_2_CORE_PROFILE | GLUT_DEPTH | GLUT_DOUBLE | GLUT_RGBA);
-</syntaxhighlight>
+</pre>
 
 We can verify that it now indeed loads OpenGL 4.1:
 <pre>
@@ -77,13 +77,13 @@ OpenGL version supported: 4.1 ATI-1.24.38
 
 == GLFW ==
 
-[[wikipedia:GLFW|GLFW]] is a newer alternative to GLUT. We can get GLFW from [https://www.macports.org/ MacPorts] (we'll install [[wikipedia:OpenGL_Extension_Wrangler_Library|GLEW]] (OpenGL Extension Wrangler Library) as well):
+[https://en.wikipedia.org/wiki/GLFW GLFW] is a newer alternative to GLUT. We can get GLFW from [https://www.macports.org/ MacPorts] (we'll install [https://en.wikipedia.org/wiki/OpenGL_Extension_Wrangler_Library GLEW] (OpenGL Extension Wrangler Library) as well):
 <pre>
 $ sudo port install glew glfw
 </pre>
 
 Here is a skeleton GLFW code for OS X<ref>[https://github.com/capnramses/antons_opengl_tutorials_book Anton's OpenGL 4 Tutorials book - Demo Code]</ref>:
-<syntaxhighlight lang="c">
+<pre>
 #include <GL/glew.h>
 #include <GLFW/glfw3.h>
 #include <stdio.h>
@@ -132,7 +132,7 @@ int main ()
   glfwTerminate ();
   return 0;
 }
-</syntaxhighlight>
+</pre>
 
 To compile it, run:
 <pre>

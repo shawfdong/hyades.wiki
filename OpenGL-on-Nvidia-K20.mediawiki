@@ -322,9 +322,7 @@ Success!
 
 == See Also ==
 * [[VirtualGL]]
-* [[Remote Visualization]]
 * [[Vapor]]
-* [[VisIt]]
 * [[GPU QuickStart Guide]]
 
 == References ==
