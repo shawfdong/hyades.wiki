@@ -45,7 +45,7 @@ Disk Cache Policy         : Disabled
 </pre>
   
 == Network ==
-There are 2 on-board Broadcom GbE interfaces ({{Span|eth0}} & {{Span|eth1}}):
+There are 2 on-board Broadcom GbE interfaces ('''eth0''' & '''eth1'''):
 <pre>
 # lspci | grep Ethernet
 05:00.0 Ethernet controller: Broadcom Corporation NetXtreme II BCM5708 Gigabit Ethernet (rev 12)
@@ -60,20 +60,20 @@ We bought a [http://www.mellanox.com/page/products_dyn?product_family=68 Mellano
 
 There are 2 QSFP ports on the Mellanox ConnectX-2 VPI adapter. One benefit of the Mellanox ConnectX-2 VPI adapter is that the each port can be individually configured as either InfiniBand or 10 GbE! On Pleiades, the first port is configured as IB, connecting to the QDR InfiniBand fabric; and the second is as 10 GbE, connecting to the 10 GbE Dell Dell 8132F Switch, via a QSFP TO SFP+ cable adapter (at $29.98). Here are the steps to configure the port setting for the Mellanox ConnectX-2 VPI adapter:
 
-{{Item}}  Determine the PCI ID of the adapter. The above ''lspci'' output tells us the PCI ID of the Mellanox ConnectX-2 VPI adapter is {{Span|0000:0c:00.0}}. When the ''mlx4_core'' module is loaded, you can also find a directory {{Span|0000:0c:00.0}} in {{Span|/sys/bus/pci/drivers/mlx4_core/}}.
+Determine the PCI ID of the adapter. The above ''lspci'' output tells us the PCI ID of the Mellanox ConnectX-2 VPI adapter is '''0000:0c:00.0'''. When the ''mlx4_core'' module is loaded, you can also find a directory '''0000:0c:00.0''' in '''/sys/bus/pci/drivers/mlx4_core/'''.
 
-{{Item}} Append the following line to {{Span|/etc/rdma/mlx4.conf}}:
+Append the following line to '''/etc/rdma/mlx4.conf''':
 <pre>
 0000:0c:00.0 ib eth
 </pre>
 the format is:
 <pre>
 <pci_device_of_card> <port1_type> <port2_type>
-</pre>
+</pre> 
 
-The IB port uses the kernel module {{Span|mlx4_ib}} (Mellanox ConnectX HCA InfiniBand driver); and the 10 GbE port uses {{Span|mlx4_en}} (Mellanox ConnectX HCA Ethernet driver). Both {{Span|mlx4_ib}} and {{Span|mlx4_en}} depend on {{Span|mlx4_core}} (Mellanox ConnectX HCA low-level driver).
+The IB port uses the kernel module '''mlx4_ib''' (Mellanox ConnectX HCA InfiniBand driver); and the 10 GbE port uses '''mlx4_en''' (Mellanox ConnectX HCA Ethernet driver). Both '''mlx4_ib''' and '''mlx4_en''' depend on '''mlx4_core''' (Mellanox ConnectX HCA low-level driver).
 
-The consistent network device name for the 10 GbE port is {{Span|eth2}}, set in {{Span|/etc/udev/rules.d/70-persistent-net.rules}}:
+The consistent network device name for the 10 GbE port is '''eth2''', set in '''/etc/udev/rules.d/70-persistent-net.rules''':
 <pre>
 # PCI device 0x15b3:0x673c (mlx4_core)
 SUBSYSTEM=="net", ACTION=="add", DRIVERS=="?*", ATTR{address}=="00:02:c9:29:65:5f", ATTR{type}=="1", KERNEL=="eth*", NAM
@@ -99,4 +99,4 @@ The IP addresses of the network interfaces are (see also [[Hyades Networks]]):
 |-
 | ipmi0 || 10.9.8.2 || IPMI || 10.9.0.0 || 255.255.0.0
 |}
-'''Note''' {{Span|eth1}} is connected to the 10GBase-T port {{Span|Te1/1/1}} on the [[Dell_8132F_Switch|Dell 8132F 10GbE switch]].
+'''Note''' '''eth1''' is connected to the 10GBase-T port '''Te1/1/1''' on the [[Dell-8132F-Switch|Dell 8132F 10GbE switch]].
