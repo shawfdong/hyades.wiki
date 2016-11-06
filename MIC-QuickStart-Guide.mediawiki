@@ -142,7 +142,7 @@ or you can first log onto the coprocessor, then run the MPI program:
 
 In '''symmetric mode''', applications run on both the host processors and the coprocessors at the same time.
 
-Compile the MPI code ([http://pleiades.ucsc.edu/codes/mpi_hostname.c mpi_hostname.c]) for both the x86-64 architecture and the MIC Knights Corner architecture:
+Compile the MPI code ([https://github.com/shawfdong/hyades/blob/master/codes/mpi_hostname.c mpi_hostname.c]) for both the x86-64 architecture and the MIC Knights Corner architecture:
 <pre>
 [aesyle]$ cd /pfs/dong
 [aesyle]$ mpiicc mpi_hostname.c -o mpi_hostname.x86-64

@@ -1,6 +1,6 @@
 == Introduction ==
 
-We've recently built and installed [http://www.open-mpi.org/ Open MPI] 1.8.3 on Hyades.  [http://{{SERVERNAME}}/doc/intel/impi/ Intel MPI] is the default MPI on Hyades; and the ''intel_mpi'' [[Module|module]] is loaded by default to set up the environment for Intel MPI. In order to use Open MPI instead of Intel MPI, you must swap the ''intel_mpi'' [[Module|module]] with the ''openmpi_mpi'' [[Module|module]]:
+We've recently built and installed [http://www.open-mpi.org/ Open MPI] 1.8.3 on Hyades. Intel MPI is the default MPI on Hyades; and the ''intel_mpi'' [[module]] is loaded by default to set up the environment for Intel MPI. In order to use Open MPI instead of Intel MPI, you must swap the ''intel_mpi'' [[module]] with the ''openmpi_mpi'' [[module]]:
 <pre>
 module swap intel_mpi open_mpi
 </pre>
@@ -21,16 +21,16 @@ OpenMPI provides a set of '''mpicmds''' that support the compilation and executi
 | mpif90 || Fortran 90 || .f90, .fpp || mpif90 [compiler_options] prog.f90
 |}
 
-The '''mpicmds''' in the table above are just wrappers of the Intel compilers. They automatically link startup and message passing libraries for Intel MPI into the executables. For examples, to compile [http://pleiades.ucsc.edu/codes/mpi_hello.c mpi_hello.c], an MPI "Hello world" program written in C, run
+The '''mpicmds''' in the table above are just wrappers of the Intel compilers. They automatically link startup and message passing libraries for Intel MPI into the executables. For examples, to compile [https://github.com/shawfdong/hyades/blob/master/codes/mpi_hello.c mpi_hello.c], an MPI "Hello world" program written in C, run
 <pre>
 mpicc -o mpi_hello.x mpi_hello.c
 </pre>
 
 == Running MPI programs ==
 
-Assume that we've successfully compiled the sample MPI program [http://pleiades.ucsc.edu/codes/mpi_hello.c mpi_hello.c] in subsection [[#Compiling_MPI_Programs|Compiling MPI Programs]], and we want to run the executable '''mpi_hello.x''' on 64 cores. First make sure the executable resides in the Lustre scratch storage (in /pfs/$USER or one of its subdirectories); then create a PBS script named [http://pleiades.ucsc.edu/codes/ompi.pbs ompi.pbs] in the same directory, with the following content:
+Assume that we've successfully compiled the sample MPI program [https://github.com/shawfdong/hyades/blob/master/codes/mpi_hello.c  mpi_hello.c] as described above, and we want to run the executable '''mpi_hello.x''' on 64 cores. First make sure the executable resides in the Lustre scratch storage (in /pfs/$USER or one of its subdirectories); then create a PBS script named [https://github.com/shawfdong/hyades/blob/master/codes/ompi.pbs ompi.pbs] in the same directory, with the following content:
 
-<syntaxhighlight lang="bash">
+<pre>
 #!/bin/bash
 
 #PBS -N ompi
@@ -39,16 +39,15 @@ Assume that we've successfully compiled the sample MPI program [http://pleiades.
 
 cd $PBS_O_WORKDIR
 mpirun -n 64 ./mpi_hello.x
-</syntaxhighlight>
+</pre>
 
-{{AnnotationBegin|impi.pbs}}
+Annotations of '''ompi.pbs''':
 * '''#PBS -N ompi''': the job name is ''ompi''
 * '''#PBS -l nodes=4:ppn=16''': the job will run on 4 nodes (64 cores) in the default '''normal''' queue
 * if we want to submit the job to the '''hyper''' queue instead, replace '''#PBS -l nodes=4:ppn=16''' with the following 2 lines:
 ** #PBS -q hyper
 ** PBS -l nodes=2:ppn=32
 * '''cd $PBS_O_WORKDIR''': required; PBS starts the scripts from the home directory on the executing computing node
-{{AnnotationEnd}}
 
 We are now ready to submit the job:
 <pre>
