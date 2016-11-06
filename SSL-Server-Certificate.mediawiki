@@ -52,7 +52,7 @@ Upload '''maia.key''' (the private key) and '''maia_chain.crt''' (the certificat
 # chmod 400 maia_chain.crt maia.key
 </pre>
 
-Add the following lines to the configuration file of nginx ([[MoinMoin_on_Nginx#nginx|/etc/nginx/conf.d/maia.conf]]):
+Add the following lines to the configuration file of nginx ([[MoinMoin-on-Nginx#nginx|/etc/nginx/conf.d/maia.conf]]):
 <pre>
     ssl_certificate      /etc/ssl/maia_chain.crt;
     ssl_certificate_key  /etc/ssl/maia.key;

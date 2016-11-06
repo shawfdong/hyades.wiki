@@ -192,7 +192,7 @@ $ ./sign.sh dong01
 
 == Export the certificate in PKCS12 format ==
 
-For the client certificate to be used in a web browser, e.g., [[Client Certificate with Firefox|Firefox]], it must to be exported to the [[wikipedia:PKCS_12|PKCS #12]] format. We use the following bash script ('''export.sh'''):
+For the client certificate to be used in a web browser, e.g., [[Client Certificate with Firefox|Firefox]], it must to be exported to the [https://en.wikipedia.org/wiki/PKCS_12 PKCS #12] format. We use the following bash script ('''export.sh'''):
 <pre>
 #!/bin/bash
 ### package the key and cert in a PKCS12 file
@@ -217,7 +217,7 @@ It will produce '''dong01.p12''' (the PKCS#12 certificate), which can then be im
 
 == Generate a Certificate Revocation List ==
 
-We use the following bash script ('''crl.sh''') to generate a [[wikipedia:Revocation_list|Certificate Revocation List]]:
+We use the following bash script ('''crl.sh''') to generate a [https://en.wikipedia.org/wiki/Revocation_list Certificate Revocation List]:
 <pre>
 #!/bin/bash
 ### create CRL
