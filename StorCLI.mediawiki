@@ -1,8 +1,4 @@
-Requires Bash:
-
-http://pleiades.ucsc.edu/doc/lsi/storcli/FreeBSD/FreeBSD_readme.txt
-
-
+StorCLI on FreeBSD requires Bash:
 <pre>
 # pkg install bash
 Updating FreeBSD repository catalogue...
@@ -38,7 +34,8 @@ To make it permanent, you need the following lines in /etc/fstab:
 ======================================================================
 </pre>
 
-http://mycusthelp.info/LSI/_cs/AnswerPreview.aspx?sSessionID=&inc=8275
-
-http://www.thomas-krenn.com/en/wiki/LSI_StorCLI
+== References ==
+* [http://pleiades.ucsc.edu/doc/lsi/storcli/FreeBSD/FreeBSD_readme.txt]
+* [http://mycusthelp.info/LSI/_cs/AnswerPreview.aspx?sSessionID=&inc=8275]
+* [http://www.thomas-krenn.com/en/wiki/LSI_StorCLI]
 
