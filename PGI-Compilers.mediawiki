@@ -1,1 +1,2 @@
-/opt/pgi/linux86-64/14.10/bin/pgi_license_tool
+* [https://www.pgroup.com/resources/docs.php PGI Documentation]
+* [https://www.pgroup.com/resources/articles.htm PGI Authored Materials]
