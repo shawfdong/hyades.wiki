@@ -33,13 +33,13 @@ On each Metadata Server, there are two (2x) [http://www.avagotech.com/products/s
 06:00.0 Serial Attached SCSI controller: LSI Logic / Symbios Logic SAS2008 PCI-Express Fusion-MPT SAS-2 [Falcon] (rev 03)
 </pre>
 
-Each pair of Object Storage Servers redundantly attaches to a pair of  [[Terascala_Object_Storage_Targets|Dell MD3220 Storage Arrays]]:
+Each pair of Object Storage Servers redundantly attaches to a pair of  [[Terascala-Object-Storage-Targets|Dell MD3220 Storage Arrays]]:
 
-[[File:TS_OSS.png|800px|link=https://pleiades.ucsc.edu/hyades/images/7/7e/TS_OSS.png|OSS SAS Interconnects]]
+[[https://github.com/shawfdong/hyades/blob/master/images/TS_OSS.png|OSS SAS Interconnects]]
 
 and each MD3220 Storage Array attaches to a Dell MD1200 Storage Array, for storage expansion:
 
-[[File:TS_MD3200_to_MD1200.png|800px|link=https://pleiades.ucsc.edu/hyades/images/8/8b/TS_MD3200_to_MD1200.png|MD3200 to MD1200 SAS Interconnects]]
+[[https://github.com/shawfdong/hyades/blob/master/images/TS_MD3200_to_MD1200.png|MD3200 to MD1200 SAS Interconnects]]
 
 There are in total 48x 2TB SAS drives in the 2x MD3220 Storage Arrays and 2x MD1200 Storage Arrays attached to each pair of Object Storage Servers. A RAID-5 virtual disk (volume) is created on every 6 physical disks. Both Object Storage Servers can access all the 8 virtual disks. Here is a list of the block devices on '''oss-01''':
 <pre>
@@ -87,7 +87,7 @@ sdq                       65:0    0   9.1T  0 disk
 sdo                        8:224  0   9.1T  0 disk  
 `-map05 (dm-0)           253:0    0   9.1T  0 mpath
 </pre>
-Among those, '''sdb''' & '''sdj''' are the same virtual disk, along 2 different paths. So are '''sdc''' & '''sdk''', '''sdd''' & '''sdl''', '''sde''' & '''sdm''', '''sdf''' & '''sdn''', '''sdg''' & '''sdo''', '''sdh''' & '''sdp''', '''sdi''' & '''sdq''', respectively. [[wikipedia:Linux_DM_Multipath|DM Multipath]] is utilized to cross the 2 redundant paths to each virtual disk, in order to provide continuous availability and higher bandwidth connectivity<ref>[https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/DM_Multipath/index.html Red Hat Enterprise Linux 6 DM Multipath]</ref>.
+Among those, '''sdb''' & '''sdj''' are the same virtual disk, along 2 different paths. So are '''sdc''' & '''sdk''', '''sdd''' & '''sdl''', '''sde''' & '''sdm''', '''sdf''' & '''sdn''', '''sdg''' & '''sdo''', '''sdh''' & '''sdp''', '''sdi''' & '''sdq''', respectively. [https://en.wikipedia.org/wiki/Linux_DM_Multipath DM Multipath] is utilized to cross the 2 redundant paths to each virtual disk, in order to provide continuous availability and higher bandwidth connectivity<ref>[https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/DM_Multipath/index.html Red Hat Enterprise Linux 6 DM Multipath]</ref>.
 
 <pre>
 # multipath -l
@@ -141,7 +141,7 @@ size=9.1T features='2 pg_init_retries 50' hwhandler='1 rdac' wp=rw
   `- 2:0:0:0 sdj 8:144 active undef running
 </pre>
 
-There are in total 8x multipath volumes in each OSS pair. During normal operation, only half (4 volumes) are mounted on each OSS. On '''oss-01''' ({{Span|/proc/mounts}}):
+There are in total 8x multipath volumes in each OSS pair. During normal operation, only half (4 volumes) are mounted on each OSS. On '''oss-01''' ('''/proc/mounts'''):
 <pre>
 /dev/mapper/map01 /mnt/ost1 lustre ro 0 0
 /dev/mapper/map04 /mnt/ost4 lustre ro 0 0
@@ -164,15 +164,15 @@ Presumably, each of the two OSS pairs forms an active/passive highly available c
 # /etc/init.d/heartbeat status
 heartbeat is stopped. No process
 </pre>
-Perhaps Terascala uses {{Span|/etc/init.d/tsdisk}} to mount and failover the Lustre OSTS (Object Storage Targets)?
+Perhaps Terascala uses '''/etc/init.d/tsdisk''' to mount and failover the Lustre OSTS (Object Storage Targets)?
 
 == NRPE ==
-Each Metadata Server runs '''NRPE''', an agent for the [[wikipedia:Nagios|Nagios]] server running on the [[Terascala Management Server]]. NRPE (Nagios Remote Plugin Executor) is a Nagios agent that allows remote system monitoring using scripts that are hosted on the remote systems. It allows for monitoring of resources such as disk usage, system load or the number of users currently logged in. The Nagios server periodically polls the agent on remote system using the {{Span|check_nrpe}} plugin<ref>[https://assets.nagios.com/downloads/nagioscore/docs/nrpe/NRPE.pdf NRPE Documentation]</ref><ref>[http://www.tecmint.com/how-to-add-linux-host-to-nagios-monitoring-server/ How to Add Linux Host to Nagios Monitoring Server Using NRPE Plugin]</ref>.
+Each Metadata Server runs '''NRPE''', an agent for the [https://en.wikipedia.org/wiki/Nagios Nagios] server running on the [[Terascala Management Server]]. NRPE (Nagios Remote Plugin Executor) is a Nagios agent that allows remote system monitoring using scripts that are hosted on the remote systems. It allows for monitoring of resources such as disk usage, system load or the number of users currently logged in. The Nagios server periodically polls the agent on remote system using the '''check_nrpe''' plugin<ref>[https://assets.nagios.com/downloads/nagioscore/docs/nrpe/NRPE.pdf NRPE Documentation]</ref><ref>[http://www.tecmint.com/how-to-add-linux-host-to-nagios-monitoring-server/ How to Add Linux Host to Nagios Monitoring Server Using NRPE Plugin]</ref>.
 
-The configuration file for NRPE is {{Span|/usr/local/nagios/etc/nrpe.cfg}}. 
+The configuration file for NRPE is '''/usr/local/nagios/etc/nrpe.cfg'''. 
 
 == gmond ==
-Each Metadata Server also runs '''gmond''', the Ganglia Monitoring Daemon for the Ganglia Meta Daemon (gmetad) runs on the [[Terascala Management Server]]. The configuration file for gmond is {{Span|/usr/local/terascala/etc/ganglia/gmond.conf}}.
+Each Metadata Server also runs '''gmond''', the Ganglia Monitoring Daemon for the Ganglia Meta Daemon (gmetad) runs on the [[Terascala Management Server]]. The configuration file for gmond is '''/usr/local/terascala/etc/ganglia/gmond.conf'''.
 
 == References ==
 <references />
