@@ -34,7 +34,7 @@ Copy local settings and images:
 # cp -a ../hyades-1.25.2/images hyades/
 </pre>
 
-Fix the permissions (Note that '''php-fpm''' runs as user = apache & group = apache &ndash; see /etc/php-fpm.d/www.conf):
+Fix the permissions (Note that '''php-fpm''' runs as ''user = apache'' & ''group = apache'' &ndash; see '''/etc/php-fpm.d/www.conf'''):
 <pre>
 # chown -R dong:dong hyades/
 # chown -R apache:apache hyades/cache/
@@ -50,5 +50,3 @@ Run the update script:
 </pre>
 
 Voila! Done.
-
-[[Category:Wiki]]
