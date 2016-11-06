@@ -1,23 +1,23 @@
-On RHEL/CentOS 6, Java is by default provided by [[wikipedia:OpenJDK|OpenJDK]]. The package {{Span|java-1.7.0-openjdk}} provides an open-source version of Java 7; and {{Span|java-1.8.0-openjdk}} provides an open-source version of Java 8. OpenJDK, however, does not include the Java web browser plugin, nor [[wikipedia:Java_Web_Start|Java Web Start]]. Those are provided by the [[wikipedia:IcedTea|IcedTea]] project (the {{Span|icedtea-web}} package on RHEL/CentOS 6).
+On RHEL/CentOS 6, Java is by default provided by [https://en.wikipedia.org/wiki/OpenJDK OpenJDK]. The package '''java-1.7.0-openjdk''' provides an open-source version of Java 7; and '''java-1.8.0-openjdk''' provides an open-source version of Java 8. OpenJDK, however, does not include the Java web browser plugin, nor [https://en.wikipedia.org/wiki/Java_Web_Start Java Web Start]. Those are provided by the [https://en.wikipedia.org/wiki/IcedTea IcedTea] project (the '''icedtea-web''' package on RHEL/CentOS 6).
 
-The '''Terascala Management Console''' (''tmc.jnlp'') is a [[wikipedia:Java_Web_Start|Java Web Start]] application. We tried IcedTea in early 2013; but it didn't work (it may work now). So we ended up installing Oracle Java on [[Pleiades]] for running the '''Terascala Management Console'''.
+The '''Terascala Management Console''' (''tmc.jnlp'') is a [https://en.wikipedia.org/wiki/Java_Web_Start Java Web Start] application. We tried IcedTea in early 2013; but it didn't work (it may work now). So we ended up installing Oracle Java on [[Pleiades]] for running the '''Terascala Management Console'''.
 
-{{Item}} Download the Linux x64 RPM package from http://java.com/en/download/manual.jsp
+Download the Linux x64 RPM package from http://java.com/en/download/manual.jsp
 
-{{Item}} Install Oracle Java:
+Install Oracle Java:
 <pre>
 # rpm -Uvh jre-8u31-linux-x64.rpm
 </pre>
 
 Now we have 3 versions of Java on [[Pleiades]]: java-1.7.0-openjdk, java-1.8.0-openjdk, & Oracle jre-8. We can use the '''alternatives''' tool to set the default Java<ref>[http://linux.about.com/library/cmd/blcmdl8_alternatives.htm alternatives]</ref>.
 
-{{Item}} Display information about the Java link group:
+Display information about the Java link group:
 <pre>
 # alternatives --display java
 </pre>
 Initially it only included java-1.7.0-openjdk & java-1.8.0-openjdk, with java-1.7.0-openjdk being the default.
 
-{{Item}} Add Oracle Java to the alternatives system (and give it the highest priority):
+Add Oracle Java to the alternatives system (and give it the highest priority):
 <pre>
 # alternatives --install /usr/bin/java java /usr/java/latest/bin/java 200000 \
   --slave /usr/bin/javaws javaws /usr/java/latest/bin/javaws \
@@ -31,9 +31,9 @@ $ cd ~/.mozilla/plugins
 $ ln -s /usr/java/jre1.8.0_31/lib/amd64/libnpjp2.so
 </pre>
 
-{{Item}} Use '''Java Control Panel''' ({{Span|/usr/bin/jcontrol}}) to adjust ''security level settings'', among other things<ref>[http://docs.oracle.com/javase/7/docs/technotes/guides/jweb/jcp/jcp.html Java Control Panel]</ref>.
+Use '''Java Control Panel''' ('''/usr/bin/jcontrol''') to adjust ''security level settings'', among other things<ref>[http://docs.oracle.com/javase/7/docs/technotes/guides/jweb/jcp/jcp.html Java Control Panel]</ref>.
 
-{{Item}} There are several ways to run Java Web Start applications<ref>[http://docs.oracle.com/javase/tutorial/deployment/webstart/running.html Running a Java Web Start Application]</ref>:
+There are several ways to run Java Web Start applications<ref>[http://docs.oracle.com/javase/tutorial/deployment/webstart/running.html Running a Java Web Start Application]</ref>:
 * Running a Java Web Start Application From a Browser
 * Running a Java Web Start Application From the Java Cache Viewer
 * Running a Java Web Start Application From the Desktop
