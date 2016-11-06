@@ -7,11 +7,11 @@ The source codes for netCDF-C, netCDF-Fortran & netCDF-C++ can be downloaded fro
 * zlib 1.2.5 or later (for netCDF-4 compression)
 * curl 7.18.0 or later (for DAP remote access client support)
 
-They are all present on Hyades. There are a few [[HDF5]] libraries on Hyades. Among those, we use the one (in standard system location ''/usr'') provided by the {{Span|hdf5-1.8.12-1.with.szip.encoder.el6.x86_64}} RPM package to build NetCDF.
+They are all present on Hyades. There are a few HDF5 libraries on Hyades. Among those, we use the one (in standard system location ''/usr'') provided by the '''hdf5-1.8.12-1.with.szip.encoder.el6.x86_64''' RPM package to build NetCDF.
 
 === With GCC ===
 
-{{Item}} netCDF-C 4.3.0:
+netCDF-C 4.3.0:
 
 <pre>
 $ cd /scratch
@@ -22,7 +22,7 @@ $ make
 $ make install
 </pre>
 
-{{Item}} netCDF-Fortran 4.2:
+netCDF-Fortran 4.2:
 <pre>
 $ cd /scratch
 $ tar xvfz netcdf-fortran-4.2.tar.gz
@@ -37,7 +37,7 @@ $ make install
 
 === With Intel Compilers ===
 
-{{Item}} netCDF-C 4.3.1.1:
+netCDF-C 4.3.1.1:
 
 <pre>
 $ cd /scratch
@@ -49,7 +49,7 @@ $ make
 $ make install
 </pre>
 
-{{Item}} netCDF-Fortran 4.2:
+netCDF-Fortran 4.2:
 <pre>
 $ cd /scratch
 $ rm -rf netcdf-fortran-4.2
@@ -66,13 +66,13 @@ $ make install
 
 === With PGI Compilers ===
 
-{{Item}} We must first load the {{Span|pgi}} module:
+We must first load the '''pgi''' module:
 
 <pre>
 $ module load pgi
 </pre>
 
-{{Item}} netCDF-C 4.3.1.1:
+netCDF-C 4.3.1.1:
 
 <pre>
 $ cd /scratch
@@ -92,7 +92,7 @@ configure: error: in `/scratch/netcdf-4.3.1.1':
 configure: error: C preprocessor "/opt/pgi/linux86-64/14.10/bin/pgprepro" fails sanity check
 </pre>
 
-We must specify {{Span|CPP}}:
+We must specify '''CPP''':
 <pre>
 $ CC=pgcc CPP="pgcc -E" \
   ./configure --prefix=/pfs/sw/serial/pgi/netcdf-4.3.1.1
@@ -101,7 +101,7 @@ $ make
 $ make install
 </pre>
 
-{{Item}} netCDF-Fortran 4.2:
+netCDF-Fortran 4.2:
 
 <pre>
 $ cd /scratch
@@ -110,7 +110,7 @@ $ tar xvfz netcdf-fortran-4.2.tar.gz
 $ cd netcdf-fortran-4.2
 </pre>
 
-Instead of specifying {{Span|CPPFLAGS}} and {{Span|LDFLAGS}} as when using GCC or Intel compilers<ref>[http://www.unidata.ucar.edu/software/netcdf/docs/netcdf-fortran-install.html Building the netCDF-4.2 and later Fortran libraries]</ref>, here we just load the {{Span|netcdf/s_pgi_4.3.1.1}}:
+Instead of specifying '''CPPFLAGS''' and '''LDFLAGS''' as when using GCC or Intel compilers<ref>[http://www.unidata.ucar.edu/software/netcdf/docs/netcdf-fortran-install.html Building the netCDF-4.2 and later Fortran libraries]</ref>, here we just load the '''netcdf/s_pgi_4.3.1.1''':
 <pre>
 $ module load netcdf/s_pgi_4.3.1.1
 
@@ -121,7 +121,7 @@ $ make
 $ make install
 </pre>
 
-{{Item}} netCDF C++ 4.2.1:
+netCDF C++ 4.2.1:
 
 <pre>
 $ cd /scratch
@@ -149,7 +149,7 @@ $ nc-config --has-nc4
 yes
 </pre>
 
-A quick Google search will turn up many similar errors, dating at least back to 2012<ref>[https://www.unidata.ucar.edu/support/help/MailArchives/netcdf/msg11226.html Failure to configure NetCDF-4.2 CXX libraries]</ref>. The solution offered by the netCDF support team doesn't work! A quick inspection of the configuration log suggests that there is a bug in the Autoconf<ref>[http://www.gnu.org/software/autoconf/manual/autoconf.html Autoconf manual]</ref> test, which fails to correctly determine whether netCDF-4 is enabled or not. My workaround is to replace the following line in {{Span|configure}}:
+A quick Google search will turn up many similar errors, dating at least back to 2012<ref>[https://www.unidata.ucar.edu/support/help/MailArchives/netcdf/msg11226.html Failure to configure NetCDF-4.2 CXX libraries]</ref>. The solution offered by the netCDF support team doesn't work! A quick inspection of the configuration log suggests that there is a bug in the Autoconf<ref>[http://www.gnu.org/software/autoconf/manual/autoconf.html Autoconf manual]</ref> test, which fails to correctly determine whether netCDF-4 is enabled or not. My workaround is to replace the following line in '''configure''':
 <pre>
 nc_build_v4=$ac_cv_func_nc_def_opaque
 </pre>
@@ -177,14 +177,14 @@ $ pip install netCDF4
 
 To facilitate the usage of netCDF libraries, we've create a few [[Module|module]] files for them.
 
-{{Item}} To list all available netCDF modules, run:
+To list all available netCDF modules, run:
 <pre>
 $ module avail netcdf
 
 netcdf/s_gcc_4.3.0              netcdf/s_intel_4.3.1.1(default) netcdf/s_pgi_4.3.1.1
 </pre>
 
-{{Item}} To display information about, e.g., the {{Span|netcdf/s_pgi_4.3.1.1}} module and list the environment changes it makes, run:
+To display information about, e.g., the '''netcdf/s_pgi_4.3.1.1''' module and list the environment changes it makes, run:
 <pre>
 $ module display netcdf/s_pgi_4.3.1.1
 -------------------------------------------------------------------
@@ -199,11 +199,11 @@ prepend-path	 MANPATH /pfs/sw/serial/pgi/netcdf-4.3.1.1/share/man
 -------------------------------------------------------------------
 </pre>
 
-{{Item}} To load the {{Span|netcdf/s_pgi_4.3.1.1}} module, run:
+To load the '''netcdf/s_pgi_4.3.1.1''' module, run:
 <pre>
 $ module load netcdf/s_pgi_4.3.1.1
 </pre>
-Then you can simply use the option {{Span|-lnetcdf}} to link with the netCDF-C library built with the PGI compilers. You ''don't'' need specify the include path with {{Span|-I/pfs/sw/serial/pgi/netcdf-4.3.1.1/include}}, nor the library path with {{Span|-L/pfs/sw/serial/pgi/netcdf-4.3.1.1/lib}}.
+Then you can simply use the option '''-lnetcdf''' to link with the netCDF-C library built with the PGI compilers. You ''don't'' need specify the include path with '''-I/pfs/sw/serial/pgi/netcdf-4.3.1.1/include''', nor the library path with '''-L/pfs/sw/serial/pgi/netcdf-4.3.1.1/lib'''.
 
 == Ncview ==
 

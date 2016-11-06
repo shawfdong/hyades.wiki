@@ -50,7 +50,7 @@ Annotations of '''mpi4py.pbs''':
 * '''#PBS -l nodes=4:ppn=16''': the job will run on 4 nodes (64 cores) in the default '''normal''' queue
 * if we want to submit the job to the '''hyper''' queue instead, replace '''#PBS -l nodes=4:ppn=16''' with the following 2 lines:
 ** #PBS -q hyper
-** PBS -l nodes=2:ppn=32
+** #PBS -l nodes=2:ppn=32
 * '''module load yt''': load one of the modules that provides mpi4py
 * '''cd $PBS_O_WORKDIR''': required; PBS starts the scripts from the home directory on the executing computing node
 * '''-env I_MPI_FABRICS shm:ofa''': we use shared memory for intra-node communication and OFED verbs for inter-node communication
@@ -74,5 +74,3 @@ $ module load yt-3.0
 $ pip install mpi4py
 </pre>
 
-[[Category:MPI]]
-[[Category:Python]]
