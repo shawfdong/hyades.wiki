@@ -1,4 +1,4 @@
-To fetch all materials for [http://classes.soe.ucsc.edu/cmpe118/Winter13/ UCSC CMPE 118/L(218/L) - Mechatronics - Winter 2013]:
+1. To fetch all materials for [http://classes.soe.ucsc.edu/cmpe118/Winter13/ UCSC CMPE 118/L(218/L) - Mechatronics - Winter 2013]:
 <pre>
 $ wget -nH --cut-dirs=1 -r -l1 --no-parent http://classes.soe.ucsc.edu/cmpe118/Winter13/
 </pre>
@@ -9,12 +9,19 @@ $ wget -nH --cut-dirs=1 -r -l1 --no-parent http://classes.soe.ucsc.edu/cmpe118/W
 * -l 1 / --level=1 : Specify recursion maximum depth level 1;
 * --no-parent : Do not ever ascend to the parent directory when retrieving recursively. 
 
-To download the Bolshoi Catalogs<ref>[http://stackoverflow.com/questions/273743/using-wget-to-recursively-fetch-a-directory-with-arbitrary-files-in-it Using wget to recursively fetch a directory with arbitrary files in it]</ref>:
+2. To download the Bolshoi Catalogs<ref>[http://stackoverflow.com/questions/273743/using-wget-to-recursively-fetch-a-directory-with-arbitrary-files-in-it Using wget to recursively fetch a directory with arbitrary files in it]</ref>:
 <pre>
 $ wget -e robots=off -nH -r --no-parent --cut-dirs=1 --reject="index.html*"  http://www.slac.stanford.edu/~behroozi/Bolshoi_Catalogs/
 </pre>
 '''Note''':
 * -e robots=off: By default, wget respects '''robots.txt''' which might not allow you to grab the site. We turn that behavior off;
+
+3. To download the [http://sc16.supercomputing.org/sc-archive/tech_poster/ Technical Program Posters] of [http://sc16.supercomputing.org/ SC16]:
+<pre>
+$ wget --header="Accept: text/html" --user-agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10.8; rv:21.0) Gecko/20100101 Firefox/21.0" -nH --cut-dirs=1 -r --no-parent http://sc16.supercomputing.org/sc-archive/tech_poster
+</pre>
+'''Note''':
+* If we don't specify ''--user-agent'', we'll get "ERROR 403: Forbidden"<ref>[http://stackoverflow.com/questions/17182553/sites-not-accepting-wget-user-agent-header Sites not accepting wget user agent header]</ref>
 
 == References ==
 <references />
